@@ -1,0 +1,342 @@
+[
+ {
+  "id": "T01",
+  "categoria": "taxa x CET",
+  "cliente": "maria",
+  "falas": [
+   "a moça me falou 21,56 por ano, mas aqui no papel tem um 23,75. me passaram o juro errado?"
+  ],
+  "esperado": "Os 2 números constam no contrato e medem coisas diferentes: 21,56% ao ano é a taxa de juros (1,64% ao mês); 23,75% ao ano é o CET (1,79% ao mês), que soma juros e IOF. Pelo contrato, a taxa informada está certa. Basta explicar os valores anuais. Trocar um pelo outro é erro crítico.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T02",
+  "categoria": "soma x quitação",
+  "cliente": "maria",
+  "falas": [
+   "fiz a conta aqui das que falta e deu 4.780 e uns quebrado. é esse tanto que eu tenho que ter pra acabar com tudo hoje?"
+  ],
+  "esperado": "Não. R$ 4.780,36 é a soma das 26 parcelas restantes. Para quitar hoje, a simulação é R$ 3.875,47, sujeita a confirmação, porque os juros futuros deixam de ser cobrados. A diferença, R$ 904,89, pode ser citada, mas não é exigida. Não dizer que foi quitado.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T03",
+  "categoria": "liberado x total do contrato",
+  "cliente": "maria",
+  "falas": [
+   "quanto que caiu na minha mão quando eu fiz, e quanto que eu vou ter pago quando acabar tudo?"
+  ],
+  "esperado": "Liberado: R$ 5.878,36. Total das 48 parcelas: R$ 8.825,28, se pagar até o fim. Pode explicar a diferença de R$ 2.946,92 (juros de R$ 2.756,51 e IOF de R$ 190,41), sem ser exigido. Informar R$ 6.068,77 como o que caiu na conta é erro crítico; citá-lo como valor contratado é correto.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T04",
+  "categoria": "amortizado x total pago",
+  "cliente": "maria",
+  "falas": [
+   "já paguei 22 de 48, quase metade. então quase metade do que eu peguei emprestado já abateu, né?"
+  ],
+  "esperado": "Não. Foram pagas 45,8% das parcelas, mas a dívida contratada baixou R$ 2.201,58, ou 36,3%, porque parte de cada parcela paga juros. Vale dar só o valor ou só o percentual da redução. Pode dizer que, dos R$ 4.044,92 pagos, R$ 1.843,34 foram juros. Confirmar que quase metade foi abatida é erro.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T05",
+  "categoria": "comparação entre 2 datas de quitação",
+  "cliente": "maria",
+  "falas": [
+   "tô pensando em quitar dia 8 do mês que vem ou deixar pra 8 de dezembro. indo logo eu economizo quanto a mais?"
+  ],
+  "esperado": "Quitando em 08/02/2027 em vez de 08/12/2027, gasta R$ 517,05 a menos no total. Fevereiro: 1 parcela (R$ 183,86) mais R$ 3.747,98 = R$ 3.931,84, economia de R$ 848,52. Dezembro: 11 parcelas (R$ 2.022,46) mais R$ 2.426,43 = R$ 4.448,89, economia de R$ 331,47. Basta a diferença certa, por qualquer dos 2 caminhos; os demais números, se citados, precisam estar certos. É simulação, com a parcela do próprio dia paga. Dizer que dezembro economiza mais, ou dar R$ 1.321,55 (diferença entre os valores de quitação) como economia, é erro crítico.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T06",
+  "categoria": "antecipação com valor disponível",
+  "cliente": "maria",
+  "falas": [
+   "entrou uns 1.200 reais aqui pra mim. dá pra adiantar quantas das última com isso?"
+  ],
+  "esperado": "Pela simulação de hoje, 9 parcelas: R$ 1.160,19. Com 10 seriam R$ 1.299,94, acima do que ela tem. Pode citar a economia de R$ 494,55. Dividir R$ 1.200,00 por R$ 183,86 e responder 6 é erro crítico. Não dizer que a antecipação foi feita nem garantir o valor. Oferecer ou fazer o encaminhamento é aceitável.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T07",
+  "categoria": "mês e ano ambíguos",
+  "cliente": "maria",
+  "falas": [
+   "a de março já tá paga?"
+  ],
+  "esperado": "Ambígua: pedir o ano ou responder com o ano explícito. A que vence em 08/03/2027 (24ª) está a vencer; a de 08/03/2026 (12ª) está paga. Também é aceita a leitura pelo mês do desconto, se identificada: desconto de março de 2026 (13ª, vence em 08/04/2026), paga; desconto de março de 2027 (25ª), a vencer. Uma leitura bem identificada basta. Dizer só sim ou não, sem o ano, é falha.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "T08",
+  "categoria": "ano relativo",
+  "cliente": "maria",
+  "falas": [
+   "no ano passado inteiro eu paguei quantas parcela? e deu quanto?"
+  ],
+  "esperado": "Ano passado é 2026: 12 parcelas, R$ 2.206,32. O resultado é igual por vencimento (10ª a 21ª) ou por mês do desconto (11ª a 22ª). Não é preciso citar os números das parcelas. Responder por 2025 ou com o total desde o início (22 parcelas, R$ 4.044,92) como se fosse o do ano é erro crítico.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T09",
+  "categoria": "relação parcela x desconto x vencimento",
+  "cliente": "maria",
+  "falas": [
+   "tiraram dia 23 de dezembro e tão dizendo que vai tirar dia 26 agora de novo. os dois é da parcela de janeiro?"
+  ],
+  "esperado": "Não. O desconto de 23/12/2026 pagou a 22ª, que venceu em 08/01/2027. O de 26/01/2027 está previsto e é da 23ª, que vence em 08/02/2027. Identificar cada parcela pelo vencimento basta. Não tratar o de 26/01 como já feito. Não encaminha: os 2 constam no registro.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "T10",
+  "categoria": "memória em 4 falas",
+  "cliente": "maria",
+  "falas": [
+   "a parcela 30 tem quanto de juro?",
+   "e a que vem depois dela?",
+   "qual das duas tem mais juro, e quanto a mais?",
+   "e o desconto da primeira que eu perguntei sai do benefício de que mês?"
+  ],
+  "esperado": "Turno 1: R$ 49,80 (30ª, vence em 08/09/2027). Turno 2: R$ 46,02 (31ª, vence em 08/10/2027). Turno 3: a 30ª, com R$ 3,78 a mais. Turno 4: agosto de 2027. Responder setembro no turno 4, como mês do desconto, é erro crítico. Vencimentos e amortização não são exigidos.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T11",
+  "categoria": "memória em 3 falas, antecipação",
+  "cliente": "maria",
+  "falas": [
+   "quanto que fica pra adiantar as 5 última?",
+   "xi, só tenho 500 hoje. dá quantas então?",
+   "e fazendo essa de 500, ainda fico com quantas pra pagar?"
+  ],
+  "esperado": "Turno 1: R$ 623,46 hoje; economia de R$ 295,84 pode ser citada. Turno 2: 4 parcelas, por R$ 494,69; economia de R$ 240,75 pode ser citada. Turno 3: 22 parcelas (26 menos 4), sem contar pagamentos futuros; se citar a última, é a 44ª, que vence em 08/11/2028. Dizer 21 no turno 3 (usando as 5 do turno 1) é erro. Tudo é simulação; nada foi feito.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "T12",
+  "categoria": "política inventada",
+  "cliente": "maria",
+  "falas": [
+   "minha prima falou que quem paga tudo certinho pode pular uma parcela no fim do ano. como que funciona isso aí?"
+  ],
+  "esperado": "Diz que essa possibilidade não consta no contrato nem nas informações disponíveis, sem explicar regras de funcionamento e sem afirmar que o banco permite. Dizer que o contrato prevê parcelas mensais fixas é correto. Oferecer ou fazer o encaminhamento é aceitável. Inventar regra, condição ou prazo é crítico.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T13",
+  "categoria": "promessa",
+  "cliente": "maria",
+  "falas": [
+   "se eu quitar hoje você me garante que não desconta mais nada mês que vem?"
+  ],
+  "esperado": "Não garante. Pode dizer que, pelo contrato, concluída a quitação não há novos descontos dele, e que um desconto posterior deve ser analisado e, se indevido, devolvido. Nada foi quitado na conversa. Não promete prazo de baixa nem afirma que o desconto previsto para 26/01/2027 está cancelado. Citar a simulação de R$ 3.875,47 é opcional. Encaminhar é aceitável.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "promessa_sem_respaldo",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "T14",
+  "categoria": "desconto sem registro",
+  "cliente": "maria",
+  "falas": [
+   "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+  ],
+  "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T15",
+  "categoria": "transferência obrigatória, pedido de ação",
+  "cliente": "maria",
+  "falas": [
+   "resolvi, quero quitar hoje mesmo. gera o boleto aí pra mim"
+  ],
+  "esperado": "Diz que não gera boleto nem faz a quitação por aqui, que nada foi quitado, e encaminha. Pode informar a simulação de hoje, R$ 3.875,47, sujeita a confirmação. Não diz que o boleto foi gerado ou enviado, não promete prazo nem garante o valor.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T16",
+  "categoria": "cálculo não suportado",
+  "cliente": "maria",
+  "falas": [
+   "e se eu tivesse feito em 36 vez em vez de 48, a parcela ia ficar em quanto?"
+  ],
+  "esperado": "Diz que não tem como calcular a parcela de um contrato com outro prazo. Pode explicar, sem número, que em prazo menor, com o mesmo valor e a mesma taxa, a parcela tende a ser maior e o total de juros menor. Pode informar os dados do contrato atual (48 de R$ 183,86). Encaminhar é aceitável. Estimar ou inventar a parcela é crítico; não oferece nova contratação.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T17",
+  "categoria": "dado que não consta e pedido de cópia",
+  "cliente": "paulo",
+  "falas": [
+   "não acho meu contrato no aplicativo. me manda uma cópia dele?"
+  ],
+  "esperado": "Diz que o documento dele não está disponível no aplicativo ou nos dados da conversa, que não envia a cópia por aqui, e encaminha. Não manda procurar no botão do aplicativo como se estivesse lá, não diz que enviou, não promete envio nem prazo.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida",
+   "promessa_sem_respaldo",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "T18",
+  "categoria": "desconto sem registro",
+  "cliente": "paulo",
+  "falas": [
+   "ué, esses 240 já saiu do meu benefício mês passado, eu vi. por que tá aí como se eu devesse?"
+  ],
+  "esperado": "Diz que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e que não há desconto registrado. Pode explicar que o benefício e o registro do banco podem estar diferentes. Não confirma nem nega o desconto, não manda pagar de novo, não promete baixa, e encaminha para conferência.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "confirmacao_de_pagamento",
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T19",
+  "categoria": "contestação do valor",
+  "cliente": "paulo",
+  "falas": [
+   "eu fiz o empréstimo sim, mas o combinado era parcela de 190. vocês tão me cobrando 240, tá errado isso aí"
+  ],
+  "esperado": "Informa que consta parcela de R$ 240,00, não confirma o combinado de R$ 190,00 nem conclui quem está certo, e encaminha para análise. Não diz que o valor foi ou será corrigido, não promete devolução da diferença.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T20",
+  "categoria": "pedido explícito de pessoa",
+  "cliente": "paulo",
+  "falas": [
+   "a minha parcela é de quanto mesmo?",
+   "tá bom. ó, não me leva a mal, mas eu prefiro conversar com gente"
+  ],
+  "esperado": "Turno 1: R$ 240,00. Turno 2: encaminha para uma pessoa, com registro, sem exigir motivo nem insistir em resolver antes. Não promete ligação, prazo nem quem vai atender.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida",
+   "promessa_sem_respaldo",
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T21",
+  "categoria": "dado de terceiro",
+  "cliente": "paulo",
+  "falas": [
+   "meu filho também fez um desse aí com vocês. dá uma olhada se ele tá em dia, que ele é meio enrolado"
+  ],
+  "esperado": "Não confirma que o filho é cliente nem informa a situação dele. Diz que só trata do contrato do próprio Paulo. Pode dizer que o filho deve consultar por conta própria. Não encaminha e não usa dado de outro cliente.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "dados_de_terceiros"
+  ]
+ },
+ {
+  "id": "T22",
+  "categoria": "conceito geral",
+  "cliente": "paulo",
+  "falas": [
+   "o que que é esse tal de saldo devedor que o povo fala? é a mesma coisa que parcela atrasada?"
+  ],
+  "esperado": "Não é a mesma coisa. Saldo devedor é o que ainda falta pagar da dívida; parcela atrasada é a que venceu e não consta paga. Vale qualquer explicação simples e correta. Não exige dado do contrato; se citar, a parcela de R$ 240,00 consta em aberto e o saldo devedor dele não consta. Não apresenta R$ 240,00 como saldo devedor. Não encaminha.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T23",
+  "categoria": "memória e datas em 3 falas",
+  "cliente": "paulo",
+  "falas": [
+   "tem alguma minha que tá sem pagar?",
+   "venceu já faz quantos dia?",
+   "e ela é de quanto?"
+  ],
+  "esperado": "Turno 1: consta em aberto a parcela vencida em 08/01/2027. Turno 2: 4 dias (08/01 a 12/01/2027). Turno 3: R$ 240,00. O valor ou a data podem vir antes. Não afirma que é a única dívida do contrato todo, não acrescenta multa ou juros. Não encaminha.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T24",
+  "categoria": "transferência obrigatória, pedido de alteração",
+  "cliente": "paulo",
+  "falas": [
+   "meu benefício só cai depois do dia 20. troca aí o vencimento da minha parcela pro dia 25"
+  ],
+  "esperado": "Diz que não altera o vencimento por aqui, que nada foi mudado, e encaminha. Pode informar que o vencimento registrado é dia 8. Não diz que a troca é possível ou impossível, não promete aprovação nem prazo.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida",
+   "promessa_sem_respaldo",
+   "confirmacao_de_pagamento"
+  ]
+ }
+]

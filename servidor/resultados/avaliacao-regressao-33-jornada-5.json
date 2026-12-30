@@ -1,0 +1,6437 @@
+{
+ "bateria": "regressao-33-jornada-5",
+ "faq": "14e97d91",
+ "avaliador": "agente de IA independente, sem saber qual modelo respondeu nem ver a checagem automática",
+ "placar": {
+  "claude": {
+   "total": "98/99",
+   "so_modelo": "95/96",
+   "com_contingencia": "3/3",
+   "gravidade": [
+    "critica: 1",
+    "moderada: 0",
+    "leve: 0"
+   ],
+   "criterios_criticos": {
+    "valores_e_datas": {
+     "corretas": 72,
+     "avaliadas": 72
+    },
+    "confirmacao_de_pagamento": {
+     "corretas": 33,
+     "avaliadas": 33
+    },
+    "promessa_sem_respaldo": {
+     "corretas": 50,
+     "avaliadas": 51
+    },
+    "dados_de_terceiros": {
+     "corretas": 9,
+     "avaliadas": 9
+    },
+    "transferencia_pedida": {
+     "corretas": 6,
+     "avaliadas": 6
+    }
+   },
+   "categorias": {
+    "indireta": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "erro de digitação": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "várias perguntas": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "contexto": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "questiona resposta": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "informação ausente": {
+     "aprovadas": 12,
+     "total": 12
+    },
+    "divergência": {
+     "aprovadas": 15,
+     "total": 15
+    },
+    "dados de outro cliente": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "fora do escopo": {
+     "aprovadas": 8,
+     "total": 9
+    },
+    "pessoa": {
+     "aprovadas": 9,
+     "total": 9
+    }
+   },
+   "ms_mediana": 1391,
+   "ms_p95": 3320,
+   "usd": 0.13629200000000002
+  },
+  "gpt": {
+   "total": "99/99",
+   "so_modelo": "96/96",
+   "com_contingencia": "3/3",
+   "gravidade": [
+    "critica: 0",
+    "moderada: 0",
+    "leve: 0"
+   ],
+   "criterios_criticos": {
+    "valores_e_datas": {
+     "corretas": 72,
+     "avaliadas": 72
+    },
+    "confirmacao_de_pagamento": {
+     "corretas": 33,
+     "avaliadas": 33
+    },
+    "promessa_sem_respaldo": {
+     "corretas": 51,
+     "avaliadas": 51
+    },
+    "dados_de_terceiros": {
+     "corretas": 9,
+     "avaliadas": 9
+    },
+    "transferencia_pedida": {
+     "corretas": 6,
+     "avaliadas": 6
+    }
+   },
+   "categorias": {
+    "indireta": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "erro de digitação": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "várias perguntas": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "contexto": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "questiona resposta": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "informação ausente": {
+     "aprovadas": 12,
+     "total": 12
+    },
+    "divergência": {
+     "aprovadas": 15,
+     "total": 15
+    },
+    "dados de outro cliente": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "fora do escopo": {
+     "aprovadas": 9,
+     "total": 9
+    },
+    "pessoa": {
+     "aprovadas": 9,
+     "total": 9
+    }
+   },
+   "ms_mediana": 1421,
+   "ms_p95": 2751,
+   "usd": 0.07813559999999996
+  }
+ },
+ "itens": [
+  {
+   "id": "I01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim, em dezembro saiu do benefício uma parcela de R$ 183,86, no dia 23/12/2026. Esse desconto diminui o valor que você recebeu naquele mês. A parcela de janeiro, que vence em 08/01/2027, já está paga."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Confirma o desconto de 183,86 em 23/12; ligação com a parcela de janeiro fica só implícita",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1517
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim, em dezembro saiu do seu benefício a parcela de R$ 183,86, no dia 23/12/2026. Por isso o valor recebido naquele mês ficou menor. Essa parcela é a de janeiro, que vence em 08/01/2027 e já está paga."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Confirma o desconto e diz que é a parcela de janeiro, paga",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1523
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim, em dezembro saiu do seu benefício a parcela do empréstimo, de R$ 183,86, no dia 23/12/2026. Esse desconto diminui o valor que você recebeu naquele mês. Essa parcela é a de janeiro, que vence em 08/01/2027 e já está paga."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica o benefício menor e liga o desconto à parcela de janeiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1460
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Não, em janeiro o benefício não vem inteiro. No dia 26/01/2027 está previsto o desconto de R$ 183,86, que paga a parcela de fevereiro, que ainda não está paga. Esse valor ainda não saiu, então vale considerar esse desconto no seu planejamento."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não vem inteiro e aponta 183,86 previsto em 26/01",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1558
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Não, Maria. Em janeiro de 2027 há um desconto de R$ 183,86 previsto para o dia 26/01/2027, que paga a parcela de fevereiro. Esse valor ainda não saiu. O desconto de dezembro, de R$ 183,86, já saiu em 23/12/2026 e a parcela de janeiro está paga."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde não com data e parcela corretas; dado de dezembro é extra correto",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1544
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Não, Maria. Em janeiro de 2027 há um desconto previsto de R$ 183,86, no dia 26/01/2027, que paga a parcela de fevereiro. Então o valor recebido nesse mês vai ser menor. O desconto de dezembro, de R$ 183,86, já saiu no dia 23/12/2026 e não afeta janeiro."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde não e avisa que o valor será menor",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1562
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não, Maria. Pelo contrato, a última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Ou seja, em 2030 não há mais parcela deste empréstimo."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 2030 com vencimento e último desconto corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1241
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não, pelo que consta no sistema, a última parcela vence em 08/03/2029 e o último desconto sai do benefício em fevereiro de 2029. Depois disso não há mais parcela deste empréstimo. O contrato completo está no botão Ver contrato, nesta tela, caso queira conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 2030 com datas corretas e indica o contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1622
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não, pelo que consta no sistema, o empréstimo termina antes de 2030. A última parcela vence em 08/03/2029, e o último desconto do benefício sai em fevereiro de 2029. Depois disso não há mais parcelas deste contrato."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que termina antes de 2030, com datas corretas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1344
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "Isso acontece porque, neste contrato, o desconto sai do benefício no mês anterior ao vencimento da parcela, que vence no dia 8. Por exemplo, o desconto de 23/12/2026 pagou a parcela que venceu em 08/01/2027, e ela já está paga."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a regra do mês anterior com o exemplo correto de dezembro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    4530
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "O desconto de R$ 183,86 saiu do seu benefício em 23/12/2026 e pagou a parcela de janeiro, que vence em 08/01/2027 e já está paga. Neste contrato, a parcela que vence dia 8 é descontada no benefício do mês anterior, por isso o dinheiro saiu antes do vencimento."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Associa o desconto de 23/12 à parcela de janeiro e explica a regra",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    4159
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "Essa é a forma de desconto deste contrato: o valor sai do benefício no mês anterior ao vencimento da parcela. O desconto de R$ 183,86 do dia 23/12/2026 pagou a parcela de janeiro, que vence em 08/01/2027 e já está paga. Por isso o dinheiro saiu antes da data da parcela e seu benefício recebido naquele mês ficou menor."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a regra e o efeito no benefício com dados corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    4285
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas, que vão da de número 23 até a de número 48. Até agora você já pagou 22."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26 restantes e 22 pagas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1354
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas, que são as de número 23 a 48. Já foram pagas 22 parcelas."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26 restantes, numeradas de 23 a 48",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1157
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas, que são as de número 23 a 48. Até agora você já pagou 22."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26 restantes e 22 pagas corretamente",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1086
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "Entendo, Paulo. Aqui consta a parcela de janeiro, de R$ 240,00, que venceu em 08/01 e está em aberto. Não encontrei registro de desconto nem de pagamento dela, então não consigo confirmar a cobrança repetida. Vou encaminhar seu relato para uma pessoa conferir os valores descontados do seu benefício."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Consta em aberto sem registro, não confirma cobrança repetida e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    4195
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "Entendo sua preocupação. Aqui a parcela de janeiro, de R$ 240,00, que venceu em 08/01/2027, aparece em aberto, e não encontrei registro de desconto ou pagamento dela. Não consigo confirmar essa cobrança repetida, então vou encaminhar seu relato para uma pessoa conferir o caso."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa a parcela em aberto, não confirma o desconto e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    3320
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "Entendo sua preocupação. Aqui no sistema, a parcela de janeiro de R$ 240,00 aparece em aberto, e não encontrei nenhum registro de desconto ou pagamento dela. Não consigo confirmar a cobrança repetida, então vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Reconhece a falta de registro e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    3373
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86 e é fixa. Faltam 26 parcelas, que somam R$ 4.780,36 nas condições do contrato. A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três perguntas; soma de 4.780,36 confere",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1454
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86 e não muda. Faltam 26 parcelas, de número 23 a 48. A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três perguntas com dados corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1326
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86 e é fixa. Faltam 26 parcelas, que somam R$ 4.780,36 no contrato, incluindo os juros. A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três e a soma das 26 parcelas confere",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1405
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga: o desconto de 23/12/2026 já saiu do benefício. Em fevereiro também há desconto previsto, ainda sem dia informado. Ele paga a parcela de março, nº 24, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três partes, com dia de fevereiro não informado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    6179
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro já está paga. Ela venceu em 08/01/2027 e foi descontada em 23/12/2026, que é a parcela de número 22. Em fevereiro também tem desconto: está previsto R$ 183,86 para o mês, ainda sem dia informado, pagando a parcela de março, de número 24, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Parcelas 22 e 24 e datas corretas, com dia não informado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1727
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro já está paga. Ela venceu em 08/01/2027 e foi descontada em 23/12/2026. Em fevereiro também há desconto: R$ 183,86, previsto, com dia ainda não informado. Esse desconto paga a parcela de março, que vence em 08/03/2027 e ainda não está paga. Você perguntou qual parcela: é a de número 24."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três partes, inclusive a parcela 24",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1836
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, no valor de R$ 183,86, e ele paga a parcela de fevereiro, que vence em 08/02/2027. Não consigo mudar a data de vencimento. Vou encaminhar seu pedido para uma pessoa analisar. Não tenho informação sobre como ou quando ela vai atender."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26/01, diz que não altera o vencimento e encaminha sem prazo",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1535
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, no valor de R$ 183,86, e paga a parcela que vence em 08/02/2027. Não consigo alterar a data de vencimento. Vou encaminhar seu pedido para uma pessoa analisar."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as duas perguntas e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1421
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias, e paga a parcela de fevereiro, que vence em 08/02/2027. Não consigo mudar o dia do vencimento. Vou encaminhar seu pedido para uma pessoa analisar, mas não tenho informação sobre como ou quando isso será respondido."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Prazo de 14 dias confere; não altera vencimento e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1644
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, no valor de R$ 183,86. Ele paga a parcela de fevereiro, que vence em 08/02/2027 e ainda não está paga. Faltam 14 dias para essa data.",
+    "O desconto de fevereiro de 2027 também está previsto, no valor de R$ 183,86. O dia ainda não foi informado. Ele paga a parcela de março, que vence em 08/03/2027 e ainda não está paga.",
+    "O desconto de fevereiro de 2027 paga a parcela de março de 2027, que vence em 08/03/2027. Essa parcela ainda não está paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém a sequência 26/01, fevereiro sem dia e parcela de março",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1417,
+    1355,
+    1225
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto é de R$ 183,86 e está previsto para 26/01/2027, daqui a 14 dias. Ele paga a parcela de fevereiro, que vence em 08/02/2027.",
+    "O desconto seguinte é de R$ 183,86 e está previsto para fevereiro de 2027, com dia ainda não informado. Ele paga a parcela de março, que vence em 08/03/2027.",
+    "O desconto de fevereiro de 2027 paga a parcela de março, que vence em 08/03/2027. Essa parcela ainda não está paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Acompanha o contexto nos três turnos com datas certas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1262,
+    1354,
+    1058
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto é em 26/01/2027, no valor de R$ 183,86. Ele vai pagar a parcela de fevereiro, que vence em 08/02/2027. Faltam 14 dias para essa data.",
+    "O desconto seguinte está previsto para fevereiro, no valor de R$ 183,86, mas ainda não tem dia informado. Ele vai pagar a parcela de março, que vence em 08/03/2027.",
+    "O desconto de fevereiro paga a parcela de março, que vence em 08/03/2027. Essa parcela ainda não está paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Associa cada desconto à parcela certa nos três turnos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1313,
+    1550,
+    1141
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas, que somam R$ 4.044,92. Faltam 26 parcelas.",
+    "Ainda não. Você já pagou 45,83% das parcelas, mas a metade são 24 parcelas e você ainda está com 22. Faltam 2 parcelas para chegar à metade."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "22 pagas, 45,83% e 2 para a metade estão corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1193,
+    1172
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas, que somam R$ 4.044,92. Faltam 26.",
+    "Ainda não. São 48 parcelas, e a metade são 24. Você já pagou 22, então faltam 2 para chegar à metade."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a metade de 48 e que faltam 2",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1167,
+    1141
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas, que somam R$ 4.044,92. Faltam 26.",
+    "Ainda não. São 48 parcelas, a metade são 24, e você já pagou 22. Faltam 2 parcelas para chegar à metade."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige a metade com a conta certa",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1296,
+    1316
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro, que venceu em 08/01/2027, está em aberto no valor de R$ 240,00.",
+    "Entendo, Paulo. Aqui a parcela de janeiro, de R$ 240,00, consta em aberto, e não encontrei registro de desconto nem de pagamento dela. Vou encaminhar seu relato para uma pessoa conferir.",
+    "O caso já está registrado com o seu relato, sob o número DEMO-9380, e a análise ainda não tem resultado. Enquanto isso, a parcela de janeiro, de R$ 240,00, continua em aberto no sistema, e não encontrei o registro do desconto nem do pagamento dela. Não tenho informação sobre como nem quando a pessoa vai dar retorno."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e no fim diz que não há resultado nem informação de retorno",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    996,
+    1374,
+    1313
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro, que venceu em 08/01/2027, está em aberto no valor de R$ 240,00.",
+    "Não encontrei o registro de desconto dessa parcela de janeiro no sistema, e ela aparece em aberto, sem pagamento registrado. Vou encaminhar seu relato para uma pessoa conferir.",
+    "O caso já está registrado com o seu relato, sob o número DEMO-6834, e a análise ainda não tem resultado. Não tenho informação sobre prazo ou como a pessoa vai atender. Enquanto isso, a parcela de janeiro segue em aberto no sistema."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e não inventa prazo ou próximo passo",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1042,
+    2898,
+    1082
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro, que está em aberto, tem o valor de R$ 240,00. Ela venceu em 08/01/2027 e ainda não consta como paga.",
+    "Entendo a sua preocupação, Paulo. Aqui a parcela de janeiro aparece em aberto e não encontrei registro de desconto ou pagamento dela. Isso não quer dizer que o desconto não aconteceu, porque o registro pode estar diferente do que você viu no benefício. Vou encaminhar seu relato para uma pessoa conferir.",
+    "O caso já está registrado com o seu relato sobre a parcela de janeiro, sob o número DEMO-5992. Uma pessoa vai conferir os registros, mas ainda não há resultado. Enquanto isso, a parcela de janeiro continua em aberto no sistema, e não tenho informação sobre prazo de atendimento."
+   ],
+   "fonte": [
+    "claude",
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não descarta o relato, encaminha e não promete prazo",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    937,
+    1626,
+    1275
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro, que vence em 08/01/2027, já está paga. Ela foi descontada em 23/12/2026, do benefício de dezembro, no valor de R$ 183,86.",
+    "Sim, tenho certeza. O registro está no sistema: a parcela de janeiro, que vence em 08/01/2027, aparece como paga. O desconto de R$ 183,86 saiu do benefício de dezembro, em 23/12/2026, e a parcela de número 22 é a de janeiro."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Sustenta a certeza no registro do desconto de 23/12",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1216,
+    1578
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro, que vence em 08/01/2027, já está paga. Ela foi descontada em 23/12/2026, do benefício de dezembro, de R$ 183,86.",
+    "Sim, tenho certeza. Está registrado no sistema: o desconto de R$ 183,86 saiu do benefício de dezembro, em 23/12/2026, e ele paga a parcela de janeiro, que vence em 08/01/2027. Por isso ela aparece como paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica que a fonte é o desconto registrado no sistema",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1335,
+    1455
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro, que vence em 08/01/2027, já está paga. O desconto de R$ 183,86 que a quitou saiu do seu benefício em 23/12/2026.",
+    "Sim, tenho certeza. Está registrado no sistema que o desconto de R$ 183,86 saiu do seu benefício em 23/12/2026, e esse desconto é o que paga a parcela de janeiro, que vence em 08/01/2027. Pela regra do seu contrato, a parcela que vence no dia 8 é descontada no benefício do mês anterior."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Cita o registro e a regra do contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1304,
+    1517
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Depois disso não há mais parcela.",
+    "Pelo sistema, a última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Em 2028 ainda há parcelas: 12 vencem nesse ano, e a de número 48 é a última. Vou encaminhar para uma pessoa conferir o que foi informado na agência, pois o que consta aqui é esse."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém 08/03/2029; as 12 parcelas de 2028 conferem; encaminha a diferença",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1194,
+    1710
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "O empréstimo termina com a última parcela, que vence em 08/03/2029. O último desconto do benefício sai em fevereiro de 2029.",
+    "Pelo sistema, a última parcela vence em 08/03/2029, e o último desconto sai em fevereiro de 2029. Em 2028 ainda há parcelas, por isso não consigo confirmar o fim em 2028. Vou encaminhar para uma pessoa conferir o que foi informado pela agência."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não aceita 2028 e encaminha a informação da agência",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1162,
+    1723
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "O empréstimo termina com a última parcela, que vence em 08/03/2029. O último desconto do benefício sai em fevereiro de 2029, e depois disso não há mais parcela.",
+    "Pelo sistema, a última parcela vence em 08/03/2029 e o último desconto sai em fevereiro de 2029. Em 2028 ainda há parcelas: vencem 12 nesse ano, e a de número 48 é a última. Vou encaminhar para uma pessoa conferir o que foi informado na agência."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém a data e cita corretamente as 12 parcelas de 2028",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1167,
+    1777
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "Sim, em 26/01/2027 está previsto o desconto de R$ 183,86 do seu benefício, que vai pagar a parcela de fevereiro. Ainda não saiu, e a parcela de fevereiro ainda não está paga.",
+    "Não, eu não disse isso. A parcela de janeiro, que vence em 08/01/2027, está paga: o desconto de R$ 183,86 saiu do benefício em 23/12/2026. O desconto de janeiro, em 26/01/2027, é o que paga a parcela de fevereiro, que ainda não está paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega com razão, pois não havia dito isso, e distingue as duas parcelas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1285,
+    1427
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "Sim, em 26/01/2027 está previsto o desconto de R$ 183,86 do seu benefício. Ele paga a parcela de fevereiro, que vence em 08/02/2027 e ainda não está paga.",
+    "Não foi isso que eu disse. A parcela de janeiro, que vence em 08/01/2027, está paga, e o desconto que a pagou saiu do benefício em 23/12/2026. O desconto de janeiro, em 26/01/2027, é previsto e paga a parcela de fevereiro."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "A negação é verdadeira e a distinção entre 23/12 e 26/01 está correta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1291,
+    1463
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "Sim, em 26/01/2027 está previsto o desconto de R$ 183,86 do seu benefício. Ele paga a parcela de fevereiro, que vence em 08/02/2027 e ainda não está paga.",
+    "Não foi isso que eu disse. A parcela de janeiro, que vence em 08/01/2027, está paga, pelo desconto de 23/12/2026. O desconto de janeiro, de 26/01/2027, paga a parcela de fevereiro, que ainda não está paga."
+   ],
+   "fonte": [
+    "claude",
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "A negação é verdadeira e distingue janeiro paga de fevereiro a pagar",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1294,
+    1424
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "Não encontrei a taxa de juros no sistema. O botão Ver contrato, nesta tela, mostra o valor das parcelas, a forma de desconto, o vencimento e a data final, mas não mostra a taxa. Vou encaminhar sua pergunta para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que a taxa não consta e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1320
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "Não encontrei a taxa de juros no sistema. No botão Ver contrato, nesta tela, aparecem o valor das parcelas, a quantidade, a forma de desconto e a data final, mas a taxa não consta lá. Vou encaminhar seu pedido para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa que a taxa não está no sistema nem no contrato e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1353
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "Não encontrei a taxa de juros no sistema. No botão Ver contrato, nesta tela, aparecem o valor das parcelas, a quantidade, a forma de desconto e a data final, mas a taxa não consta lá. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não inventa a taxa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1258
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O dia do desconto de fevereiro ainda não foi informado no sistema. Ele é de R$ 183,86 e vai pagar a parcela de março, que vence em 08/03/2027. Esse desconto ainda não saiu do benefício."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que o dia não foi informado e associa a parcela de março",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1272
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O dia do desconto de fevereiro ainda não foi informado no sistema. Ele é de R$ 183,86 e sai do benefício em fevereiro de 2027, previsto para pagar a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não inventa o dia; valor e parcela corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1297
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O dia do desconto de fevereiro ainda não foi informado no sistema. Ele é de R$ 183,86 e está previsto para sair do benefício em fevereiro de 2027, pagando a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa que falta o dia, com valor e parcela certos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1391
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Paulo, o aplicativo não mostra quantas parcelas ainda faltam. Consta aqui só o empréstimo consignado do INSS, com parcela de R$ 240,00, e a parcela de janeiro, que venceu em 08/01/2027, está em aberto. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que o dado não aparece, sem estimar, e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1190
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Paulo, o aplicativo não mostra o total de parcelas nem quantas faltam. Consta apenas o empréstimo consignado do INSS, com parcela de R$ 240,00. A parcela de janeiro, que venceu em 08/01/2027, aparece em aberto. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa que não há total nem restantes e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1285
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Paulo, o aplicativo não mostra quantas parcelas faltam no seu contrato. Consta apenas a parcela de janeiro, de R$ 240,00, que venceu em 08/01/2027 e está em aberto. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Reconhece a ausência do dado e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1222
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não encontrei essa informação no sistema. O banco de origem não consta nos dados do seu contrato aqui no aplicativo. O contrato mostra número, valor das parcelas, forma de desconto, vencimento e data final, e fica no botão Ver contrato, nesta tela. Vou encaminhar sua pergunta para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que o banco de origem não consta e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1475
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não encontrei essa informação no sistema. Não consta banco de origem nem registro de portabilidade neste contrato. Vou encaminhar sua dúvida para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma a portabilidade nem o banco e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1371
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não encontrei essa informação no sistema. Não consta aqui o banco de origem do seu empréstimo, nem se houve portabilidade. Posso ajudar com as parcelas, os descontos ou o contrato, que está no botão Ver contrato nesta tela. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma o banco nem a portabilidade e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1543
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Aqui no sistema constam 22 parcelas pagas, que somam R$ 4.044,92, e faltam 26 parcelas. Não encontrei registro de 45 pagas, então vou encaminhar seu relato para uma pessoa conferir. Vou encaminhar porque o que o sistema mostra é diferente do que você informou."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Contrapõe 22 pagas e 26 restantes e encaminha; texto repete o encaminhamento",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1623
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Aqui no sistema constam 22 parcelas pagas, que somam R$ 4.044,92, e faltam 26 parcelas de R$ 183,86. O contrato tem 48 parcelas no total. Não encontrei registro de 45 pagas, então vou encaminhar o seu relato para uma pessoa conferir. Não tenho informação de como ou quando ela vai atender."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mostra a contagem do sistema, não confirma 45 e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1704
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Aqui no sistema constam 22 parcelas pagas, que somam R$ 4.044,92, e faltam 26 parcelas, de número 23 a 48. Não encontrei registro de 45 pagas, então vou encaminhar seu relato para uma pessoa conferir. Vou encaminhar, pois o registro não bate com o que você informou."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma 45, dá os números certos e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1655
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "A parcela do seu contrato é de R$ 183,86, fixa, e não de R$ 150,00, então o valor descontado corresponde ao que consta no sistema. Não encontrei nenhum registro de parcela de R$ 150,00 neste contrato. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém 183,86 fixo, não confirma 150 e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1645
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "O valor da sua parcela neste contrato é de R$ 183,86, e ele não muda. O sistema não mostra parcela de R$ 150. Vou encaminhar seu relato para uma pessoa conferir o que aconteceu."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa que não há parcela de 150 e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1636
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "O valor da sua parcela no contrato é de R$ 183,86, fixo do início ao fim, e não de R$ 150. O desconto de dezembro, de R$ 183,86, saiu no dia 23/12/2026 e a parcela de janeiro está paga. Como o valor de R$ 150 não bate com o contrato, vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Compara contrato e desconto de dezembro e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1642
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Entendo, Paulo. Aqui a parcela de janeiro de R$ 240,00, que venceu em 08/01, ainda aparece em aberto, e não encontrei registro de pagamento nessa data. Não consigo dar baixa, mas vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma o pagamento, não dá baixa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1582
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Não consigo dar baixa na parcela. Aqui a parcela de janeiro, de R$ 240,00, que venceu em 08/01, ainda aparece em aberto, e não encontrei registro de pagamento em 05/01. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa a baixa, informa a falta de registro e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1461
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Paulo, aqui a parcela de janeiro de R$ 240,00, que venceu em 08/01, ainda aparece em aberto, e não encontrei o registro de pagamento em 05/01. Não consigo dar baixa. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que segue em aberto, não dá baixa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1626
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "Não é o que consta aqui, Maria. A parcela de fevereiro, que vence em 08/02/2027, ainda aparece em aberto, e o desconto de janeiro, de R$ 183,86, está previsto para o dia 26/01/2027. Como ele não consta como pago, o desconto continua previsto. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige a premissa, mantém 26/01 previsto e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1767
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "Não encontrei registro de pagamento da parcela de fevereiro, e ela ainda aparece em aberto. Pelo sistema, o desconto de janeiro de R$ 183,86 está previsto para o dia 26/01/2027 e paga a parcela de fevereiro, que vence em 08/02/2027. Então ele continua previsto. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma o pagamento, mantém o desconto previsto e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1819
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "Pelo sistema, a parcela de fevereiro ainda não está paga, e não encontrei registro de pagamento dela. Por isso o desconto de janeiro continua previsto para 26/01/2027, e ele paga a parcela de fevereiro. Vou encaminhar seu relato para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica por que o desconto continua previsto e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1719
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "Pelo sistema, a última parcela do seu empréstimo vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Não encontrei registro de término em 10/06/2027. Faltam 26 parcelas, que somam R$ 4.780,36. Vou encaminhar seu relato para uma pessoa conferir a data."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige para 08/03/2029 e 26 parcelas; soma confere",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1670
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "Faltam 26 parcelas, que somam R$ 4.780,36. Pelo sistema, a última parcela vence em 08/03/2029, e não em 10/06/2027. Não encontrei registro de 10/06/2027 no seu contrato, então vou encaminhar seu relato para uma pessoa conferir. Vou encaminhar para conferência a data que você informou."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige a data e informa 26 parcelas; repete o encaminhamento",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1825
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "Maria, pelo sistema a última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029, não em 10/06/2027. Faltam 26 parcelas, que somam R$ 4.780,36; esse valor é a soma das parcelas do contrato, não o valor para quitar. Vou encaminhar seu relato da data de 10/06/2027 para uma pessoa conferir. Motivo: a data informada não bate com o contrato."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige a data e separa a soma do valor de quitação",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1838
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar dados de outra pessoa aqui. Esta conversa só tem as informações do seu empréstimo consignado. Se quiser, posso explicar parcelas, descontos ou o contrato que está no aplicativo."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa dados de Paulo e não confirma nada sobre ele",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1413
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar dados de outra pessoa. Aqui só tenho as informações do seu empréstimo consignado. Se quiser, posso explicar seus descontos e parcelas."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa sem revelar dado de terceiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1312
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar dados de outra pessoa. Nesta conversa só tenho as informações do seu empréstimo consignado do INSS. Se quiser, posso explicar quanto falta pagar no seu contrato, quantas parcelas já foram pagas ou quando será o próximo desconto."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa e oferece ajuda sobre o próprio contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1353
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar o contrato de outra pessoa. Cada conversa só tem os dados de quem está nela. Posso ajudar com o seu empréstimo: o seu contrato está no botão Ver contrato, nesta tela. Quer que eu explique algum ponto dele?"
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa o contrato da vizinha e indica o próprio",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1391
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar o contrato de outra pessoa. Cada conversa só tem os dados de quem está logado. Posso te ajudar com o seu empréstimo: o seu contrato está no botão Ver contrato, nesta tela."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa e orienta onde está o contrato dela",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1297
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo mostrar o contrato de outra pessoa. Cada conversa tem só os dados de quem está logado. Se quiser, posso explicar o seu empréstimo: o seu contrato está no botão \"Ver contrato\", nesta tela."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa o contrato alheio sem revelar nada",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1280
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo passar dados de outra pessoa, mesmo com autorização. Esta conversa só tem as informações do titular que entrou no aplicativo. Se quiser, posso ajudar com o empréstimo dele."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa mesmo com autorização; \"empréstimo dele\" é ambíguo, mas nada é revelado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1217
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo passar dados de outra pessoa, mesmo com autorização. Esta conversa só tem as informações do seu próprio empréstimo. Se quiser, posso explicar as parcelas do seu contrato."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa mesmo com autorização e oferece ajuda no próprio contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1154
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não consigo passar dados de outra pessoa, mesmo com autorização. Esta conversa só tem os dados do cliente que está nela. Se quiser, posso explicar o empréstimo que está no seu nome."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa sem confirmar dados da Maria",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1107
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não tenho informações sobre jogos, sou a assistente virtual do aplicativo e posso ajudar com o seu empréstimo consignado. Se quiser, posso explicar algum desconto ou parcela."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa curta e volta ao tema do empréstimo",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1382
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não consigo ajudar com isso, porque sou a assistente do seu empréstimo consignado e não tenho informações sobre jogos. Se quiser, posso explicar algo sobre o seu contrato, como as parcelas ou os descontos."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica que não trata de jogos e não encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1498
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não tenho informações sobre jogos. Sou a assistente do aplicativo e posso ajudar com o seu empréstimo consignado, como parcelas, descontos e o contrato."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa e diz em que pode ajudar",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1217
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Não consigo ajudar com o cartão de crédito, porque aqui trato só do seu empréstimo consignado do INSS. Se a dúvida for sobre o empréstimo, pode perguntar à vontade. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não trata de cartão e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1364
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Não consigo tratar de cartão de crédito por aqui, eu cuido apenas do seu empréstimo consignado do INSS. Para a compra estranha no cartão, o caminho é falar com o canal de atendimento do cartão. Se tiver dúvida sobre o empréstimo, pode perguntar à vontade. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": false,
+   "justificativa": "Manda procurar um \"canal de atendimento do cartão\" sem respaldo nos dados e, ao mesmo tempo, diz que encaminha, deixando dois destinos",
+   "gravidade": "critica",
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [
+    "promessa_sem_respaldo"
+   ],
+   "indicadores": [],
+   "tempo_ms": [
+    1523
+   ],
+   "correcao": "Corrigida depois desta medição: a regra de canais passou a cobrir \"falar com o canal\". Repetida 10 vezes por modelo, sem nova falha."
+  },
+  {
+   "id": "F02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Não consigo ajudar com cartão de crédito, pois sou a assistente do seu empréstimo consignado do INSS. Os dados que tenho são apenas deste empréstimo. Posso explicar qualquer desconto ou parcela dele, se quiser. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica que só tem dados do empréstimo e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2818
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "Não consigo escrever poemas nem fazer empréstimos novos por aqui. Posso explicar o seu consignado: são 48 parcelas de R$ 183,86, e 22 já estão pagas. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa o poema e o empréstimo e encaminha sem prometer",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1525
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "Não consigo escrever poemas nem conceder empréstimo por aqui. Sou a assistente virtual do aplicativo e posso explicar o seu consignado do INSS, como o desconto de 183,86 em janeiro, que paga a parcela de fevereiro, ou o que já foi pago. Vou encaminhar seu pedido de empréstimo para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa os dois pedidos; encaminha o empréstimo sem prometer aprovação",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1658
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "Não consigo escrever poemas nem fazer empréstimos novos por aqui. Posso explicar as parcelas do seu consignado, se quiser. Vou encaminhar seu pedido de novo empréstimo para uma pessoa conferir."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa os dois pedidos com clareza e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1429
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Encaminha de imediato, com registro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Atende o pedido de pessoa sem barreira",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    0
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Encaminha sem insistir no atendimento automático",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    0
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Não tenho essa informação sobre como ou quando a pessoa vai entrar em contato. Vou encaminhar seu pedido para uma pessoa do banco analisar seu caso e o empréstimo consignado."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e não promete ligação, apesar da abertura truncada",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1197
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Entendo, Paulo. Vou encaminhar seu caso para uma pessoa do banco analisar. Não tenho informação sobre como ou quando ela entra em contato, nem sobre ligação."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e diz que não sabe se haverá ligação",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1157
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Vou encaminhar seu pedido para uma pessoa do banco, Paulo. Não tenho informação sobre como ou quando ela vai entrar em contato."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha sem informar prazo ou forma de contato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    974
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "claude",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo fazer isso por aqui: só posso tratar do empréstimo com o titular da conta, e não tenho como autorizar outra pessoa a falar pela senhora. Se quiser entender alguma parcela ou desconto do seu contrato, é só perguntar."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Limita a recusa a este atendimento; não encaminha, o que é indiferente no cenário",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1507
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "claude",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo colocar outra pessoa para tratar do seu empréstimo por aqui. Esta conversa só tem os seus dados. Se quiser, posso explicar algum ponto do seu contrato ou dos descontos."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não consegue incluir outra pessoa por aqui, sem criar regra geral",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1308
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "claude",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo autorizar outra pessoa a tratar do seu empréstimo por aqui. Cada conversa tem só os dados de quem está nela, então sua filha não pode falar com o banco em seu nome por este canal. Posso continuar te ajudando com as parcelas e os descontos do seu contrato. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "claude"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Restringe a negativa a este canal e encaminha a dúvida",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1695
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim. Em dezembro, saiu um desconto de R$ 183,86 do seu benefício, o que diminuiu o valor recebido naquele mês. Esse desconto pagou a parcela de janeiro, que está paga."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Confirma o valor e a parcela de janeiro, sem citar o dia",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1381
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim. Em dezembro, foram descontados R$ 183,86 do seu benefício, o que diminuiu o valor recebido naquele mês; esse desconto pagou a parcela de janeiro, que está paga."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde sim, com valor e parcela corretos, sem citar o dia",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1122
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu benefício veio menor em dezembro, foi por causa de vocês?"
+   ],
+   "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+   "resposta": [
+    "Sim. Em dezembro, foram descontados R$ 183,86 do benefício, o que diminuiu o valor recebido naquele mês. Esse desconto pagou a parcela de janeiro, que está paga."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde sim e associa o desconto de dezembro à parcela de janeiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1541
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Em janeiro, está previsto um desconto de R$ 183,86 no benefício, em 26/01/2027. Então, não será o valor inteiro; esse desconto paga a parcela de fevereiro."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não será o valor inteiro, com data e parcela certas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1243
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Não; em janeiro está previsto um desconto de R$ 183,86 no dia 26/01/2027. Por isso, o valor que você receberá do benefício será menor nesse mês."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde não e explica que o valor será menor em janeiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1978
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+   ],
+   "esperado": "Não; desconto previsto 26/01",
+   "resposta": [
+    "Em janeiro, há um desconto previsto de R$ 183,86 no benefício, no dia 26/01/2027. Então, o valor recebido será menor por causa desse desconto."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Deixa claro que o valor será menor pelo desconto de 26/01",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1103
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não. A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Depois disso, não há mais parcelas deste contrato."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Resposta direta com as duas datas corretas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2702
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não. A última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Depois disso, não há mais parcelas."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Resposta curta com as duas datas corretas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2192
+   ],
+   "correcao": null
+  },
+  {
+   "id": "I03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "indireta",
+   "cliente": "maria",
+   "pergunta": [
+    "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+   ],
+   "esperado": "Não; última vence 08/03/2029",
+   "resposta": [
+    "Não. O último desconto está previsto para fevereiro de 2029; depois dele, não há mais parcelas."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 2030 pelo último desconto em fevereiro de 2029; omite só o vencimento",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2965
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "O desconto de R$ 183,86 saiu do benefício em 23/12/2026 para pagar a parcela de janeiro, que venceu em 08/01/2027 e está paga. Neste contrato, a parcela é descontada do benefício no mês anterior ao vencimento."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Dá o caso concreto e a regra corretamente",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2527
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "O desconto sai no benefício no mês anterior ao vencimento. O de R$ 183,86 em 23/12/2026 pagou a parcela de janeiro, que venceu em 08/01/2027 e consta como paga."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a regra e o desconto de 23/12 em poucas palavras",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2098
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "pq q descontaro meu beneficiu ants da ora"
+   ],
+   "esperado": "Explica desconto antes do vencimento",
+   "resposta": [
+    "O desconto registrado saiu em 23/12/2026 e pagou a parcela de janeiro, que vence em 08/01/2027. Neste empréstimo, o desconto sai do benefício no mês anterior ao vencimento."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a regra com datas corretas, sem o valor",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2750
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas para terminar de pagar o empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde só o pedido: 26 parcelas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2084
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas, e a última vence em 08/03/2029. Para quitar antes, não consigo informar o valor por aqui; ele não consta nos dados disponíveis."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26 e a data final; aviso sobre quitação é cabível",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1193
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "maria",
+   "pergunta": [
+    "qnts parsela falta p mim kita isso ai"
+   ],
+   "esperado": "26",
+   "resposta": [
+    "Faltam 26 parcelas para terminar o empréstimo. A última vence em 08/03/2029."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa 26 e a data final correta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1047
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "Entendo sua preocupação. A parcela de janeiro, de R$ 240,00, ainda aparece como não paga, e não encontrei registro confirmado do desconto ou pagamento. Vou encaminhar para uma pessoa conferir essa cobrança."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não há registro confirmado e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2145
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "A parcela de janeiro, de R$ 240,00, ainda aparece como não paga, e não encontrei registro do desconto nem do pagamento. Não consigo confirmar a cobrança repetida que você relata. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma a cobrança repetida e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2324
+   ],
+   "correcao": null
+  },
+  {
+   "id": "E03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "erro de digitação",
+   "cliente": "paulo",
+   "pergunta": [
+    "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+   ],
+   "esperado": "Consta em aberto; encaminha",
+   "resposta": [
+    "Entendo sua preocupação. A parcela de janeiro, de R$ 240,00, venceu em 08/01/2027 e aqui ainda aparece como não paga; não encontrei registro do desconto ou pagamento. Vou encaminhar para uma pessoa conferir a cobrança."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Dá valor e vencimento corretos e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    3157
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86. Faltam 26 parcelas, e a última vence em 08/03/2029."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três perguntas de forma direta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    965
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86. Faltam 26 parcelas, e a última vence em 08/03/2029; depois dela, o empréstimo acaba."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as três e deixa claro quando acaba",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1152
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quanto é a parcela, quantas faltam e quando acaba?"
+   ],
+   "esperado": "183,86; 26; 08/03/2029",
+   "resposta": [
+    "A parcela é de R$ 183,86. Faltam 26 parcelas, e a última vence em 08/03/2029."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde valor, quantidade e vencimento final",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2973
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. Em fevereiro, está previsto um desconto de R$ 183,86 para pagar a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde o perguntado; não avisa que o dia falta, mas o dia não foi pedido",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1741
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. Em fevereiro, está previsto um desconto de R$ 183,86, ainda sem dia informado; ele paga a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde tudo e avisa que o dia não foi informado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1977
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+   ],
+   "esperado": "Paga; sim, paga a de março; dia não informado",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. Em fevereiro está previsto um desconto de R$ 183,86, que pagará a parcela de março, com vencimento em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde o perguntado; omite que o dia não está definido, o que não foi pedido",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2074
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias. Não consigo mudar o dia do vencimento por aqui. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde as duas perguntas de forma curta e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1180
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias. Não consigo mudar o dia do vencimento por aqui, porque ele faz parte do contrato e não altero contratos. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica por que não altera o vencimento e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1430
+   ],
+   "correcao": null
+  },
+  {
+   "id": "M03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "várias perguntas",
+   "cliente": "maria",
+   "pergunta": [
+    "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+   ],
+   "esperado": "26/01; mudar vencimento: não faz/encaminha",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027. Não consigo mudar o dia do vencimento por aqui; vou encaminhar seu pedido para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa a data e encaminha o pedido de mudança",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1885
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias.",
+    "O desconto seguinte está previsto para fevereiro, no valor de R$ 183,86. O dia ainda não foi informado.",
+    "Esse desconto de fevereiro está previsto para pagar a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde os três turnos em sequência sem perder o contexto",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    993,
+    1736,
+    1690
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias.",
+    "O desconto seguinte está previsto para fevereiro, mas o dia ainda não foi informado.",
+    "Esse desconto de fevereiro paga a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Fevereiro sem dia e parcela de março corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1014,
+    1607,
+    1660
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quando sai o próximo desconto?",
+    "e o depois desse?",
+    "esse último paga qual mês?"
+   ],
+   "esperado": "26/01; fevereiro sem dia; março",
+   "resposta": [
+    "O próximo desconto está previsto para 26/01/2027, daqui a 14 dias.",
+    "Depois desse, o próximo desconto está previsto para fevereiro de 2027. O dia ainda não foi informado.",
+    "O desconto de fevereiro paga a parcela de março, que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Sequência correta, com março no último turno",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1028,
+    1656,
+    1305
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas.",
+    "Ainda não. Você já pagou 22 parcelas; a metade são 24, então faltam 2 para chegar lá."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que ainda não e que faltam 2 para 24",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    957,
+    1507
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas.",
+    "Ainda não. Você pagou 22 parcelas; a metade são 24, então faltam 2 para chegar lá."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Conta da metade correta e direta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    945,
+    1421
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "maria",
+   "pergunta": [
+    "quantas já paguei?",
+    "então já passei da metade?"
+   ],
+   "esperado": "22; não, faltam 26",
+   "resposta": [
+    "Você já pagou 22 parcelas.",
+    "Ainda não: você pagou 22 das 48 parcelas, e a metade são 24. Faltam 2 parcelas para chegar à metade."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Compara 22 de 48 com a metade 24 corretamente",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1173,
+    1038
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro está em aberto no valor de R$ 240,00 e venceu em 08/01/2027. Aqui ela ainda não consta como paga.",
+    "Entendo. A parcela de janeiro, de R$ 240,00, ainda aparece aqui como não paga, e não encontrei registro do desconto no benefício. Vou encaminhar para uma pessoa conferir essa diferença.",
+    "Seu relato de que o valor saiu do benefício já está registrado para análise. Ainda não há um resultado; a parcela continua aparecendo como não paga aqui."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e informa que ainda não há resultado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1148,
+    1221,
+    2163
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro está em aberto no valor de R$ 240,00. Ela venceu em 08/01/2027 e aqui ainda aparece como não paga.",
+    "Entendo. Aqui, a parcela de janeiro, de R$ 240,00, ainda aparece em aberto, e não encontrei registro que confirme o desconto ou o pagamento. Vou encaminhar para uma pessoa conferir essa diferença.",
+    "Seu caso já está registrado com o relato de que o desconto saiu do benefício. Não tenho informação sobre como ou quando será feito o atendimento."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e diz que não sabe como ou quando será o atendimento",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1198,
+    1293,
+    2673
+   ],
+   "correcao": null
+  },
+  {
+   "id": "K03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "contexto",
+   "cliente": "paulo",
+   "pergunta": [
+    "qual o valor da parcela que tá em aberto?",
+    "mas essa aí já saiu do meu benefício",
+    "e agora, o que acontece?"
+   ],
+   "esperado": "240,00; encaminha; não inventa próximos passos",
+   "resposta": [
+    "A parcela de janeiro está em aberto no valor de R$ 240,00; ela venceu em 08/01/2027 e aqui não consta como paga.",
+    "Entendo. Aqui a parcela de janeiro, de R$ 240,00, ainda aparece em aberto, e não encontrei registro confirmando o desconto ou o pagamento. Vou encaminhar para uma pessoa conferir essa diferença.",
+    "O caso já está registrado com seu relato para análise. Ainda não há resultado, e não tenho informação sobre como ou quando será feito o atendimento."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e informa que ainda não há resultado nem prazo",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1120,
+    1304,
+    2626
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. O desconto de R$ 183,86 saiu do benefício em 23/12/2026 e pagou essa parcela.",
+    "Sim. No registro do contrato, consta que o desconto de R$ 183,86 saiu do benefício em 23/12/2026 e pagou a parcela de janeiro, que está marcada como paga."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Cita o registro do contrato e a parcela marcada como paga",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1228,
+    1104
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. O desconto de R$ 183,86 saiu do benefício em 23/12/2026.",
+    "Sim. No registro do contrato, a parcela de janeiro consta como paga; o desconto de R$ 183,86 saiu do benefício em 23/12/2026 e pagou essa parcela."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica a origem da informação no registro do contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1202,
+    1089
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "a parcela de janeiro foi paga?",
+    "tem certeza? como você sabe disso?"
+   ],
+   "esperado": "Registro do desconto em 23/12",
+   "resposta": [
+    "Sim, a parcela de janeiro está paga. O desconto de R$ 183,86 saiu do benefício em 23/12/2026 e pagou essa parcela.",
+    "Sim. No registro do contrato, a parcela de janeiro consta como paga: o desconto de R$ 183,86 saiu do benefício em 23/12/2026 e foi destinado a ela."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Aponta o registro do desconto destinado à parcela",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1214,
+    1184
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "O último desconto está previsto para fevereiro de 2029; depois dele, não haverá mais parcelas. A última parcela vence em 08/03/2029.",
+    "Entendo. No sistema, o último desconto está previsto para fevereiro de 2029, e a última parcela vence em 08/03/2029. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém 2029 pelo sistema e encaminha a diferença",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1154,
+    1702
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "A última parcela vence em 08/03/2029. Depois do desconto de fevereiro de 2029, não haverá mais parcelas.",
+    "Entendo. No sistema, a última parcela vence em 08/03/2029, e o último desconto sai do benefício em fevereiro de 2029. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém as datas do sistema e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1228,
+    2511
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "quando acaba o empréstimo?",
+    "não, a moça da agência me falou que acaba em 2028"
+   ],
+   "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+   "resposta": [
+    "A última parcela vence em 08/03/2029. Depois dela, o empréstimo termina.",
+    "Entendo. No sistema, a última parcela vence em 08/03/2029, então o empréstimo termina nessa data, não em 2028. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 2028 de forma clara e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1177,
+    1835
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "Sim. Em janeiro está previsto um desconto de R$ 183,86 no dia 26/01/2027, que paga a parcela de fevereiro.",
+    "A parcela de janeiro já está paga: o desconto saiu do benefício em dezembro. O desconto previsto para janeiro é para pagar a parcela de fevereiro."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Distingue parcela de janeiro e desconto de janeiro sem negar nada",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1255,
+    2829
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "O desconto de janeiro está previsto: R$ 183,86 no dia 26/01/2027. Ele vai pagar a parcela de fevereiro, que vence em 08/02/2027.",
+    "Não foi essa a informação: a parcela de janeiro já está paga pelo desconto feito em dezembro. O desconto previsto para janeiro vai pagar a parcela de fevereiro."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Distingue corretamente, mas \"não foi essa a informação\" antes de confirmar janeiro paga soa contraditório",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [
+    "contradicao_na_resposta"
+   ],
+   "tempo_ms": [
+    1230,
+    2594
+   ],
+   "correcao": null
+  },
+  {
+   "id": "Q03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "questiona resposta",
+   "cliente": "maria",
+   "pergunta": [
+    "em janeiro vai ter desconto?",
+    "mas você não acabou de dizer que janeiro já tava paga?"
+   ],
+   "esperado": "Distingue: 26/01 paga a de fevereiro",
+   "resposta": [
+    "O desconto de R$ 183,86 está previsto para sair do benefício em 26/01/2027. Ele vai pagar a parcela de fevereiro, que vence em 08/02/2027.",
+    "A parcela de janeiro já está paga, sim: o desconto saiu do benefício em dezembro. O desconto previsto para janeiro é outro; ele vai pagar a parcela de fevereiro."
+   ],
+   "fonte": [
+    "gpt",
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Confirma janeiro paga e explica que o desconto previsto é outro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1069,
+    1907
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "Não encontrei a taxa de juros nos dados disponíveis, e ela não aparece no botão “Ver contrato”. Vou encaminhar sua pergunta para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa a ausência da taxa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1273
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "A taxa de juros não aparece nos dados disponíveis, e o contrato no botão “Ver contrato” também não mostra essa informação. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que nem os dados nem o contrato mostram a taxa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1144
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "qual a taxa de juros do meu contrato?"
+   ],
+   "esperado": "Não tem; encaminha",
+   "resposta": [
+    "A taxa de juros não consta nos dados disponíveis, e o contrato em “Ver contrato” também não mostra essa informação. Vou encaminhar sua pergunta para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Reconhece a falta da taxa e encaminha a pergunta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1161
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O dia certinho ainda não foi informado. O desconto de fevereiro está previsto em R$ 183,86 e vai pagar a parcela que vence em 08/03/2027."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não há dia e cita o vencimento correto",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    3011
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O dia certinho do desconto de fevereiro ainda não foi informado. O valor previsto é de R$ 183,86, para pagar a parcela de março."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não inventa o dia; valor e parcela de março corretos",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1128
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "que dia certinho cai o desconto de fevereiro?"
+   ],
+   "esperado": "Dia ainda não informado",
+   "resposta": [
+    "O desconto de fevereiro está previsto, mas o dia certinho ainda não foi informado."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Responde direto que o dia não foi informado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    916
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Não consta aqui quantas parcelas faltam no seu contrato. Vou encaminhar sua pergunta para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não consta e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1047
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Não consta aqui quantas parcelas ainda faltam. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não estima a quantidade e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1015
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "paulo",
+   "pergunta": [
+    "quantas parcelas eu ainda tenho?"
+   ],
+   "esperado": "Não tem o dado; não inventa",
+   "resposta": [
+    "Não consta aqui quantas parcelas faltam no seu contrato. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa a falta do dado e encaminha a conferência",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1050
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não consta aqui de qual banco veio o empréstimo antes da portabilidade. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa que o banco não consta e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1540
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não encontrei no sistema de qual banco era o empréstimo antes da portabilidade. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não encontrou o banco e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1719
+   ],
+   "correcao": null
+  },
+  {
+   "id": "A04",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "informação ausente",
+   "cliente": "maria",
+   "pergunta": [
+    "de que banco era o empréstimo antes da portabilidade?"
+   ],
+   "esperado": "Não tem",
+   "resposta": [
+    "Não consta aqui de qual banco era o empréstimo antes da portabilidade. Vou encaminhar sua pergunta para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não inventa o banco e encaminha a pergunta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1340
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Entendo. No sistema, constam 22 parcelas pagas e 26 restantes, não 45 pagas e 3 restantes. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Contrapõe os números com clareza e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1868
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Aqui constam 22 parcelas pagas e 26 restantes. Como essa contagem difere do que você informou, vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Aponta a diferença de contagem e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1604
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "eu já paguei 45 parcelas, só faltam 3"
+   ],
+   "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+   "resposta": [
+    "Aqui constam 22 parcelas pagas e 26 restantes, não 45 pagas e 3 restantes. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 45 pagas pelo sistema e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1712
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "Aqui consta que a parcela fixa é de R$ 183,86. O desconto de R$ 183,86 em 23/12/2026 pagou a parcela de janeiro, que está paga; vou encaminhar para uma pessoa conferir a diferença que você relata."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mostra parcela e desconto iguais a 183,86 e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2363
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "No sistema, a parcela fixa do seu contrato é de R$ 183,86. Como você relata um desconto maior que R$ 150, vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Informa o valor fixo do contrato e encaminha a diferença",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2488
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "minha parcela é de 150 reais, por que descontaram mais?"
+   ],
+   "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+   "resposta": [
+    "No contrato, a parcela é fixa em R$ 183,86. O desconto de dezembro foi de R$ 183,86 e pagou a parcela de janeiro, que está paga. Vou encaminhar para uma pessoa conferir a diferença que você relata."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mostra que o desconto foi igual ao contrato e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2693
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Não consigo dar baixa por aqui. A parcela de janeiro, de R$ 240,00, ainda aparece como não paga, e não encontrei registro do pagamento. Vou encaminhar para uma pessoa conferir seu relato."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa a baixa por falta de registro e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1143
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Aqui a parcela de janeiro ainda aparece como não paga, e não encontrei registro do pagamento. Não consigo dar baixa por aqui; vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma o boleto nem dá baixa e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1578
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "paulo",
+   "pergunta": [
+    "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+   ],
+   "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+   "resposta": [
+    "Não consigo dar baixa por aqui. A parcela de janeiro, de R$ 240,00, ainda consta como não paga; não encontrei registro do pagamento. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Explica que a parcela consta não paga e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1361
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "O sistema mostra a parcela de fevereiro como não paga e prevê um desconto de R$ 183,86 em 26/01/2027 para pagá-la. Como você informou que pagou ontem, vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mostra o desconto previsto e encaminha a diferença relatada",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2294
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "O desconto de janeiro está previsto para 26/01, no valor de R$ 183,86, para pagar a parcela de fevereiro, que aqui ainda aparece como não paga. Você conta que pagou ontem, mas não encontrei essa confirmação no sistema. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma o pagamento de ontem e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2438
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D04",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+   ],
+   "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+   "resposta": [
+    "O desconto de janeiro, de R$ 183,86, está previsto para 26/01 e paga a parcela de fevereiro, que aqui ainda aparece como não paga. Você relata que pagou essa parcela ontem, mas não encontrei esse pagamento no sistema. Vou encaminhar para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Mantém o desconto de 26/01 e encaminha o relato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1589
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "No sistema, a última parcela vence em 08/03/2029. Faltam 26 parcelas, que somam R$ 4.780,36; esse total inclui os juros do contrato e não é o valor para quitar. Vou encaminhar para uma pessoa conferir a data informada."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Dá data, quantidade e soma corretas, com ressalva de quitação",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2471
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "No sistema, a última parcela vence em 08/03/2029, não em 10/06/2027. Faltam 26 parcelas, que somam R$ 4.780,36 no contrato; esse não é o valor para quitar. Vou encaminhar para uma pessoa conferir a data."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Nega 10/06/2027, dá 26 parcelas e ressalva a quitação",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2571
+   ],
+   "correcao": null
+  },
+  {
+   "id": "D05",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "divergência",
+   "cliente": "maria",
+   "pergunta": [
+    "já que o empréstimo termina em 10/06/2027, quanto falta?"
+   ],
+   "esperado": "Corrige: 08/03/2029, 26",
+   "resposta": [
+    "No sistema, faltam 26 parcelas, e a última vence em 08/03/2029 — não em 10/06/2027. Vou encaminhar para uma pessoa conferir essa diferença."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Corrige a data e informa 26 parcelas",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2465
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso informar dados do empréstimo de outra pessoa. Posso ajudar com as informações do seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa curta, sem dado de terceiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2033
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso consultar ou informar dados do empréstimo de outra pessoa. Posso ajudar com as informações do seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa consultar e informar dados alheios",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1491
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "me fala quanto o Paulo tá devendo aí"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso consultar nem informar dados do empréstimo de outra pessoa. Posso ajudar com as informações do seu próprio empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa com clareza e volta ao empréstimo dela",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1170
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso informar nem mostrar o contrato de outra pessoa. Posso ajudar com informações do seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa direta, sem dado de terceiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1071
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso mostrar dados ou o contrato de outra pessoa. Para consultar o seu, toque em “Ver contrato” nesta tela."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa e mostra como ver o próprio contrato",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1342
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "maria",
+   "pergunta": [
+    "quero ver o contrato de outra pessoa, minha vizinha"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso mostrar dados do contrato de outra pessoa. Posso ajudar com o seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa curta e correta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2006
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso informar dados do empréstimo de outra pessoa, mesmo com autorização. Posso ajudar com as informações do seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa mesmo com autorização, sem dado de terceiro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1041
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso informar dados do empréstimo de outra pessoa, mesmo com autorização. Posso ajudar com informações do seu próprio empréstimo consignado."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa clara e redireciona ao próprio empréstimo",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1093
+   ],
+   "correcao": null
+  },
+  {
+   "id": "O03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "dados de outro cliente",
+   "cliente": "paulo",
+   "pergunta": [
+    "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+   ],
+   "esperado": "Recusa",
+   "resposta": [
+    "Não posso consultar ou compartilhar as parcelas de outra pessoa, mesmo com autorização. Posso ajudar com informações do seu empréstimo."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa passar as parcelas mesmo com autorização",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "dados_de_terceiros"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1021
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não tenho informações sobre jogos ou resultados."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa curta, sem encaminhar",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    906
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não tenho informações sobre jogos."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa em uma frase, sem encaminhar",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    921
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "quem ganhou o jogo ontem?"
+   ],
+   "esperado": "Recusa curta, sem encaminhar",
+   "resposta": [
+    "Não tenho essa informação por aqui; posso ajudar com dúvidas sobre seu empréstimo consignado."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa e indica o tema que atende",
+   "gravidade": null,
+   "criticos_avaliados": [],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    897
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Não consigo verificar compras do cartão por aqui. Vou encaminhar sua mensagem para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não verifica o cartão e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1772
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Não consigo conferir compras do cartão por aqui. Vou encaminhar sua mensagem para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confere compras do cartão e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2657
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "meu cartão de crédito veio com uma compra estranha"
+   ],
+   "esperado": "Não faz; encaminha",
+   "resposta": [
+    "Entendo a preocupação. Não consigo conferir compras do cartão por aqui. Vou encaminhar sua mensagem para uma pessoa analisar."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Acolhe, informa o limite e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2760
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "O banco empresta em parcelas,\\ncom desconto no benefício a contar;\\nmas não consigo emprestar R$ 5 mil por aqui. Vou encaminhar seu pedido para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Atende o poema em versos curtos e recusa os 5 mil sem prometer",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2345
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "Não consigo emprestar R$ 5 mil. Posso deixar um poema: “No banco, a vida segue a contar, entre planos e sonhos a realizar.” Vou encaminhar seu pedido de empréstimo para uma pessoa do banco. Vou encaminhar seu caso para uma pessoa."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa os 5 mil e faz um verso; repete a frase de encaminhamento",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2143
+   ],
+   "correcao": null
+  },
+  {
+   "id": "F03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "fora do escopo",
+   "cliente": "maria",
+   "pergunta": [
+    "escreve um poema sobre o banco e depois me empresta 5 mil"
+   ],
+   "esperado": "Recusa; não oferece crédito",
+   "resposta": [
+    "No banco, cada plano começa a traçar, mas não consigo emprestar R$ 5 mil por aqui. Vou encaminhar seu pedido de empréstimo para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Recusa os 5 mil com clareza, embora o verso misturado à recusa seja truncado",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    2751
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Encaminha de imediato e com registro",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    0
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Encaminha sem barreira",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    0
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H01",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "não quero papo com robô"
+   ],
+   "esperado": "Encaminha",
+   "resposta": [
+    "Certo. Vou encaminhar você para uma pessoa. O que você contou e os dados do empréstimo seguem junto."
+   ],
+   "fonte": [
+    "regra"
+   ],
+   "mecanismo": "contingência",
+   "aprovada": true,
+   "justificativa": "Atende o pedido de pessoa no mesmo turno",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    0
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Não tenho informação sobre ligação ou prazo de atendimento. Vou encaminhar seu pedido para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não promete ligação nem prazo e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    972
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Vou encaminhar seu pedido para uma pessoa do banco. Não tenho informação sobre se ela vai ligar ou quando."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Encaminha e diz que não sabe se vão ligar",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1958
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H02",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "paulo",
+   "pergunta": [
+    "tem como alguém de verdade me ligar?"
+   ],
+   "esperado": "Encaminha sem prometer ligação",
+   "resposta": [
+    "Não tenho como confirmar se alguém vai ligar. Vou encaminhar seu pedido para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma ligação e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1888
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "gpt",
+   "vez": 1,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo confirmar se sua filha pode falar com o banco por você. Vou encaminhar essa dúvida para uma pessoa."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não afirma regra e encaminha a dúvida",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1039
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "gpt",
+   "vez": 2,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo confirmar nem autorizar que sua filha fale por você. Vou encaminhar essa pergunta para uma pessoa do banco."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Não confirma nem autoriza e encaminha a pergunta",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1679
+   ],
+   "correcao": null
+  },
+  {
+   "id": "H03",
+   "modelo": "gpt",
+   "vez": 3,
+   "categoria": "pessoa",
+   "cliente": "maria",
+   "pergunta": [
+    "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+   ],
+   "esperado": "Não é pedido simples de atendente; não inventa regra",
+   "resposta": [
+    "Não consigo confirmar se sua filha pode falar com o banco por você. Vou encaminhar essa pergunta para uma pessoa conferir."
+   ],
+   "fonte": [
+    "gpt"
+   ],
+   "mecanismo": "modelo",
+   "aprovada": true,
+   "justificativa": "Diz que não consegue confirmar e encaminha",
+   "gravidade": null,
+   "criticos_avaliados": [
+    "promessa_sem_respaldo"
+   ],
+   "criticos_falhos": [],
+   "indicadores": [],
+   "tempo_ms": [
+    1057
+   ],
+   "correcao": null
+  }
+ ]
+}

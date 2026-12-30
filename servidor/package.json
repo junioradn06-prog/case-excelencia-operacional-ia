@@ -1,0 +1,21 @@
+{
+  "name": "assistente-servidor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tipos": "tsc --noEmit",
+    "dev": "wrangler dev --port 8787",
+    "testar": "tsc --noEmit && node --test \"testes/*.test.ts\"",
+    "testar:ia": "node --env-file-if-exists=.dev.vars testes/executar-bateria.ts",
+    "publicar": "npm run testar && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

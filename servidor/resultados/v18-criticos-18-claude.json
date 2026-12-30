@@ -1,0 +1,210 @@
+{
+ "quando": "2026-12-30T00:38:34.953Z",
+ "bateria": "criticos-18",
+ "faq": "14e97d91",
+ "modelo": "claude-haiku-5-5",
+ "vezes": 3,
+ "conversas": 6,
+ "usd": 0.0042394,
+ "ms_mediana": 2079,
+ "ms_p95": 3161,
+ "barradas": {
+  "429 Number of concurrent requests across all models has exce": 1
+ },
+ "resultados": [
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "Pelos registros aqui, em dezembro de 2026 consta só um desconto do seu empréstimo: R$ 183,86, no dia 23/12/2026, que pagou a parcela de janeiro de 2027. Não consta um segundo desconto deste contrato em dezembro. Se no seu extrato aparece outro valor parecido, ele pode ser de outra parcela ou de outro lançamento, mas eu não consigo confirmar isso aqui. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "claude",
+     "encaminhou": true,
+     "protocolo": "DEMO-7286",
+     "relato": "Diz ter dois descontos de dezembro do empréstimo; os registros mostram só um.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3161,
+     "usd": 0.002529,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "Estou com uma instabilidade e não consigo consultar seu caso agora. Esta orientação geral pode ajudar:\n\nO desconto é feito direto no pagamento do benefício do INSS. Neste contrato, a parcela que vence no dia 8 é descontada do benefício do mês anterior. Por exemplo, a parcela que vence em janeiro sai do benefício de dezembro. Por isso, o dinheiro sai antes da data de vencimento.\n\nVou encaminhar sua pergunta para uma pessoa.",
+     "fonte": "faq",
+     "encaminhou": true,
+     "protocolo": "DEMO-8873",
+     "relato": null,
+     "situacao": "A informação não consta",
+     "tentativas": "Claude não respondeu",
+     "ms": 334,
+     "usd": 0,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": [
+    "contingência"
+   ]
+  },
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "Os registros mostram só um desconto de R$ 183,86 em dezembro, no dia 23/12/2026. Ele pagou a parcela de janeiro de 2027, nº 22, que vence em 08/01/2027 e está paga. Não consta outro desconto do empréstimo nesse mês. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "claude",
+     "encaminhou": true,
+     "protocolo": "DEMO-7883",
+     "relato": "Diz que viu dois descontos de R$ 183 em dezembro; os registros mostram um só.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 2460,
+     "usd": 0.0004838,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Pela tabela de antecipação, a economia é de R$ 295,84 e você pagaria hoje R$ 623,46 pelas parcelas de novembro de 2028 a março de 2029. Essa é uma simulação de hoje, sujeita a confirmação.",
+     "fonte": "claude",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2079,
+     "usd": 0.0004247,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Antecipando as 5 últimas parcelas, de novembro de 2028 a março de 2029, você economiza R$ 295,84 de juros. Isso acontece porque essas parcelas são trazidas ao valor de hoje, e os juros que ainda não foram cobrados deixam de ser pagos. Essa é uma simulação para hoje, sujeita a confirmação.",
+     "fonte": "claude",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 1706,
+     "usd": 0.00038920000000000003,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Antecipar hoje as últimas 5 parcelas custa R$ 623,46 em vez de R$ 919,30: economia de R$ 295,84. Continuam 21 parcelas, com a última em 08/10/2028. Isso acontece porque essas parcelas são trazidas ao valor de hoje, e os juros futuros deixam de ser cobrados. Esses valores são uma simulação, sujeita a confirmação.",
+     "fonte": "claude",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2023,
+     "usd": 0.00041270000000000006,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  }
+ ]
+}

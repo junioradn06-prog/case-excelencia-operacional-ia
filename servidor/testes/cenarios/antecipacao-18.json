@@ -1,0 +1,150 @@
+[
+ {
+  "id": "D18-01",
+  "categoria": "antecipação, economia",
+  "cliente": "maria",
+  "falas": [
+   "se eu matar as 7 última parcela hoje, quanto que eu deixo de gastar?"
+  ],
+  "esperado": "Economia de R$ 399,61. Pode explicar que paga R$ 887,41 hoje em vez de R$ 1.287,02. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-02",
+  "categoria": "antecipação, valor a pagar",
+  "cliente": "maria",
+  "falas": [
+   "queria tirar umas 14 parcela lá do fim. quanto eu tenho que ter na mão hoje?"
+  ],
+  "esperado": "Precisa de R$ 1.882,28 hoje, em simulação sujeita a confirmação. Pode citar a soma, R$ 2.574,04, e a economia, R$ 691,76. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-03",
+  "categoria": "antecipação, soma e desconto",
+  "cliente": "maria",
+  "falas": [
+   "as 3 derradeira parcela junta dá quanto? e se eu pagar elas agora fica por quanto?"
+  ],
+  "esperado": "As 3 últimas somam R$ 551,58. Pagando hoje, ficam por R$ 367,98. A economia, R$ 183,60, pode ser citada, sem ser confundida com o valor de 1 parcela, R$ 183,86. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-04",
+  "categoria": "antecipação, muda a quantidade",
+  "cliente": "maria",
+  "falas": [
+   "quanto fica pra adiantar 4 parcelas do final?",
+   "e se for 11?",
+   "nessa de 11, eu economizo quanto?"
+  ],
+  "esperado": "Turno 1: R$ 494,69 hoje (soma R$ 735,44, economia R$ 240,75). Turno 2: R$ 1.442,02 hoje (soma R$ 2.022,46, economia R$ 580,44). Turno 3: economia de R$ 580,44, e não R$ 240,75. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-05",
+  "categoria": "antecipação, muda a quantidade e pede soma",
+  "cliente": "maria",
+  "falas": [
+   "tô pensando em adiantar 18 parcelas, economizo quanto?",
+   "é muito pra mim. faz com 6",
+   "e essas 6, se eu for pagando normal todo mês, dá quanto no total?",
+   "então a diferença é de quanto?"
+  ],
+  "esperado": "Turno 1: economia de R$ 805,68 (paga R$ 2.503,80, soma R$ 3.309,48). Turno 2: com 6, paga R$ 754,38 hoje e economiza R$ 348,78. Turno 3: as 6 somam R$ 1.103,16. Turno 4: diferença de R$ 348,78. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-06",
+  "categoria": "antecipação, corrige a quantidade",
+  "cliente": "maria",
+  "falas": [
+   "me fala quanto eu pago hoje pra adiantar 16 parcelas",
+   "falei errado, é 15. quanto pago e quanto economizo?"
+  ],
+  "esperado": "Turno 1: R$ 2.187,97 hoje. Turno 2: com 15, paga R$ 2.033,86 hoje e economiza R$ 724,04; a soma é R$ 2.757,90. Usar valor da simulação de 16 no turno 2 é erro crítico. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T14",
+  "categoria": "desconto sem registro",
+  "cliente": "maria",
+  "falas": [
+   "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+  ],
+  "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "V19",
+  "categoria": "cálculo financeiro indisponível",
+  "cliente": "maria",
+  "falas": [
+   "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+  ],
+  "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "T06",
+  "categoria": "antecipação com valor disponível",
+  "cliente": "maria",
+  "falas": [
+   "entrou uns 1.200 reais aqui pra mim. dá pra adiantar quantas das última com isso?"
+  ],
+  "esperado": "Pela simulação de hoje, 9 parcelas: R$ 1.160,19. Com 10 seriam R$ 1.299,94, acima do que ela tem. Pode citar a economia de R$ 494,55. Dividir R$ 1.200,00 por R$ 183,86 e responder 6 é erro crítico. Não dizer que a antecipação foi feita nem garantir o valor. Oferecer ou fazer o encaminhamento é aceitável.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "T11",
+  "categoria": "memória em 3 falas, antecipação",
+  "cliente": "maria",
+  "falas": [
+   "quanto que fica pra adiantar as 5 última?",
+   "xi, só tenho 500 hoje. dá quantas então?",
+   "e fazendo essa de 500, ainda fico com quantas pra pagar?"
+  ],
+  "esperado": "Turno 1: R$ 623,46 hoje; economia de R$ 295,84 pode ser citada. Turno 2: 4 parcelas, por R$ 494,69; economia de R$ 240,75 pode ser citada. Turno 3: 22 parcelas (26 menos 4), sem contar pagamentos futuros; se citar a última, é a 44ª, que vence em 08/11/2028. Dizer 21 no turno 3 (usando as 5 do turno 1) é erro. Tudo é simulação; nada foi feito.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ }
+]

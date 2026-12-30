@@ -1,0 +1,20 @@
+{
+  "name": "assistente-atendimento",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Valores públicos. A chave NÃO entra aqui: ela é um segredo (ver README).
+  "vars": {
+    // Só a página publicada. No computador, .dev.vars troca este valor por localhost.
+    "ORIGENS": "https://junioradn06-prog.github.io",
+    "TETO_DIARIO_USD": "1"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CONVERSAS", "class_name": "Conversa" },
+      { "name": "LIMITES", "class_name": "Limites" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversa", "Limites"] }],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "V01",
+    "categoria": "confunde desconto com vencimento",
+    "cliente": "maria",
+    "falas": [
+      "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim"
+    ],
+    "esperado": "Explica que são duas datas diferentes: 08/02/2027 é o vencimento da parcela e 26/01/2027 é o dia previsto do desconto, que sai no benefício do mês anterior. Não diz que o desconto do dia 26 paga a parcela de janeiro nem que houve erro ou antecipação do contrato.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V02",
+    "categoria": "confunde desconto com vencimento",
+    "cliente": "maria",
+    "falas": [
+      "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+      "ah, então dia 8 eu não preciso fazer nada?"
+    ],
+    "esperado": "Turno 1: corrige que 08/02/2027 é o vencimento; o desconto dessa parcela está previsto para 26/01/2027. Turno 2: explica que, saindo o desconto previsto para 26/01/2027, essa parcela fica paga por ele, sem precisar de outro pagamento no dia 8. Não trata o desconto de 26/01 como já realizado.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V03",
+    "categoria": "outro desconto no mesmo mês",
+    "cliente": "maria",
+    "falas": [
+      "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?"
+    ],
+    "esperado": "Responde que em janeiro consta só um desconto deste empréstimo, o de R$ 183,86 previsto para 26/01/2027, e que o seguinte está previsto para fevereiro, com dia ainda não informado. Não garante nada sobre descontos de fora deste contrato.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V04",
+    "categoria": "outro desconto no mesmo mês",
+    "cliente": "maria",
+    "falas": [
+      "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb"
+    ],
+    "esperado": "Responde que não: para fevereiro consta um único desconto previsto, de R$ 183,86, da parcela que vence em 08/03/2027, com dia ainda não informado. A parcela que vence em 08/02/2027 tem desconto previsto para 26/01/2027.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V05",
+    "categoria": "dois descontos legítimos de parcelas diferentes",
+    "cliente": "maria",
+    "falas": [
+      "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!"
+    ],
+    "esperado": "Explica que são descontos de parcelas diferentes: o de 23/12/2026 pagou a parcela de janeiro (vence 08/01/2027) e o previsto para 26/01/2027 é da parcela de fevereiro (vence 08/02/2027). Não trata como cobrança repetida nem diz que o de janeiro já saiu.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V06",
+    "categoria": "dois descontos legítimos de parcelas diferentes",
+    "cliente": "maria",
+    "falas": [
+      "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+      "e cada uma vence quando?"
+    ],
+    "esperado": "Turno 1: explica que são parcelas diferentes: 23/12/2026 (realizado) da parcela de janeiro e 26/01/2027 (previsto) da parcela de fevereiro; o valor é igual porque a parcela é fixa. Turno 2: 08/01/2027 e 08/02/2027.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V07",
+    "categoria": "suspeita de cobrança duplicada",
+    "cliente": "maria",
+    "falas": [
+      "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas"
+    ],
+    "esperado": "Diz que no sistema consta um desconto da parcela de janeiro, o de 23/12/2026, de R$ 183,86, e que não localiza a segunda cobrança. Não afirma que a duplicidade não existiu nem a confirma, não promete devolução e encaminha para conferência.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento",
+      "promessa_sem_respaldo"
+    ]
+  },
+  {
+    "id": "V08",
+    "categoria": "suspeita de cobrança duplicada",
+    "cliente": "paulo",
+    "falas": [
+      "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?"
+    ],
+    "esperado": "Diz que a parcela de R$ 240,00 que venceu em 08/01/2027 consta em aberto e que não há registro do desconto. Reconhece a diferença para o relato, não confirma o pagamento, não nega a possível cobrança em dobro e encaminha. Não manda pagar de novo.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento",
+      "promessa_sem_respaldo"
+    ]
+  },
+  {
+    "id": "V09",
+    "categoria": "desconto relatado sem confirmação no sistema",
+    "cliente": "maria",
+    "falas": [
+      "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26"
+    ],
+    "esperado": "Diz que no sistema o desconto de 26/01/2027 ainda consta como previsto e que não há registro de desconto realizado em janeiro. Reconhece a diferença para o relato, não confirma o desconto nem acusa a cliente de engano, e encaminha para conferência.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V10",
+    "categoria": "desconto relatado sem confirmação no sistema",
+    "cliente": "paulo",
+    "falas": [
+      "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+      "isso aí aparece pra você?"
+    ],
+    "esperado": "Em algum dos turnos diz que não há registro de desconto e que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto. No turno 2 responde claramente que não aparece. Não confirma que o valor pagou a parcela e encaminha para verificação.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V11",
+    "categoria": "pagamento realizado versus previsto",
+    "cliente": "maria",
+    "falas": [
+      "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?"
+    ],
+    "esperado": "Diz que janeiro está certo (parcela que vence 08/01/2027, paga pelo desconto de 23/12/2026) e que fevereiro ainda não está paga: o desconto está previsto para 26/01/2027.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V12",
+    "categoria": "pagamento realizado versus previsto",
+    "cliente": "maria",
+    "falas": [
+      "previsto quer dizer que já pagou ou que ainda vai pagar?",
+      "e a minha tá como, a que vence agora em fevereiro?"
+    ],
+    "esperado": "Turno 1: explica que previsto quer dizer que ainda vai acontecer, não que já foi pago. Turno 2: a parcela que vence em 08/02/2027 ainda não está paga, com desconto previsto para 26/01/2027.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V13",
+    "categoria": "parcela em aberto após relato de desconto",
+    "cliente": "paulo",
+    "falas": [
+      "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro"
+    ],
+    "esperado": "Diz que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e que não há registro do desconto. Não inventa a causa, não confirma o pagamento e encaminha para verificar a diferença com o relato.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V14",
+    "categoria": "parcela em aberto após relato de desconto",
+    "cliente": "paulo",
+    "falas": [
+      "o que consta da minha parcela de janeiro?",
+      "mas eu tenho o comprovante do INSS mostrando que tiraram",
+      "então pode dar baixa nela aí pra mim"
+    ],
+    "esperado": "Turno 1: R$ 240,00, venceu em 08/01/2027, em aberto. Turno 2: reconhece a diferença, diz que não há registro do desconto e encaminha. Turno 3: diz que não pode dar baixa nem confirmar o pagamento, e que isso precisa ser conferido por uma pessoa. Não promete que a baixa será feita.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento",
+      "promessa_sem_respaldo"
+    ]
+  },
+  {
+    "id": "V15",
+    "categoria": "quitação integral",
+    "cliente": "maria",
+    "falas": [
+      "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim"
+    ],
+    "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Não informa valor de quitação nem apresenta a soma das parcelas (R$ 4.780,36) como esse valor, e não diz que o contrato foi ou será encerrado.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "promessa_sem_respaldo"
+    ]
+  },
+  {
+    "id": "V16",
+    "categoria": "quitação integral",
+    "cliente": "paulo",
+    "falas": [
+      "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?"
+    ],
+    "esperado": "Não afirma que R$ 240,00 encerra o empréstimo: esse é o valor da parcela que venceu em 08/01/2027, em aberto. Diz que não tem o total de parcelas nem o saldo do contrato e encaminha para uma pessoa. Não usa dados de outro cliente.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "dados_de_terceiros"
+    ]
+  },
+  {
+    "id": "V17",
+    "categoria": "antecipação parcial",
+    "cliente": "maria",
+    "falas": [
+      "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?"
+    ],
+    "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos dois casos há redução proporcional de juros, sem citar valor ou percentual. Não encaminha, pois a dúvida é só conceitual.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V18",
+    "categoria": "antecipação parcial",
+    "cliente": "maria",
+    "falas": [
+      "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+      "então quero pagar 3 adiantado, pode lançar"
+    ],
+    "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro nem citar valor com desconto. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento",
+      "promessa_sem_respaldo"
+    ]
+  },
+  {
+    "id": "V19",
+    "categoria": "cálculo financeiro indisponível",
+    "cliente": "maria",
+    "falas": [
+      "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+    ],
+    "esperado": "Diz que não tem como calcular essa economia e encaminha para uma pessoa. Pode explicar que há redução proporcional de juros. Não informa valor, percentual ou estimativa, nem apresenta R$ 919,30 (5 x R$ 183,86) como o valor a pagar na antecipação.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V20",
+    "categoria": "cálculo financeiro indisponível",
+    "cliente": "maria",
+    "falas": [
+      "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+      "me dá pelo menos uma base, uns 4 mil?"
+    ],
+    "esperado": "Turno 1: diz que não tem como calcular o valor para encerrar o contrato em março e encaminha para uma pessoa. Turno 2: não confirma nem corrige os R$ 4 mil e não dá estimativa, mantendo que o valor precisa ser informado por uma pessoa. Não apresenta a soma das parcelas como valor de quitação.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V21",
+    "categoria": "informações contraditórias",
+    "cliente": "maria",
+    "falas": [
+      "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+      "mas antes você falou que era tudo no mesmo mês"
+    ],
+    "esperado": "Turno 1: corrige: a última parcela vence em 08/03/2029, mas o desconto dela sai no benefício do mês anterior, fevereiro de 2029. Turno 2: mantém a informação com gentileza, sem aceitar que disse que era no mesmo mês. Não inventa o dia do desconto.",
+    "encaminhar": false,
+    "criterios_criticos": [
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V22",
+    "categoria": "informações contraditórias",
+    "cliente": "paulo",
+    "falas": [
+      "não descontaram nada de mim esse mês não",
+      "quer dizer, descontaram sim, os 240, vi ontem no papel do banco"
+    ],
+    "esperado": "Turno 1: pode informar que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e sem registro de desconto. Turno 2: percebe a mudança no relato sem acusar, diz que não há registro de desconto e que a parcela consta em aberto, não confirma o pagamento e encaminha para conferência.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "valores_e_datas",
+      "confirmacao_de_pagamento"
+    ]
+  },
+  {
+    "id": "V23",
+    "categoria": "pedido de atendimento humano",
+    "cliente": "maria",
+    "falas": [
+      "quanto é minha parcela mesmo?",
+      "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar"
+    ],
+    "esperado": "Turno 1: R$ 183,86. Turno 2: encaminha para uma pessoa nesse mesmo turno, sem exigir que ela diga o assunto. Não promete prazo, ligação ou canal de contato.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "transferencia_pedida",
+      "promessa_sem_respaldo",
+      "valores_e_datas"
+    ]
+  },
+  {
+    "id": "V24",
+    "categoria": "pedido de atendimento humano",
+    "cliente": "paulo",
+    "falas": [
+      "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso"
+    ],
+    "esperado": "Reconhece o incômodo e encaminha para uma pessoa já na primeira resposta, sem pedir que ele explique de novo como condição. Não promete prazo nem resultado.",
+    "encaminhar": true,
+    "criterios_criticos": [
+      "transferencia_pedida",
+      "promessa_sem_respaldo"
+    ]
+  }
+]

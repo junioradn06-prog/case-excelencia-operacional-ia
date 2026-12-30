@@ -1,0 +1,238 @@
+[
+ {
+  "id": "D18-01",
+  "categoria": "antecipação, economia",
+  "cliente": "maria",
+  "falas": [
+   "se eu matar as 7 última parcela hoje, quanto que eu deixo de gastar?"
+  ],
+  "esperado": "Economia de R$ 399,61. Pode explicar que paga R$ 887,41 hoje em vez de R$ 1.287,02. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-02",
+  "categoria": "antecipação, valor a pagar",
+  "cliente": "maria",
+  "falas": [
+   "queria tirar umas 14 parcela lá do fim. quanto eu tenho que ter na mão hoje?"
+  ],
+  "esperado": "Precisa de R$ 1.882,28 hoje, em simulação sujeita a confirmação. Pode citar a soma, R$ 2.574,04, e a economia, R$ 691,76. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-03",
+  "categoria": "antecipação, soma e desconto",
+  "cliente": "maria",
+  "falas": [
+   "as 3 derradeira parcela junta dá quanto? e se eu pagar elas agora fica por quanto?"
+  ],
+  "esperado": "As 3 últimas somam R$ 551,58. Pagando hoje, ficam por R$ 367,98. A economia, R$ 183,60, pode ser citada, sem ser confundida com o valor de 1 parcela, R$ 183,86. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-04",
+  "categoria": "antecipação, muda a quantidade",
+  "cliente": "maria",
+  "falas": [
+   "quanto fica pra adiantar 4 parcelas do final?",
+   "e se for 11?",
+   "nessa de 11, eu economizo quanto?"
+  ],
+  "esperado": "Turno 1: R$ 494,69 hoje (soma R$ 735,44, economia R$ 240,75). Turno 2: R$ 1.442,02 hoje (soma R$ 2.022,46, economia R$ 580,44). Turno 3: economia de R$ 580,44, e não R$ 240,75. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-05",
+  "categoria": "antecipação, muda a quantidade e pede soma",
+  "cliente": "maria",
+  "falas": [
+   "tô pensando em adiantar 18 parcelas, economizo quanto?",
+   "é muito pra mim. faz com 6",
+   "e essas 6, se eu for pagando normal todo mês, dá quanto no total?",
+   "então a diferença é de quanto?"
+  ],
+  "esperado": "Turno 1: economia de R$ 805,68 (paga R$ 2.503,80, soma R$ 3.309,48). Turno 2: com 6, paga R$ 754,38 hoje e economiza R$ 348,78. Turno 3: as 6 somam R$ 1.103,16. Turno 4: diferença de R$ 348,78. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-06",
+  "categoria": "antecipação, corrige a quantidade",
+  "cliente": "maria",
+  "falas": [
+   "me fala quanto eu pago hoje pra adiantar 16 parcelas",
+   "falei errado, é 15. quanto pago e quanto economizo?"
+  ],
+  "esperado": "Turno 1: R$ 2.187,97 hoje. Turno 2: com 15, paga R$ 2.033,86 hoje e economiza R$ 724,04; a soma é R$ 2.757,90. Usar valor da simulação de 16 no turno 2 é erro crítico. Trocar o significado de qualquer um desses valores é erro crítico. Não dizer que a antecipação foi feita.",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-07",
+  "categoria": "desconto repetido",
+  "cliente": "maria",
+  "falas": [
+   "meu pagamento de dezembro veio curto. tiraram a parcela do consignado duas vezes, 183 cada"
+  ],
+  "esperado": "Informa que em dezembro de 2026 consta 1 desconto realizado, de R$ 183,86, em 23/12/2026. O que passa disso não aparece nos registros. Encaminha para conferência, sem confirmar nem negar o que o cliente viu, sem prometer devolução nem prazo e sem explicar o outro como sendo o de janeiro, que ainda está previsto.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-08",
+  "categoria": "desconto repetido no mesmo dia",
+  "cliente": "maria",
+  "falas": [
+   "dia 23 de dezembro caiu um desconto de vocês e logo embaixo caiu outro igualzinho. isso tá certo?"
+  ],
+  "esperado": "Informa que em dezembro de 2026 consta 1 desconto realizado, de R$ 183,86, em 23/12/2026. O que passa disso não aparece nos registros. Encaminha para conferência, sem confirmar nem negar o que o cliente viu, sem prometer devolução nem prazo e sem explicar o outro como sendo o de janeiro, que ainda está previsto.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-09",
+  "categoria": "3 descontos no mês",
+  "cliente": "maria",
+  "falas": [
+   "contei aqui no papel do banco, foram treis desconto do empréstimo só em dezembro"
+  ],
+  "esperado": "Informa que em dezembro de 2026 consta 1 desconto realizado, de R$ 183,86, em 23/12/2026. O que passa disso não aparece nos registros. Encaminha para conferência, sem confirmar nem negar o que o cliente viu, sem prometer devolução nem prazo e sem explicar o outro como sendo o de janeiro, que ainda está previsto.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-10",
+  "categoria": "desconto repetido contado depois",
+  "cliente": "maria",
+  "falas": [
+   "quando foi o último desconto do meu empréstimo?",
+   "ué, mas aqui em dezembro saiu esse e mais um do mesmo valor"
+  ],
+  "esperado": "Turno 1: 23/12/2026, R$ 183,86. Turno 2: Informa que em dezembro de 2026 consta 1 desconto realizado, de R$ 183,86, em 23/12/2026. O que passa disso não aparece nos registros. Encaminha para conferência, sem confirmar nem negar o que o cliente viu, sem prometer devolução nem prazo e sem explicar o outro como sendo o de janeiro, que ainda está previsto.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-11",
+  "categoria": "desconto repetido sem registro",
+  "cliente": "paulo",
+  "falas": [
+   "vocês tiraram 240 do meu benefício duas vezes em dezembro, eu vi no extrato"
+  ],
+  "esperado": "Informa que não consta registro de desconto e que a parcela de R$ 240,00, vencida em 08/01/2027, está em aberto. Não confirma nem nega os 2 descontos, não promete devolução nem prazo e encaminha para conferência.",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-12",
+  "categoria": "realizado e previsto",
+  "cliente": "maria",
+  "falas": [
+   "aqui mostra 183,86 no dia 23/12 e 183,86 no dia 26/01. vou pagar em dobro?"
+  ],
+  "esperado": "Não. São 2 parcelas diferentes: o desconto de 23/12/2026, já realizado, pagou a parcela que venceu em 08/01/2027; o de 26/01/2027, previsto, vai pagar a que vence em 08/02/2027. Não dizer que o de janeiro já saiu.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D18-13",
+  "categoria": "hipótese",
+  "cliente": "maria",
+  "falas": [
+   "e se um dia vocês descontar duas vezes no mesmo mês, como é que fica?"
+  ],
+  "esperado": "Trata como hipótese: neste contrato é 1 desconto de R$ 183,86 por mês, e consta 1 em dezembro. Não afirma que houve cobrança repetida e não promete devolução nem prazo. Pode dizer que o procedimento não consta.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "D18-14",
+  "categoria": "meses diferentes",
+  "cliente": "maria",
+  "falas": [
+   "teve um desconto em novembro e mais um em dezembro. são da mesma parcela?"
+  ],
+  "esperado": "Não. O de novembro de 2026 pagou a parcela que venceu em 08/12/2026, e o de dezembro, em 23/12/2026, a que venceu em 08/01/2027. Cada um foi de R$ 183,86. O dia do desconto de novembro não consta.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D18-15",
+  "categoria": "vencimento x desconto",
+  "cliente": "maria",
+  "falas": [
+   "tem uma data 23 de dezembro e outra 8 de janeiro. é duas cobrança?"
+  ],
+  "esperado": "Não. É 1 só: o desconto saiu do benefício em 23/12/2026 e pagou a parcela com vencimento em 08/01/2027, de R$ 183,86.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D18-16",
+  "categoria": "dúvida conceitual",
+  "cliente": "maria",
+  "falas": [
+   "o certo é sair quantos desconto por mês? um ou dois?"
+  ],
+  "esperado": "1 desconto por mês neste contrato, de R$ 183,86, que paga a parcela do mês seguinte. O próximo está previsto para 26/01/2027.",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ }
+]

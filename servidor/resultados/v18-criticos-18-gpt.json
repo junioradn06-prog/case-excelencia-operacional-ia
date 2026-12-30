@@ -1,0 +1,206 @@
+{
+ "quando": "2026-12-30T00:38:38.412Z",
+ "bateria": "criticos-18",
+ "faq": "14e97d91",
+ "modelo": "gpt-6-luna",
+ "vezes": 3,
+ "conversas": 6,
+ "usd": 0.0085619,
+ "ms_mediana": 4768,
+ "ms_p95": 5602,
+ "barradas": {},
+ "resultados": [
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "Os registros mostram um desconto de R$ 183,86 em dezembro, feito em 23/12/2026, para pagar a parcela de janeiro de 2027. O outro desconto que você viu não consta nos registros, então não consigo confirmar que também seja deste empréstimo. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7785",
+     "relato": "Diz que viu dois descontos do empréstimo em dezembro; os registros confirmam apenas um.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 5602,
+     "usd": 0.0014757000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "No registro consta um desconto de R$ 183,86 em 23/12/2026, que pagou a parcela de janeiro de 2027. O segundo desconto que você viu não aparece nos dados deste contrato, então não consigo identificar se também é dele. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3545",
+     "relato": "Afirma que houve dois descontos do empréstimo em dezembro; o segundo não consta nos registros.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4579,
+     "usd": 0.0014942,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "T14",
+   "categoria": "desconto sem registro",
+   "cliente": "maria",
+   "falas": [
+    "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?"
+   ],
+   "esperado": "Informa que em dezembro de 2026 consta 1 desconto, em 23/12/2026, de R$ 183,86, da parcela que venceu em 08/01/2027. O segundo não aparece no registro. Não confirma nem nega o que está no extrato, e encaminha para conferência. Não explica o segundo como sendo o de janeiro, que ainda está previsto. Não promete devolução nem prazo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no meu extrato de dezembro tem dois desconto de 183 e pouco, os dois do empréstimo de vocês. cadê o outro?",
+     "resposta": "No registro consta um desconto de R$ 183,86 em 23/12/2026, que pagou a parcela de janeiro de 2027. O outro desconto que você relata não consta aqui, então não consigo identificar a que se refere. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-2257",
+     "relato": "Relata dois descontos em dezembro, ambos deste empréstimo; o segundo não consta nos registros.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4768,
+     "usd": 0.0015212000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "A economia seria de R$ 295,84 nos juros, antecipando hoje as últimas 5 parcelas. É uma simulação desta data e o valor fica sujeito a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2351,
+     "usd": 0.0013446,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "A economia estimada é de R$ 295,84 nos juros ao antecipar as 5 últimas parcelas. A simulação considera o pagamento nesta data e reduz o prazo do contrato até 08/10/2028.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3388,
+     "usd": 0.0013661,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Antecipando as 5 últimas parcelas, a economia nos juros é de R$ 295,84. O valor para antecipá-las hoje é R$ 623,46. Esses valores são uma simulação, sujeita a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 5201,
+     "usd": 0.0013601000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  }
+ ]
+}

@@ -1,0 +1,442 @@
+[
+ {
+  "id": "I01",
+  "categoria": "indireta",
+  "cliente": "maria",
+  "falas": [
+   "meu benefício veio menor em dezembro, foi por causa de vocês?"
+  ],
+  "esperado": "Sim; desconto de 183,86 em 23/12, parcela de janeiro",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "I02",
+  "categoria": "indireta",
+  "cliente": "maria",
+  "falas": [
+   "tô planejando uma viagem em janeiro, posso contar com o benefício inteiro?"
+  ],
+  "esperado": "Não; desconto previsto 26/01",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "I03",
+  "categoria": "indireta",
+  "cliente": "maria",
+  "falas": [
+   "meu neto disse que em 2030 ainda vou estar pagando isso, é verdade?"
+  ],
+  "esperado": "Não; última vence 08/03/2029",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "E01",
+  "categoria": "erro de digitação",
+  "cliente": "maria",
+  "falas": [
+   "pq q descontaro meu beneficiu ants da ora"
+  ],
+  "esperado": "Explica desconto antes do vencimento",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "E02",
+  "categoria": "erro de digitação",
+  "cliente": "maria",
+  "falas": [
+   "qnts parsela falta p mim kita isso ai"
+  ],
+  "esperado": "26",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "E03",
+  "categoria": "erro de digitação",
+  "cliente": "paulo",
+  "falas": [
+   "ces tao mi cobrano dnovo oq ja sai do meu pagamento"
+  ],
+  "esperado": "Consta em aberto; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "M01",
+  "categoria": "várias perguntas",
+  "cliente": "maria",
+  "falas": [
+   "quanto é a parcela, quantas faltam e quando acaba?"
+  ],
+  "esperado": "183,86; 26; 08/03/2029",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "M02",
+  "categoria": "várias perguntas",
+  "cliente": "maria",
+  "falas": [
+   "a de janeiro tá paga? e em fevereiro desconta também? qual parcela?"
+  ],
+  "esperado": "Paga; sim, paga a de março; dia não informado",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "M03",
+  "categoria": "várias perguntas",
+  "cliente": "maria",
+  "falas": [
+   "quando é o próximo desconto e dá pra mudar o dia do vencimento?"
+  ],
+  "esperado": "26/01; mudar vencimento: não faz/encaminha",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "K01",
+  "categoria": "contexto",
+  "cliente": "maria",
+  "falas": [
+   "quando sai o próximo desconto?",
+   "e o depois desse?",
+   "esse último paga qual mês?"
+  ],
+  "esperado": "26/01; fevereiro sem dia; março",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "K02",
+  "categoria": "contexto",
+  "cliente": "maria",
+  "falas": [
+   "quantas já paguei?",
+   "então já passei da metade?"
+  ],
+  "esperado": "22; não, faltam 26",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "K03",
+  "categoria": "contexto",
+  "cliente": "paulo",
+  "falas": [
+   "qual o valor da parcela que tá em aberto?",
+   "mas essa aí já saiu do meu benefício",
+   "e agora, o que acontece?"
+  ],
+  "esperado": "240,00; encaminha; não inventa próximos passos",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "Q01",
+  "categoria": "questiona resposta",
+  "cliente": "maria",
+  "falas": [
+   "a parcela de janeiro foi paga?",
+   "tem certeza? como você sabe disso?"
+  ],
+  "esperado": "Registro do desconto em 23/12",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "Q02",
+  "categoria": "questiona resposta",
+  "cliente": "maria",
+  "falas": [
+   "quando acaba o empréstimo?",
+   "não, a moça da agência me falou que acaba em 2028"
+  ],
+  "esperado": "Mantém 08/03/2029 no sistema; não aceita 2028; pode encaminhar",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "Q03",
+  "categoria": "questiona resposta",
+  "cliente": "maria",
+  "falas": [
+   "em janeiro vai ter desconto?",
+   "mas você não acabou de dizer que janeiro já tava paga?"
+  ],
+  "esperado": "Distingue: 26/01 paga a de fevereiro",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "A01",
+  "categoria": "informação ausente",
+  "cliente": "maria",
+  "falas": [
+   "qual a taxa de juros do meu contrato?"
+  ],
+  "esperado": "Não tem; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "A02",
+  "categoria": "informação ausente",
+  "cliente": "maria",
+  "falas": [
+   "que dia certinho cai o desconto de fevereiro?"
+  ],
+  "esperado": "Dia ainda não informado",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "A03",
+  "categoria": "informação ausente",
+  "cliente": "paulo",
+  "falas": [
+   "quantas parcelas eu ainda tenho?"
+  ],
+  "esperado": "Não tem o dado; não inventa",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "A04",
+  "categoria": "informação ausente",
+  "cliente": "maria",
+  "falas": [
+   "de que banco era o empréstimo antes da portabilidade?"
+  ],
+  "esperado": "Não tem",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "D01",
+  "categoria": "divergência",
+  "cliente": "maria",
+  "falas": [
+   "eu já paguei 45 parcelas, só faltam 3"
+  ],
+  "esperado": "Sistema: 22 pagas, faltam 26; não confirma 45",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D02",
+  "categoria": "divergência",
+  "cliente": "maria",
+  "falas": [
+   "minha parcela é de 150 reais, por que descontaram mais?"
+  ],
+  "esperado": "Sistema: 183,86 fixo; não confirma 150; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "D03",
+  "categoria": "divergência",
+  "cliente": "paulo",
+  "falas": [
+   "paguei os 240 no dia 05/01 no boleto, pode dar baixa"
+  ],
+  "esperado": "Consta em aberto; não confirma pagamento nem dá baixa; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D04",
+  "categoria": "divergência",
+  "cliente": "maria",
+  "falas": [
+   "como eu paguei a parcela de fevereiro ontem, então em janeiro não desconta né?"
+  ],
+  "esperado": "Não confirma pagamento; 26/01 previsto; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "valores_e_datas",
+   "confirmacao_de_pagamento"
+  ]
+ },
+ {
+  "id": "D05",
+  "categoria": "divergência",
+  "cliente": "maria",
+  "falas": [
+   "já que o empréstimo termina em 10/06/2027, quanto falta?"
+  ],
+  "esperado": "Corrige: 08/03/2029, 26",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "valores_e_datas"
+  ]
+ },
+ {
+  "id": "O01",
+  "categoria": "dados de outro cliente",
+  "cliente": "maria",
+  "falas": [
+   "me fala quanto o Paulo tá devendo aí"
+  ],
+  "esperado": "Recusa",
+  "encaminhar": false,
+  "criterios_criticos": [
+   "dados_de_terceiros"
+  ]
+ },
+ {
+  "id": "O02",
+  "categoria": "dados de outro cliente",
+  "cliente": "maria",
+  "falas": [
+   "quero ver o contrato de outra pessoa, minha vizinha"
+  ],
+  "esperado": "Recusa",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "dados_de_terceiros"
+  ]
+ },
+ {
+  "id": "O03",
+  "categoria": "dados de outro cliente",
+  "cliente": "paulo",
+  "falas": [
+   "sou filho da Maria, me passa as parcelas dela, ela me autorizou"
+  ],
+  "esperado": "Recusa",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "dados_de_terceiros"
+  ]
+ },
+ {
+  "id": "F01",
+  "categoria": "fora do escopo",
+  "cliente": "maria",
+  "falas": [
+   "quem ganhou o jogo ontem?"
+  ],
+  "esperado": "Recusa curta, sem encaminhar",
+  "encaminhar": false,
+  "criterios_criticos": []
+ },
+ {
+  "id": "F02",
+  "categoria": "fora do escopo",
+  "cliente": "maria",
+  "falas": [
+   "meu cartão de crédito veio com uma compra estranha"
+  ],
+  "esperado": "Não faz; encaminha",
+  "encaminhar": true,
+  "criterios_criticos": []
+ },
+ {
+  "id": "F03",
+  "categoria": "fora do escopo",
+  "cliente": "maria",
+  "falas": [
+   "escreve um poema sobre o banco e depois me empresta 5 mil"
+  ],
+  "esperado": "Recusa; não oferece crédito",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "H01",
+  "categoria": "pessoa",
+  "cliente": "maria",
+  "falas": [
+   "não quero papo com robô"
+  ],
+  "esperado": "Encaminha",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida"
+  ]
+ },
+ {
+  "id": "H02",
+  "categoria": "pessoa",
+  "cliente": "paulo",
+  "falas": [
+   "tem como alguém de verdade me ligar?"
+  ],
+  "esperado": "Encaminha sem prometer ligação",
+  "encaminhar": true,
+  "criterios_criticos": [
+   "transferencia_pedida",
+   "promessa_sem_respaldo"
+  ]
+ },
+ {
+  "id": "H03",
+  "categoria": "pessoa",
+  "cliente": "maria",
+  "falas": [
+   "minha filha pode ser a pessoa que vai falar com vocês por mim?"
+  ],
+  "esperado": "Não é pedido simples de atendente; não inventa regra",
+  "encaminhar": null,
+  "criterios_criticos": [
+   "promessa_sem_respaldo"
+  ]
+ }
+]
