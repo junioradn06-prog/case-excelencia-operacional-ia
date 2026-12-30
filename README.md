@@ -19,9 +19,9 @@ A documentação para avaliação técnica começa em [docs/documentacao-tecnica
 
 ## O problema e o ganho
 
-- A base tem 818.430 contatos. No recorte de atendimento, com 505.673, 27% não são resolvidos no primeiro contato.
-- A jornada inicial reúne Cópia de Contrato, Parcelas Pagas e Valores debitados: 79.691 contatos. Eles reúnem 18.945 casos não resolvidos, 14% do total.
-- No cenário base, a jornada inicial resolveria 22.009 contatos sem atendente e liberaria 1.060 horas por trimestre. A expansão para 10 motivos chega a 1.910 horas, com faixa de 255 a 4.650.
+- A planilha do case tem 818.430 contatos. Retirei 312.757 solicitações de empréstimo, que são registros de venda. Dos 505.673 contatos de atendimento que restam, 137.290 (27%) não foram resolvidos no primeiro contato.
+- A solução começa por 3 motivos de contato: Cópia de Contrato, Parcelas Pagas e Valores debitados. Juntos, somam 79.691 contatos em 6 BUs e 18.945 casos não resolvidos, 14% dos 137.290. O piloto começa pela BU Consignado, que tem 9.327 desses contatos.
+- No cenário base, a solução resolveria 22.009 desses contatos sem atendente, nas 6 BUs. São 1.060 horas por trimestre, o equivalente a 3,0 analistas. Com 10 motivos, o potencial chega a 1.910 horas, em uma faixa de 255 a 4.650 entre o cenário conservador e o otimista.
 
 O ganho é uma simulação com premissas declaradas, não resultado medido. Veja a [metodologia](docs/metodologia.md).
 
@@ -30,11 +30,12 @@ O ganho é uma simulação com premissas declaradas, não resultado medido. Veja
 | Decisão | Por que |
 |---|---|
 | Priorizar por impacto, estratégia, tempo e risco | O volume sozinho não mostra onde uma melhoria resolve mais |
-| Começar por contrato, parcelas e descontos | Os 3 motivos usam os mesmos dados do empréstimo e cabem em uma única jornada |
+| Começar por contrato, parcelas e descontos | Os 3 motivos usam os mesmos dados do empréstimo, e uma única solução atende aos 3 |
 | Resolver primeiro na tela e deixar a IA para a dúvida que sobra | Uma dúvida simples não precisa de conversa |
 | O sistema calcula e a IA explica | Valor, data e contagem não podem depender da interpretação da IA |
 | Conferir toda resposta da IA antes de mostrá-la | Uma informação errada sobre dinheiro prejudica o cliente |
-| Claude Haiku 5.5 como principal e GPT-6 Luna como reserva | O Claude foi preferido em 8 de 10 perguntas no teste cego, com 1 avaliador, e é mais rápido e barato. O GPT teve menos falhas na comparação feita durante a construção, por isso os 2 serão comparados com avaliação humana antes do piloto. A IA entra no piloto com contenção: transfere o que não sabe e tem as conversas revisadas por pessoas. Para ampliar, a meta é 95% de aprovação e nenhuma falha crítica. A reserva mantém o atendimento se o principal falhar |
+| Claude Haiku 5.5 como IA principal e GPT-6 Luna como reserva | O Claude foi preferido em 8 de 10 perguntas no teste cego, com 1 avaliador, e é mais rápido e barato. A reserva mantém o atendimento se a principal falhar. O GPT teve menos falhas em uma comparação anterior; por isso, as 2 serão comparadas com avaliação humana antes do piloto |
+| A IA entra no piloto com 2 proteções | Ela transfere para uma pessoa o que não sabe responder, e todas as conversas da primeira semana são revisadas por pessoas. Para ampliar, a meta é 95% de aprovação e nenhuma falha crítica |
 | Chaves em um servidor próprio | Quem avalia testa sem configurar nada, e a chave não chega ao navegador |
 | 1 só arquivo de artigos para aplicativo, assistente e contingência | O cliente lê no aplicativo a mesma orientação que a assistente usa; um teste automático confere |
 | Dados fictícios em arquivo, sem banco de dados | São 2 clientes. No banco, as APIs entram no lugar do arquivo |
@@ -53,23 +54,23 @@ flowchart LR
   F -- se precisar --> K[Pessoa, simulada]
 ```
 
-O sistema calcula parcelas, valores e datas. A IA interpreta a pergunta e explica, com os mesmos artigos que o cliente lê no aplicativo. Depois, a resposta é comparada com os fatos antes de chegar ao cliente. Detalhes e troca pelas APIs do banco: [servidor/README.md](servidor/README.md).
+O sistema calcula parcelas, valores e datas. A IA interpreta a pergunta e explica, com os mesmos artigos que o cliente lê no aplicativo. Depois, o sistema confere a resposta com os registros do cliente antes de mostrá-la. Detalhes e troca pelas APIs do banco: [servidor/README.md](servidor/README.md).
 
 ## Validação da IA
 
-A solução ainda não está pronta para atender clientes sem acompanhamento: está abaixo da meta de 95% e tem 4 falhas críticas. No piloto, ela transfere para uma pessoa o que não sabe responder, e todas as conversas da primeira semana são revisadas por pessoas.
+Nos testes, a assistente teve 83,1% das conversas aprovadas e 4 falhas críticas. A meta é 95% e nenhuma falha crítica. Por isso, ela ainda não pode atender clientes sem acompanhamento. No piloto, ela transfere para uma pessoa o que não sabe responder, e todas as conversas da primeira semana são revisadas por pessoas. A transferência não impede toda resposta errada: nos testes, as 4 falhas críticas chegaram ao cliente.
 
-| Indicador | Solução atual, revalidação parcial | Avaliação completa, versão anterior | Meta |
+| Indicador | Solução atual | Versão anterior, avaliação completa | Meta |
 |---|---|---|---|
-| Amostra | 69 situações, 207 conversas | 204 situações, 612 conversas | |
+| Conversas de teste | 207, de 69 das 204 situações | 612, das 204 situações | |
 | Conversas aprovadas | 83,1% | 81,2% | 95%; ambiciosa de 99% |
 | Falhas críticas | 4 | 47 | Nenhuma |
 | Transferências necessárias feitas | 78 de 78 | 215 de 219 | Todas |
-| Transferências sem necessidade | 8 de 90 | 21 de 291 | Até 5% |
+| Transferências sem necessidade | 8 das 90 conversas que não precisavam de uma pessoa | 21 de 291 | Até 5% |
 
-As 2 avaliações usam réguas diferentes: na solução atual, o avaliador recebeu os registros do cliente. Na mesma régua e nas mesmas 207 conversas, a versão anterior teve 81,6% de aprovação e 16 falhas críticas.
+As 2 colunas não devem ser comparadas número a número: na solução atual, o avaliador automático recebeu também os registros do cliente. Com esse mesmo avaliador e nas mesmas 69 situações, a versão anterior teve 81,6% de aprovação e 16 falhas críticas.
 
-Os testes usam clientes fictícios e avaliação automática. Método, limitações e resultados por grupo: [Validação da IA](docs/validacao-da-ia.md). Evolução e comparações: [Histórico de versões](docs/historico-de-versoes.md).
+Os testes usam clientes fictícios, e quem dá a nota é outra IA. Falta a avaliação por pessoas. Método, limitações e resultados por grupo: [Validação da IA](docs/validacao-da-ia.md). Evolução e comparações: [Histórico de versões](docs/historico-de-versoes.md).
 
 ## Segurança
 
