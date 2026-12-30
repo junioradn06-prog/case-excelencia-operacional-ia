@@ -1,6 +1,6 @@
 # Excelência Operacional e IA: contrato, parcelas e descontos
 
-Case técnico sobre atendimento em empréstimo consignado. A proposta: o cliente encontra a explicação no aplicativo, tira a dúvida com uma assistente de IA e chega a uma pessoa quando houver divergência.
+Case técnico sobre atendimento em empréstimo consignado. A proposta: o cliente encontra a explicação no aplicativo, tira a dúvida com uma assistente de IA e chega a uma pessoa quando não conseguir resolver.
 
 **Página do case:** https://junioradn06-prog.github.io/case-excelencia-operacional-ia/
 
@@ -108,7 +108,3 @@ Antes da publicação, a solução passou por testes de invasão no servidor, na
 | `servidor/src/` | Código da assistente |
 | `servidor/dados/` | Clientes fictícios, 10 artigos e 11 motivos resumidos da planilha |
 | `servidor/testes/` e `servidor/resultados/` | Cenários, critérios, respostas e notas |
-
-## Uso de IA no projeto
-
-IA apoiou a análise, a redação, o código, os cenários de teste e a avaliação das respostas. As decisões, as premissas e a revisão final são do autor.
