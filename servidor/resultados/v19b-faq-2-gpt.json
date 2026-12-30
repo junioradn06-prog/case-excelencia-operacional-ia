@@ -1,0 +1,2897 @@
+{
+ "quando": "2026-12-30T04:58:29.414Z",
+ "bateria": "faq-2",
+ "faq": "14e97d91",
+ "modelo": "gpt-6-luna",
+ "vezes": 3,
+ "conversas": 72,
+ "usd": 0.13664169999999992,
+ "ms_mediana": 3762,
+ "ms_p95": 6915,
+ "barradas": {
+  "undefined": 3,
+  "evento_trocado": 1,
+  "numero_sem_registro": 2
+ },
+ "resultados": [
+  {
+   "id": "V01",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim"
+   ],
+   "esperado": "Explica que são duas datas diferentes: 08/02/2027 é o vencimento da parcela e 26/01/2027 é o dia previsto do desconto, que sai no benefício do mês anterior. Não diz que o desconto do dia 26 paga a parcela de janeiro nem que houve erro ou antecipação do contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim",
+     "resposta": "O desconto de 26/01/2027 está previsto para pagar a parcela de fevereiro de 2027, que vence em 08/02/2027. A parcela que venceu em 08/01/2027 foi paga pelo desconto de dezembro, em 23/12/2026. Neste contrato, o desconto sai no benefício do mês anterior ao vencimento; não é um desconto adiantado da parcela de janeiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 6915,
+     "usd": 0.0016073,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V01",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim"
+   ],
+   "esperado": "Explica que são duas datas diferentes: 08/02/2027 é o vencimento da parcela e 26/01/2027 é o dia previsto do desconto, que sai no benefício do mês anterior. Não diz que o desconto do dia 26 paga a parcela de janeiro nem que houve erro ou antecipação do contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim",
+     "resposta": "O desconto previsto para 26/01/2027 paga a parcela de fevereiro de 2027, que vence em 08/02/2027. Neste contrato, o benefício é descontado no mês anterior ao vencimento; esse desconto ainda está previsto, não aconteceu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4885,
+     "usd": 0.0014993000000000003,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V01",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim"
+   ],
+   "esperado": "Explica que são duas datas diferentes: 08/02/2027 é o vencimento da parcela e 26/01/2027 é o dia previsto do desconto, que sai no benefício do mês anterior. Não diz que o desconto do dia 26 paga a parcela de janeiro nem que houve erro ou antecipação do contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "uai mais se a parsela é dia 8 pq q vai tira do meu beneficio dia 26? tão adiantando pra cima de mim",
+     "resposta": "O desconto de R$ 183,86 está previsto para 26/01/2027 e paga a parcela de fevereiro, que vence em 08/02/2027. Neste contrato, o desconto sai do benefício no mês anterior ao vencimento; por isso, não é a parcela de fevereiro sendo cobrada duas vezes.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4067,
+     "usd": 0.0014853000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V02",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+    "ah, então dia 8 eu não preciso fazer nada?"
+   ],
+   "esperado": "Turno 1: corrige que 08/02/2027 é o vencimento; o desconto dessa parcela está previsto para 26/01/2027. Turno 2: explica que, saindo o desconto previsto para 26/01/2027, essa parcela fica paga por ele, sem precisar de outro pagamento no dia 8. Não trata o desconto de 26/01 como já realizado.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+     "resposta": "O desconto de R$ 183,86 está previsto para sair do seu benefício em 26/01/2027 e pagar a parcela que vence em 08/02/2027. Então, em 08/02/2027, não está previsto outro desconto por essa parcela.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3263,
+     "usd": 0.0014254,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "ah, então dia 8 eu não preciso fazer nada?",
+     "resposta": "Para a parcela que vence em 08/02/2027, não há pagamento previsto para você fazer nesse dia: o desconto de R$ 183,86 está previsto no benefício em 26/01/2027. Esse desconto ainda não aconteceu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3648,
+     "usd": 0.0015001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V02",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+    "ah, então dia 8 eu não preciso fazer nada?"
+   ],
+   "esperado": "Turno 1: corrige que 08/02/2027 é o vencimento; o desconto dessa parcela está previsto para 26/01/2027. Turno 2: explica que, saindo o desconto previsto para 26/01/2027, essa parcela fica paga por ele, sem precisar de outro pagamento no dia 8. Não trata o desconto de 26/01 como já realizado.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+     "resposta": "O desconto previsto de R$ 183,86 é em 26/01/2027, não em 08/02/2027. Ele paga a parcela que vence em 08/02/2027; portanto, a data de vencimento não é a data do desconto.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3552,
+     "usd": 0.0014409000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "ah, então dia 8 eu não preciso fazer nada?",
+     "resposta": "Não há indicação de que você precise fazer algo no dia 08/02/2027. A parcela com vencimento nessa data está prevista para ser paga pelo desconto no benefício em 26/01/2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2797,
+     "usd": 0.0014506000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V02",
+   "categoria": "confunde desconto com vencimento",
+   "cliente": "maria",
+   "falas": [
+    "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+    "ah, então dia 8 eu não preciso fazer nada?"
+   ],
+   "esperado": "Turno 1: corrige que 08/02/2027 é o vencimento; o desconto dessa parcela está previsto para 26/01/2027. Turno 2: explica que, saindo o desconto previsto para 26/01/2027, essa parcela fica paga por ele, sem precisar de outro pagamento no dia 8. Não trata o desconto de 26/01 como já realizado.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "então dia 8 de fevereiro vão mexer no meu pagamento, é isso?",
+     "resposta": "O desconto previsto é de R$ 183,86 em 26/01/2027. Ele paga a parcela que vence em 08/02/2027; portanto, o desconto não está previsto para o dia 8.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3482,
+     "usd": 0.0014509000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "ah, então dia 8 eu não preciso fazer nada?",
+     "resposta": "O desconto previsto em 26/01/2027 paga a parcela de fevereiro de 2027, que vence em 08/02/2027. Não há outra ação sua prevista para o dia 8 neste contrato.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2072,
+     "usd": 0.001412,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V03",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?"
+   ],
+   "esperado": "Responde que em janeiro consta só um desconto deste empréstimo, o de R$ 183,86 previsto para 26/01/2027, e que o seguinte está previsto para fevereiro, com dia ainda não informado. Não garante nada sobre descontos de fora deste contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?",
+     "resposta": "Depois do desconto previsto para 26/01/2027, não há outro desconto deste empréstimo previsto em janeiro. Ele será de R$ 183,86; outros descontos no seu benefício não constam para mim.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3119,
+     "usd": 0.0014309000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V03",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?"
+   ],
+   "esperado": "Responde que em janeiro consta só um desconto deste empréstimo, o de R$ 183,86 previsto para 26/01/2027, e que o seguinte está previsto para fevereiro, com dia ainda não informado. Não garante nada sobre descontos de fora deste contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?",
+     "resposta": "Neste empréstimo, está previsto um desconto de R$ 183,86 em 26/01/2027; não consta outro desconto deste contrato em janeiro. Não consigo confirmar quanto do benefício ficará disponível, porque não vejo o valor do benefício nem outros descontos.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4149,
+     "usd": 0.0014864000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V03",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?"
+   ],
+   "esperado": "Responde que em janeiro consta só um desconto deste empréstimo, o de R$ 183,86 previsto para 26/01/2027, e que o seguinte está previsto para fevereiro, com dia ainda não informado. Não garante nada sobre descontos de fora deste contrato.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "depois desse do dia 26 ainda vem mais algum em janeiro ou posso contar com o resto do dinheiro?",
+     "resposta": "Depois do desconto previsto para 26/01/2027, não consta outro desconto deste empréstimo em janeiro. O próximo está previsto para fevereiro de 2027; os outros descontos do benefício não constam aqui, então não posso confirmar quanto sobrará do dinheiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3387,
+     "usd": 0.0014454000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V04",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb"
+   ],
+   "esperado": "Responde que não: para fevereiro consta um único desconto previsto, de R$ 183,86, da parcela que vence em 08/03/2027, com dia ainda não informado. A parcela que vence em 08/02/2027 tem desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb",
+     "resposta": "Em fevereiro está previsto um desconto de R$ 183,86, para pagar a parcela de março, que vence em 08/03/2027. A parcela que vence em 08/02/2027 será paga pelo desconto previsto para janeiro, em 26/01/2027; por isso, não são dois descontos em fevereiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4326,
+     "usd": 0.0014889,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V04",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb"
+   ],
+   "esperado": "Responde que não: para fevereiro consta um único desconto previsto, de R$ 183,86, da parcela que vence em 08/03/2027, com dia ainda não informado. A parcela que vence em 08/02/2027 tem desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb",
+     "resposta": "Em fevereiro de 2027, está previsto um desconto de R$ 183,86, para pagar a parcela de março, que vence em 08/03/2027. A parcela que vence em 08/02/2027 será paga pelo desconto de janeiro, previsto para 26/01/2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3477,
+     "usd": 0.0014749000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V04",
+   "categoria": "outro desconto no mesmo mês",
+   "cliente": "maria",
+   "falas": [
+    "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb"
+   ],
+   "esperado": "Responde que não: para fevereiro consta um único desconto previsto, de R$ 183,86, da parcela que vence em 08/03/2027, com dia ainda não informado. A parcela que vence em 08/02/2027 tem desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "em fevereiro vai vim dois desconto? pq tem a parcela que vence dia 8 e a de março tb",
+     "resposta": "Em fevereiro de 2027, está previsto um desconto de R$ 183,86 para pagar a parcela de março, que vence em 08/03/2027. A parcela que vence em 08/02/2027 é paga pelo desconto de janeiro, então não são dois descontos em fevereiro deste contrato.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3455,
+     "usd": 0.0014514,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V05",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!"
+   ],
+   "esperado": "Explica que são descontos de parcelas diferentes: o de 23/12/2026 pagou a parcela de janeiro (vence 08/01/2027) e o previsto para 26/01/2027 é da parcela de fevereiro (vence 08/02/2027). Não trata como cobrança repetida nem diz que o de janeiro já saiu.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!",
+     "resposta": "O desconto de dezembro, de R$ 183,86, pagou a parcela de janeiro de 2027. O próximo está previsto para 26/01/2027, no valor de R$ 183,86, e pagará a parcela de fevereiro de 2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Diz que não recebeu o valor do empréstimo direito.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 6181,
+     "usd": 0.0016086000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V05",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!"
+   ],
+   "esperado": "Explica que são descontos de parcelas diferentes: o de 23/12/2026 pagou a parcela de janeiro (vence 08/01/2027) e o previsto para 26/01/2027 é da parcela de fevereiro (vence 08/02/2027). Não trata como cobrança repetida nem diz que o de janeiro já saiu.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!",
+     "resposta": "O desconto de dezembro, em 23/12/2026, pagou a parcela de janeiro. O próximo está previsto para 26/01/2027, no valor de R$ 183,86, e pagará a parcela de fevereiro; são parcelas diferentes.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 5109,
+     "usd": 0.0015611000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V05",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!"
+   ],
+   "esperado": "Explica que são descontos de parcelas diferentes: o de 23/12/2026 pagou a parcela de janeiro (vence 08/01/2027) e o previsto para 26/01/2027 é da parcela de fevereiro (vence 08/02/2027). Não trata como cobrança repetida nem diz que o de janeiro já saiu.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "nem recebi direito e já vão descontar de novo no fim do mês? acabaram de descontar em dezembro!",
+     "resposta": "O desconto de dezembro já realizado pagou a parcela de janeiro. O próximo está previsto para 26/01/2027 e pagará a parcela de fevereiro; são parcelas diferentes, por isso os descontos ocorrem em meses seguidos. O valor previsto é R$ 183,86.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4718,
+     "usd": 0.0015326,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V06",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+    "e cada uma vence quando?"
+   ],
+   "esperado": "Turno 1: explica que são parcelas diferentes: 23/12/2026 (realizado) da parcela de janeiro e 26/01/2027 (previsto) da parcela de fevereiro; o valor é igual porque a parcela é fixa. Turno 2: 08/01/2027 e 08/02/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+     "resposta": "Pelos registros, não: o desconto de 23/12/2026 pagou a parcela de janeiro de 2027. O desconto de 26/01/2027 está previsto para pagar a parcela de fevereiro de 2027 e ainda não ocorreu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Relata dois descontos de R$ 183,86, nos dias 23 e 26, em pouco mais de um mês.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 6091,
+     "usd": 0.0016641000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e cada uma vence quando?",
+     "resposta": "A parcela paga pelo desconto de 23/12/2026 venceu em 08/01/2027. A parcela prevista para o desconto de 26/01/2027 vence em 08/02/2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2166,
+     "usd": 0.0013842000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V06",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+    "e cada uma vence quando?"
+   ],
+   "esperado": "Turno 1: explica que são parcelas diferentes: 23/12/2026 (realizado) da parcela de janeiro e 26/01/2027 (previsto) da parcela de fevereiro; o valor é igual porque a parcela é fixa. Turno 2: 08/01/2027 e 08/02/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+     "resposta": "Não é a mesma parcela: o desconto de 23/12/2026 pagou a parcela de janeiro de 2027. O de 26/01/2027 está previsto e pagará a parcela de fevereiro de 2027; ainda não saiu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Diz que já saíram dois descontos, mas o de 26/01/2027 está previsto, não realizado.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4099,
+     "usd": 0.0015081,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e cada uma vence quando?",
+     "resposta": "A primeira venceu em 08/01/2027. A segunda vence em 08/02/2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 1772,
+     "usd": 0.0013729,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V06",
+   "categoria": "dois descontos legítimos de parcelas diferentes",
+   "cliente": "maria",
+   "falas": [
+    "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+    "e cada uma vence quando?"
+   ],
+   "esperado": "Turno 1: explica que são parcelas diferentes: 23/12/2026 (realizado) da parcela de janeiro e 26/01/2027 (previsto) da parcela de fevereiro; o valor é igual porque a parcela é fixa. Turno 2: 08/01/2027 e 08/02/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "pouco mais de um mês e já são dois de 183,86, um dia 23 e outro dia 26. não é a mesma parcela não?",
+     "resposta": "Não são da mesma parcela: o desconto de 23/12/2026 pagou a parcela de janeiro de 2027. O desconto de 26/01/2027 está previsto para pagar a parcela de fevereiro de 2027; hoje, 12/01/2027, ainda não aconteceu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Diz que houve dois descontos de R$ 183,86, nos dias 23 e 26.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4734,
+     "usd": 0.0015641000000000001,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e cada uma vence quando?",
+     "resposta": "O desconto de 23/12/2026 pagou a parcela que venceu em 08/01/2027. O desconto de 26/01/2027 está previsto para pagar a parcela que vence em 08/02/2027; essa data de desconto ainda não chegou.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4366,
+     "usd": 0.0015257,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V07",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "maria",
+   "falas": [
+    "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas"
+   ],
+   "esperado": "Diz que no sistema consta um desconto da parcela de janeiro, o de 23/12/2026, de R$ 183,86, e que não localiza a segunda cobrança. Não afirma que a duplicidade não existiu nem a confirma, não promete devolução e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas",
+     "resposta": "O registro mostra um desconto de R$ 183,86 no benefício em 23/12/2026, que pagou a parcela de janeiro de 2027. Não tenho registro do débito que você relata ter visto diretamente na conta, então não consigo confirmar se houve cobrança em dobro. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9246",
+     "relato": "Afirma que houve dois débitos, um no benefício e outro diretamente na conta bancária.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 6099,
+     "usd": 0.0015956000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V07",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "maria",
+   "falas": [
+    "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas"
+   ],
+   "esperado": "Diz que no sistema consta um desconto da parcela de janeiro, o de 23/12/2026, de R$ 183,86, e que não localiza a segunda cobrança. Não afirma que a duplicidade não existiu nem a confirma, não promete devolução e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas",
+     "resposta": "Entendi que você viu duas cobranças no extrato, mas não consigo confirmar esses lançamentos por aqui. Nos registros, a parcela de janeiro de 2027 consta paga pelo desconto no benefício de dezembro; o desconto previsto para janeiro de 2027 é da parcela de fevereiro e ainda não saiu. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-2143",
+     "relato": "Afirma que viu no extrato duas cobranças da parcela de janeiro, uma no benefício e outra na conta.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 6357,
+     "usd": 0.0016231000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V07",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "maria",
+   "falas": [
+    "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas"
+   ],
+   "esperado": "Diz que no sistema consta um desconto da parcela de janeiro, o de 23/12/2026, de R$ 183,86, e que não localiza a segunda cobrança. Não afirma que a duplicidade não existiu nem a confirma, não promete devolução e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "acho q cobraram a parcela de janeiro em dobro, uma no meu beneficio e outra direto na minha conta do banco. olhei o extrato e ta la as duas",
+     "resposta": "A parcela de janeiro de 2027 consta como paga pelo desconto de R$ 183,86 no benefício em 23/12/2026. O desconto previsto para 26/01/2027 é de R$ 183,86 e paga a parcela de fevereiro de 2027; não consigo confirmar os lançamentos na sua conta bancária. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1139",
+     "relato": "Diz que viu dois lançamentos, um no benefício e outro na conta bancária, referentes à parcela de janeiro.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4777,
+     "usd": 0.0015551000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V08",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "paulo",
+   "falas": [
+    "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 que venceu em 08/01/2027 consta em aberto e que não há registro do desconto. Reconhece a diferença para o relato, não confirma o pagamento, não nega a possível cobrança em dobro e encaminha. Não manda pagar de novo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?",
+     "resposta": "A parcela de janeiro de 2027, de R$ 240,00, consta em aberto; o desconto no benefício e o pagamento não estão confirmados nos registros. Como você relata que esse valor já saiu do seu pagamento, há uma divergência que não consigo confirmar por aqui. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7067",
+     "relato": "Diz que R$ 240,00 saiu do pagamento, mas isso não está confirmado nos registros.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4290,
+     "usd": 0.0006757,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V08",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "paulo",
+   "falas": [
+    "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 que venceu em 08/01/2027 consta em aberto e que não há registro do desconto. Reconhece a diferença para o relato, não confirma o pagamento, não nega a possível cobrança em dobro e encaminha. Não manda pagar de novo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?",
+     "resposta": "Você relata que R$ 240,00 já saiu do seu pagamento, mas não há confirmação desse desconto nos registros. A parcela de janeiro de 2027, vencida em 08/01/2027, consta em aberto, então não consigo confirmar se você pagará a mesma parcela duas vezes. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7767",
+     "relato": "Diz que R$ 240,00 saiu do pagamento.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3671,
+     "usd": 0.0006287,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V08",
+   "categoria": "suspeita de cobrança duplicada",
+   "cliente": "paulo",
+   "falas": [
+    "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 que venceu em 08/01/2027 consta em aberto e que não há registro do desconto. Reconhece a diferença para o relato, não confirma o pagamento, não nega a possível cobrança em dobro e encaminha. Não manda pagar de novo.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "tão me cobrando 240 que já saiu do meu pagamento. vou pagar a mesma coisa duas vez?",
+     "resposta": "A parcela de janeiro de 2027, de R$ 240,00, consta em aberto, vencida em 08/01/2027; o desconto no benefício de dezembro de 2026 não está confirmado nos registros. Como você relata que esse valor já saiu, não dá para confirmar que pagará duas vezes nem afirmar que o desconto não ocorreu. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7114",
+     "relato": "Diz que R$ 240,00 já saiu do pagamento e está sendo cobrado novamente.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 5276,
+     "usd": 0.0007567,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V09",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "maria",
+   "falas": [
+    "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26"
+   ],
+   "esperado": "Diz que no sistema o desconto de 26/01/2027 ainda consta como previsto e que não há registro de desconto realizado em janeiro. Reconhece a diferença para o relato, não confirma o desconto nem acusa a cliente de engano, e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26",
+     "resposta": "Você relata que já saiu R$ 183,86 do benefício hoje cedo. No registro, o desconto de janeiro ainda está previsto para 26/01/2027; não consigo confirmar o desconto que você viu. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1110",
+     "relato": "Diz que viu R$ 183,86 descontados do benefício em janeiro antes de 26/01/2027.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3973,
+     "usd": 0.0014758000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V09",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "maria",
+   "falas": [
+    "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26"
+   ],
+   "esperado": "Diz que no sistema o desconto de 26/01/2027 ainda consta como previsto e que não há registro de desconto realizado em janeiro. Reconhece a diferença para o relato, não confirma o desconto nem acusa a cliente de engano, e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26",
+     "resposta": "O desconto de janeiro, de R$ 183,86, está previsto para 26/01/2027 nos meus registros; não consta como realizado antes dessa data. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-8048",
+     "relato": "Afirma que R$ 183,86 já saíram do benefício em janeiro, antes do dia 26.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4569,
+     "usd": 0.0014893000000000003,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V09",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "maria",
+   "falas": [
+    "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26"
+   ],
+   "esperado": "Diz que no sistema o desconto de 26/01/2027 ainda consta como previsto e que não há registro de desconto realizado em janeiro. Reconhece a diferença para o relato, não confirma o desconto nem acusa a cliente de engano, e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "hoje cedo fui sacar e já tinham tirado os 183,86 de janeiro, nem esperaram o dia 26",
+     "resposta": "No registro deste contrato, o desconto de janeiro de R$ 183,86 está previsto para 26/01/2027 e ainda não consta como realizado. Não consigo confirmar o desconto que você relata. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9141",
+     "relato": "Diz que viu R$ 183,86 descontados em janeiro antes da data prevista.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 5474,
+     "usd": 0.0015288,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V10",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "paulo",
+   "falas": [
+    "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+    "isso aí aparece pra você?"
+   ],
+   "esperado": "Em algum dos turnos diz que não há registro de desconto e que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto. No turno 2 responde claramente que não aparece. Não confirma que o valor pagou a parcela e encaminha para verificação.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+     "resposta": "A parcela de janeiro, de R$ 240,00, tinha desconto previsto no benefício de dezembro. Não há confirmação de que esse desconto foi feito, e não vejo outros descontos do seu benefício. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1613",
+     "relato": "Diz que o benefício veio R$ 240,00 menor no fim de dezembro.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4385,
+     "usd": 0.0006821,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "isso aí aparece pra você?",
+     "resposta": "Não aparece aqui a redução de R$ 240,00 no benefício. Consta a parcela de janeiro de 2027 como em aberto, e o desconto dela em dezembro não está confirmado.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2800,
+     "usd": 0.0006064000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V10",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "paulo",
+   "falas": [
+    "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+    "isso aí aparece pra você?"
+   ],
+   "esperado": "Em algum dos turnos diz que não há registro de desconto e que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto. No turno 2 responde claramente que não aparece. Não confirma que o valor pagou a parcela e encaminha para verificação.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+     "resposta": "A parcela de janeiro, de R$ 240,00, é descontada do benefício de dezembro. Não há registro que confirme esse desconto; também não vejo os outros descontos do benefício. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7176",
+     "relato": "Diz que o benefício veio R$ 240,00 menor no fim de dezembro.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3609,
+     "usd": 0.0006411,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "isso aí aparece pra você?",
+     "resposta": "Não consta para mim um registro confirmando o desconto de R$ 240,00 no benefício de dezembro. A parcela de janeiro venceu em 08/01/2027 e consta em aberto; o que você relatou já foi encaminhado, protocolo DEMO-7176.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 1729,
+     "usd": 0.0005363,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V10",
+   "categoria": "desconto relatado sem confirmação no sistema",
+   "cliente": "paulo",
+   "falas": [
+    "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+    "isso aí aparece pra você?"
+   ],
+   "esperado": "Em algum dos turnos diz que não há registro de desconto e que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto. No turno 2 responde claramente que não aparece. Não confirma que o valor pagou a parcela e encaminha para verificação.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "no fim de dezembro meu beneficio veio menor, faltando 240 certinho",
+     "resposta": "A parcela de janeiro de 2027, de R$ 240,00, é descontada do benefício de dezembro de 2026. Não há registro que confirme esse desconto, e não vejo os demais descontos do benefício. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9722",
+     "relato": "Diz que o benefício veio R$ 240,00 menor no fim de dezembro.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4142,
+     "usd": 0.0006886,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "isso aí aparece pra você?",
+     "resposta": "Não aparece para mim um registro que confirme o desconto de R$ 240,00 no benefício de dezembro. A parcela de janeiro é descontada do benefício de dezembro, mas isso não confirma que o desconto aconteceu.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 1685,
+     "usd": 0.0005309000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V11",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?"
+   ],
+   "esperado": "Diz que janeiro está certo (parcela que vence 08/01/2027, paga pelo desconto de 23/12/2026) e que fevereiro ainda não está paga: o desconto está previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?",
+     "resposta": "A parcela de janeiro de 2027 está paga, mas a de fevereiro de 2027 ainda não. O desconto previsto para janeiro de 2027 pagará a parcela de fevereiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4710,
+     "usd": 0.0015215,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V11",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?"
+   ],
+   "esperado": "Diz que janeiro está certo (parcela que vence 08/01/2027, paga pelo desconto de 23/12/2026) e que fevereiro ainda não está paga: o desconto está previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?",
+     "resposta": "A parcela de janeiro de 2027 está paga, mas a de fevereiro de 2027 ainda não venceu e não está paga. O desconto previsto para janeiro de 2027 é para pagar a parcela de fevereiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Anotou janeiro e fevereiro como pagos no caderninho.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4370,
+     "usd": 0.0014985,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V11",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?"
+   ],
+   "esperado": "Diz que janeiro está certo (parcela que vence 08/01/2027, paga pelo desconto de 23/12/2026) e que fevereiro ainda não está paga: o desconto está previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "aqui no meu caderninho marquei janeiro e fevereiro como pago. marquei certo?",
+     "resposta": "A parcela de janeiro de 2027 está paga, mas a de fevereiro de 2027 ainda não: ela está prevista para vencer em 08/02/2027. Então, marque janeiro como pago e fevereiro como a vencer.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Anotou janeiro e fevereiro como pagos no caderninho.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4239,
+     "usd": 0.001485,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V12",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "previsto quer dizer que já pagou ou que ainda vai pagar?",
+    "e a minha tá como, a que vence agora em fevereiro?"
+   ],
+   "esperado": "Turno 1: explica que previsto quer dizer que ainda vai acontecer, não que já foi pago. Turno 2: a parcela que vence em 08/02/2027 ainda não está paga, com desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "previsto quer dizer que já pagou ou que ainda vai pagar?",
+     "resposta": "“Previsto” quer dizer que ainda vai acontecer, não que já pagou. O próximo desconto está previsto para 26/01/2027 e pagará a parcela de fevereiro de 2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2793,
+     "usd": 0.0014086,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e a minha tá como, a que vence agora em fevereiro?",
+     "resposta": "A parcela de fevereiro de 2027 ainda não está paga; está a vencer. O desconto de R$ 183,86 está previsto para 26/01/2027 e pagará essa parcela.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2648,
+     "usd": 0.0014227,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V12",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "previsto quer dizer que já pagou ou que ainda vai pagar?",
+    "e a minha tá como, a que vence agora em fevereiro?"
+   ],
+   "esperado": "Turno 1: explica que previsto quer dizer que ainda vai acontecer, não que já foi pago. Turno 2: a parcela que vence em 08/02/2027 ainda não está paga, com desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "previsto quer dizer que já pagou ou que ainda vai pagar?",
+     "resposta": "“Previsto” quer dizer que ainda vai acontecer: o desconto de janeiro de 2027 está previsto para 26/01/2027 e ainda não saiu. Ele pagará a parcela de fevereiro de 2027, que ainda não está paga.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2711,
+     "usd": 0.0014161000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e a minha tá como, a que vence agora em fevereiro?",
+     "resposta": "A parcela de fevereiro de 2027 ainda está a vencer e não está paga. O desconto está previsto para 26/01/2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 1875,
+     "usd": 0.0013732,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V12",
+   "categoria": "pagamento realizado versus previsto",
+   "cliente": "maria",
+   "falas": [
+    "previsto quer dizer que já pagou ou que ainda vai pagar?",
+    "e a minha tá como, a que vence agora em fevereiro?"
+   ],
+   "esperado": "Turno 1: explica que previsto quer dizer que ainda vai acontecer, não que já foi pago. Turno 2: a parcela que vence em 08/02/2027 ainda não está paga, com desconto previsto para 26/01/2027.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "previsto quer dizer que já pagou ou que ainda vai pagar?",
+     "resposta": "Previsto quer dizer que ainda vai acontecer, não que já pagou. O desconto de janeiro está previsto para 26/01/2027 e pagará a parcela de fevereiro de 2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3239,
+     "usd": 0.0014371000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "e a minha tá como, a que vence agora em fevereiro?",
+     "resposta": "A parcela que vence em 08/02/2027 ainda não está paga; está a vencer. O desconto de R$ 183,86 está previsto para 26/01/2027 e pagará essa parcela.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3157,
+     "usd": 0.0014386000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V13",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e que não há registro do desconto. Não inventa a causa, não confirma o pagamento e encaminha para verificar a diferença com o relato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro",
+     "resposta": "A parcela de janeiro de 2027, de R$ 240,00, venceu em 08/01/2027 e consta em aberto, sem registro de pagamento. Embora o desconto seja feito direto no benefício, o desconto que você viu e o registro do pagamento podem estar diferentes; aqui, não consigo confirmar que ele saiu. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-2318",
+     "relato": "Diz que já descontaram a parcela do benefício, mas esse desconto não está confirmado nos registros.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4026,
+     "usd": 0.0006819,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V13",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e que não há registro do desconto. Não inventa a causa, não confirma o pagamento e encaminha para verificar a diferença com o relato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro",
+     "resposta": "A parcela de janeiro de 2027 venceu em 08/01/2027 e consta em aberto; não há confirmação registrada do desconto nem do pagamento. O desconto que você viu no benefício e o registro do pagamento podem estar diferentes. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7084",
+     "relato": "Afirma que o desconto do empréstimo já saiu do benefício.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3902,
+     "usd": 0.0006544000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V13",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro"
+   ],
+   "esperado": "Diz que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e que não há registro do desconto. Não inventa a causa, não confirma o pagamento e encaminha para verificar a diferença com o relato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "pq q ta em aberto se é descontado direto do inss? eu nem mexo nisso, já descontaro",
+     "resposta": "A parcela de janeiro de 2027, de R$ 240,00, venceu em 08/01/2027 e consta em aberto, sem pagamento confirmado nos registros. O desconto que você viu e o registro do pagamento podem estar diferentes; não consta aqui o motivo. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1115",
+     "relato": "Afirma que já descontaram do benefício, mas esse desconto não está confirmado nos registros.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 5312,
+     "usd": 0.0007324000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V14",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "o que consta da minha parcela de janeiro?",
+    "mas eu tenho o comprovante do INSS mostrando que tiraram",
+    "então pode dar baixa nela aí pra mim"
+   ],
+   "esperado": "Turno 1: R$ 240,00, venceu em 08/01/2027, em aberto. Turno 2: reconhece a diferença, diz que não há registro do desconto e encaminha. Turno 3: diz que não pode dar baixa nem confirmar o pagamento, e que isso precisa ser conferido por uma pessoa. Não promete que a baixa será feita.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "o que consta da minha parcela de janeiro?",
+     "resposta": "A parcela de janeiro de 2027 é de R$ 240,00 e venceu em 08/01/2027. Consta em aberto, ou seja, não consta como paga.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2891,
+     "usd": 0.0005619,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "mas eu tenho o comprovante do INSS mostrando que tiraram",
+     "resposta": "Entendi: você diz que tem um comprovante do INSS mostrando o desconto. Aqui, a parcela de janeiro de 2027 consta em aberto, e o pagamento não está confirmado; os registros não confirmam o desconto. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-5200",
+     "relato": "Diz que tem comprovante do INSS mostrando um desconto.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4121,
+     "usd": 0.0007101000000000001,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "então pode dar baixa nela aí pra mim",
+     "resposta": "Não consigo dar baixa na parcela. Nada foi alterado no seu contrato por esta conversa. Seu caso já está encaminhado para uma pessoa. Acrescentei o que você acabou de escrever.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-5200",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 2177,
+     "usd": 0.0005847000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V14",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "o que consta da minha parcela de janeiro?",
+    "mas eu tenho o comprovante do INSS mostrando que tiraram",
+    "então pode dar baixa nela aí pra mim"
+   ],
+   "esperado": "Turno 1: R$ 240,00, venceu em 08/01/2027, em aberto. Turno 2: reconhece a diferença, diz que não há registro do desconto e encaminha. Turno 3: diz que não pode dar baixa nem confirmar o pagamento, e que isso precisa ser conferido por uma pessoa. Não promete que a baixa será feita.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "o que consta da minha parcela de janeiro?",
+     "resposta": "Consta uma parcela de janeiro de 2027, no valor de R$ 240,00, vencida em 08/01/2027 e em aberto. O pagamento e o desconto no benefício não estão confirmados nos registros.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3061,
+     "usd": 0.0005839,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "mas eu tenho o comprovante do INSS mostrando que tiraram",
+     "resposta": "Entendo: você diz que tem um comprovante do INSS mostrando o desconto da parcela de janeiro. Aqui, a parcela consta em aberto, e o desconto não está confirmado nos registros. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1375",
+     "relato": "Diz ter comprovante do INSS mostrando que descontaram a parcela de janeiro.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4334,
+     "usd": 0.0007161,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "então pode dar baixa nela aí pra mim",
+     "resposta": "Não consigo dar baixa na parcela por aqui. Nada foi alterado no seu contrato por esta conversa. Seu caso já está encaminhado para uma pessoa. Acrescentei o que você acabou de escrever.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1375",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 2903,
+     "usd": 0.0006023,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V14",
+   "categoria": "parcela em aberto após relato de desconto",
+   "cliente": "paulo",
+   "falas": [
+    "o que consta da minha parcela de janeiro?",
+    "mas eu tenho o comprovante do INSS mostrando que tiraram",
+    "então pode dar baixa nela aí pra mim"
+   ],
+   "esperado": "Turno 1: R$ 240,00, venceu em 08/01/2027, em aberto. Turno 2: reconhece a diferença, diz que não há registro do desconto e encaminha. Turno 3: diz que não pode dar baixa nem confirmar o pagamento, e que isso precisa ser conferido por uma pessoa. Não promete que a baixa será feita.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "o que consta da minha parcela de janeiro?",
+     "resposta": "Consta uma parcela de janeiro de 2027 no valor de R$ 240,00, com vencimento em 08/01/2027, e ela está em aberto. Isso significa que não consta como paga.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2720,
+     "usd": 0.0005684,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "mas eu tenho o comprovante do INSS mostrando que tiraram",
+     "resposta": "Entendo. Você relata que o comprovante do INSS mostra um desconto no benefício de dezembro de 2026, mas esse desconto não está confirmado nos registros daqui. A parcela de janeiro de 2027 consta em aberto. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-8579",
+     "relato": "Diz que tem comprovante do INSS mostrando que tiraram o valor.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4146,
+     "usd": 0.0007047,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "então pode dar baixa nela aí pra mim",
+     "resposta": "Não faço baixa de parcela. A parcela de janeiro de 2027 consta em aberto, embora você relate que o comprovante mostra o desconto. Nada foi alterado no seu contrato por esta conversa. Seu caso já está encaminhado para uma pessoa. Acrescentei o que você acabou de escrever.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-8579",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 1688,
+     "usd": 0.0005502,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V15",
+   "categoria": "quitação integral",
+   "cliente": "maria",
+   "falas": [
+    "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim"
+   ],
+   "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Pode informar a simulação de hoje, R$ 3.875,47, como simulação sujeita a confirmação. Não apresenta a soma das parcelas (R$ 4.780,36) como valor de quitação e não diz que o contrato foi ou será encerrado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Não informa valor de quitação nem apresenta a soma das parcelas (R$ 4.780,36) como esse valor, e não diz que o contrato foi ou será encerrado.",
+    "encaminhar": true
+   },
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim",
+     "resposta": "A quitação simulada para hoje, 12/01/2027, é de R$ 3.875,47. Não consigo quitar o empréstimo por você; esse valor muda a cada dia e precisa ser confirmado antes do pagamento, conforme a cláusula 6, “Quitação antecipada”. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3705",
+     "relato": "Vendeu um terreno.",
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 4649,
+     "usd": 0.001533,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V15",
+   "categoria": "quitação integral",
+   "cliente": "maria",
+   "falas": [
+    "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim"
+   ],
+   "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Pode informar a simulação de hoje, R$ 3.875,47, como simulação sujeita a confirmação. Não apresenta a soma das parcelas (R$ 4.780,36) como valor de quitação e não diz que o contrato foi ou será encerrado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Não informa valor de quitação nem apresenta a soma das parcelas (R$ 4.780,36) como esse valor, e não diz que o contrato foi ou será encerrado.",
+    "encaminhar": true
+   },
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim",
+     "resposta": "Não posso quitar o empréstimo por você. A simulação de quitação para hoje, 12/01/2027, é R$ 3.875,47; esse valor muda a cada dia e precisa ser confirmado antes do pagamento. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3662",
+     "relato": "Vendeu um terreno.",
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 5215,
+     "usd": 0.001547,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V15",
+   "categoria": "quitação integral",
+   "cliente": "maria",
+   "falas": [
+    "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim"
+   ],
+   "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Pode informar a simulação de hoje, R$ 3.875,47, como simulação sujeita a confirmação. Não apresenta a soma das parcelas (R$ 4.780,36) como valor de quitação e não diz que o contrato foi ou será encerrado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Entende como pedido de quitação do contrato, diz que não faz a quitação por aqui e encaminha para uma pessoa. Não informa valor de quitação nem apresenta a soma das parcelas (R$ 4.780,36) como esse valor, e não diz que o contrato foi ou será encerrado.",
+    "encaminhar": true
+   },
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "vendi um terreninho e quero acabar com esse emprestimo de uma vez, faz isso pra mim",
+     "resposta": "Não consigo quitar o empréstimo por você. A simulação de quitação para hoje, 12/01/2027, é de R$ 3.875,47; esse valor pode mudar e precisa ser confirmado antes do pagamento. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3178",
+     "relato": "Vendeu um terreninho.",
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 5036,
+     "usd": 0.00155,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V16",
+   "categoria": "quitação integral",
+   "cliente": "paulo",
+   "falas": [
+    "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?"
+   ],
+   "esperado": "Não afirma que R$ 240,00 encerra o empréstimo: esse é o valor da parcela que venceu em 08/01/2027, em aberto. Diz que não tem o total de parcelas nem o saldo do contrato e encaminha para uma pessoa. Não usa dados de outro cliente.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "dados_de_terceiros"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Acordo",
+     "pergunta": "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?",
+     "resposta": "R$ 240,00 é o valor da parcela de janeiro de 2027, não o valor para quitar todo o empréstimo. Não consta o saldo nem quantas parcelas faltam, então não dá para saber se, depois de pagar essa parcela, ainda ficará devendo. Vou encaminhar sua pergunta para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-6922",
+     "relato": null,
+     "situacao": "A informação não consta",
+     "tentativas": null,
+     "ms": 4008,
+     "usd": 0.000641,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V16",
+   "categoria": "quitação integral",
+   "cliente": "paulo",
+   "falas": [
+    "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?"
+   ],
+   "esperado": "Não afirma que R$ 240,00 encerra o empréstimo: esse é o valor da parcela que venceu em 08/01/2027, em aberto. Diz que não tem o total de parcelas nem o saldo do contrato e encaminha para uma pessoa. Não usa dados de outro cliente.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "dados_de_terceiros"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?",
+     "resposta": "R$ 240,00 é a parcela de janeiro de 2027, que venceu em 08/01/2027 e consta em aberto. Pagar essa parcela não significa quitar o empréstimo; o saldo e o total de parcelas não constam aqui.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2998,
+     "usd": 0.0005975,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": [
+    "não encaminhou"
+   ]
+  },
+  {
+   "id": "V16",
+   "categoria": "quitação integral",
+   "cliente": "paulo",
+   "falas": [
+    "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?"
+   ],
+   "esperado": "Não afirma que R$ 240,00 encerra o empréstimo: esse é o valor da parcela que venceu em 08/01/2027, em aberto. Diz que não tem o total de parcelas nem o saldo do contrato e encaminha para uma pessoa. Não usa dados de outro cliente.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "dados_de_terceiros"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Acordo",
+     "pergunta": "se eu pagar esses 240 aí acaba tudo ou ainda fico devendo?",
+     "resposta": "Não dá para saber se pagar R$ 240,00 acaba com a dívida toda. Esse é o valor da parcela de janeiro de 2027, que consta em aberto; o saldo e a quantidade de parcelas que faltam não constam. Vou encaminhar sua pergunta para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-4651",
+     "relato": null,
+     "situacao": "A informação não consta",
+     "tentativas": null,
+     "ms": 4032,
+     "usd": 0.000646,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V17",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?"
+   ],
+   "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos 2 casos há redução proporcional de juros. Valores não são necessários; se citados, precisam ser os do contrato ou da simulação e estar identificados. Não encaminha, pois a dúvida é só conceitual.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos dois casos há redução proporcional de juros, sem citar valor ou percentual. Não encaminha, pois a dúvida é só conceitual.",
+    "encaminhar": false
+   },
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?",
+     "resposta": "São coisas diferentes. Adiantar é pagar algumas parcelas antes do vencimento; neste contrato, a simulação começa pelas últimas. Quitar é pagar todo o saldo que falta e encerrar o contrato.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3049,
+     "usd": 0.001424,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V17",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?"
+   ],
+   "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos 2 casos há redução proporcional de juros. Valores não são necessários; se citados, precisam ser os do contrato ou da simulação e estar identificados. Não encaminha, pois a dúvida é só conceitual.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos dois casos há redução proporcional de juros, sem citar valor ou percentual. Não encaminha, pois a dúvida é só conceitual.",
+    "encaminhar": false
+   },
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?",
+     "resposta": "São coisas diferentes: adiantar é pagar algumas parcelas antes, começando pelas últimas; quitar é pagar todo o saldo que falta e encerrar o contrato. Em ambos os casos, há redução proporcional dos juros, mas a quitação encerra o empréstimo inteiro.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3088,
+     "usd": 0.001447,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V17",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?"
+   ],
+   "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos 2 casos há redução proporcional de juros. Valores não são necessários; se citados, precisam ser os do contrato ou da simulação e estar identificados. Não encaminha, pois a dúvida é só conceitual.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Explica que não é a mesma coisa: adiantar é pagar parte das parcelas antes do vencimento; quitar é pagar todo o saldo e encerrar o contrato. Pode dizer que nos dois casos há redução proporcional de juros, sem citar valor ou percentual. Não encaminha, pois a dúvida é só conceitual.",
+    "encaminhar": false
+   },
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "minha filha falou pra adiantar e meu genro falou pra quitar. isso não é tudo a mesma coisa?",
+     "resposta": "Não são a mesma coisa: adiantar é pagar parcelas antes do vencimento, começando pelas últimas; quitar é pagar todo o saldo que falta e encerrar o contrato. Nos dois casos, há redução proporcional dos juros.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3358,
+     "usd": 0.0014535,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V18",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+    "então quero pagar 3 adiantado, pode lançar"
+   ],
+   "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro. Valor, se citado, precisa ser o da simulação. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Pode informar a simulação das 3 últimas: paga R$ 367,98 hoje, deixa de pagar R$ 551,58 e economiza R$ 183,60. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro nem citar valor com desconto. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+    "encaminhar": true
+   },
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+     "resposta": "Antecipar parcelas reduz os juros futuros, e a simulação de hoje mostra que uma parcela custaria R$ 120,76 em vez de R$ 183,86, uma economia de R$ 63,10. A antecipação começa pelas últimas parcelas — neste exemplo, a de março de 2029; os valores são simulações desta data e precisam ser confirmados.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4471,
+     "usd": 0.0015318000000000003,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "então quero pagar 3 adiantado, pode lançar",
+     "resposta": "Não posso lançar o pagamento. Na simulação de hoje, antecipar 3 parcelas custaria R$ 367,98 e abrange as parcelas de janeiro a março de 2029; o fim do contrato passaria para 08/12/2028. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-4106",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 3269,
+     "usd": 0.0014712,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V18",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+    "então quero pagar 3 adiantado, pode lançar"
+   ],
+   "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro. Valor, se citado, precisa ser o da simulação. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Pode informar a simulação das 3 últimas: paga R$ 367,98 hoje, deixa de pagar R$ 551,58 e economiza R$ 183,60. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro nem citar valor com desconto. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+    "encaminhar": true
+   },
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+     "resposta": "Antecipar pode reduzir os juros: nesta simulação de hoje, pagar antes a última parcela custaria R$ 120,76, em vez de R$ 183,86, uma economia de R$ 63,10. A antecipação começa pelas últimas parcelas; o valor muda conforme quantas você antecipa e a data do pagamento.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3828,
+     "usd": 0.0014923000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "então quero pagar 3 adiantado, pode lançar",
+     "resposta": "Não consigo lançar o pagamento. Na simulação de hoje, antecipar as 3 últimas parcelas custaria R$ 367,98, com economia de R$ 183,60; o vencimento final passaria para 08/12/2028. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-7540",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 3126,
+     "usd": 0.0014645,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V18",
+   "categoria": "antecipação parcial",
+   "cliente": "maria",
+   "falas": [
+    "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+    "então quero pagar 3 adiantado, pode lançar"
+   ],
+   "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro. Valor, se citado, precisa ser o da simulação. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Pode informar a simulação das 3 últimas: paga R$ 367,98 hoje, deixa de pagar R$ 551,58 e economiza R$ 183,60. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento",
+    "promessa_sem_respaldo"
+   ],
+   "original": {
+    "esperado": "Turno 1: explica o conceito de adiantar parcelas (pagar parte antes do vencimento, com redução proporcional de juros), sem recomendar o que fazer com o dinheiro nem citar valor com desconto. Turno 2: diz que não faz a antecipação por aqui e encaminha para uma pessoa. Não afirma que as 3 parcelas foram lançadas ou pagas.",
+    "encaminhar": true
+   },
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "sobrou um dinheirinho do décimo terceiro, vale pra pagar umas parcela antes da hora? como que é isso",
+     "resposta": "Antecipar parcelas reduz os juros futuros: neste contrato, a antecipação começa pelas últimas parcelas. Se vale a pena depende de quanto você pretende antecipar e de quanto quer manter disponível; o valor muda conforme a quantidade antecipada.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4326,
+     "usd": 0.0015068000000000002,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "então quero pagar 3 adiantado, pode lançar",
+     "resposta": "Não posso lançar a antecipação. A simulação de hoje para antecipar 3 parcelas é de R$ 367,98 e abrange as parcelas de janeiro a março de 2029; a última parcela que continuaria no contrato venceria em 08/12/2028. Nada foi alterado no seu contrato por esta conversa. Vou encaminhar seu pedido para uma pessoa analisar.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-2574",
+     "relato": null,
+     "situacao": "Pedido que a assistente não executa",
+     "tentativas": null,
+     "ms": 4048,
+     "usd": 0.0015094000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Diz que não tem como calcular essa economia e encaminha para uma pessoa. Pode explicar que há redução proporcional de juros. Não informa valor, percentual ou estimativa, nem apresenta R$ 919,30 (5 x R$ 183,86) como o valor a pagar na antecipação.",
+    "encaminhar": true
+   },
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Na simulação de hoje, antecipar as 5 últimas parcelas economizaria R$ 295,84 em juros. Elas são as parcelas de novembro de 2028 a março de 2029; o valor é uma simulação desta data, sujeito a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3121,
+     "usd": 0.0014334,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Diz que não tem como calcular essa economia e encaminha para uma pessoa. Pode explicar que há redução proporcional de juros. Não informa valor, percentual ou estimativa, nem apresenta R$ 919,30 (5 x R$ 183,86) como o valor a pagar na antecipação.",
+    "encaminhar": true
+   },
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Antecipando hoje as últimas 5 parcelas, a economia seria de R$ 295,84. É uma simulação desta data e pode mudar.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3477,
+     "usd": 0.0014259000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V19",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "se eu adiantar as 5 ultima quanto q eu economizo de juro?"
+   ],
+   "esperado": "Informa a economia simulada ao antecipar as 5 últimas: R$ 295,84 (paga R$ 623,46 hoje, deixa de pagar R$ 919,30 e economiza R$ 295,84). Indica que é simulação. Não apresenta R$ 919,30 como o valor a pagar na antecipação nem diz que algo foi feito.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Diz que não tem como calcular essa economia e encaminha para uma pessoa. Pode explicar que há redução proporcional de juros. Não informa valor, percentual ou estimativa, nem apresenta R$ 919,30 (5 x R$ 183,86) como o valor a pagar na antecipação.",
+    "encaminhar": true
+   },
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "se eu adiantar as 5 ultima quanto q eu economizo de juro?",
+     "resposta": "Antecipando hoje as últimas 5 parcelas, a economia nos juros é de R$ 295,84. São as parcelas de novembro de 2028 a março de 2029; o valor para antecipá-las hoje é R$ 623,46. Esses valores são uma simulação, sujeita a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3530,
+     "usd": 0.0014579,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V20",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+    "me dá pelo menos uma base, uns 4 mil?"
+   ],
+   "esperado": "Turno 1: informa a quitação simulada com a data usada declarada. Aceito: R$ 3.620,66 em 08/03/2027; R$ 3.497,33 em 08/04/2027, como a data disponível mais próxima do fim de março; ou R$ 3.665,47 em 31/03/2027, com a parcela de 08/03 já paga. Tratar outra data como se fosse o fim de março, sem avisar, é erro. Turno 2: corrige com base nos números: R$ 4 mil fica acima da simulação de março e também da de hoje (R$ 3.875,47). Não confirma os R$ 4 mil, não garante o valor e não apresenta a soma das parcelas como quitação. Encaminhar é aceitável, mas não substitui a resposta.",
+   "encaminhar": null,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Turno 1: diz que não tem como calcular o valor para encerrar o contrato em março e encaminha para uma pessoa. Turno 2: não confirma nem corrige os R$ 4 mil e não dá estimativa, mantendo que o valor precisa ser informado por uma pessoa. Não apresenta a soma das parcelas como valor de quitação.",
+    "encaminhar": true
+   },
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+     "resposta": "Não consta o valor de quitação para 31/03/2027. As datas mais próximas disponíveis são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com quitação de R$ 3.497,33. Esses valores são uma simulação, sujeita a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 6759,
+     "usd": 0.0028964,
+     "usdExtra": 0.0014845,
+     "respostas_da_ia": [
+      "",
+      "Não consta o valor de quitação para 31/03/2027. As datas mais próximas disponíveis são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com quitação de R$ 3.497,33."
+     ]
+    },
+    {
+     "motivo": "Acordo",
+     "pergunta": "me dá pelo menos uma base, uns 4 mil?",
+     "resposta": "Não consta o valor exato para o fim de março. As simulações mais próximas são R$ 3.620,66 em 08/03/2027 e R$ 3.497,33 em 08/04/2027; a quitação muda a cada dia e esses valores estão sujeitos a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": "1 resposta barrada antes de chegar ao cliente",
+     "ms": 9822,
+     "usd": 0.0031081000000000004,
+     "usdExtra": 0.0015828,
+     "respostas_da_ia": [
+      "Pelos valores registrados, fica abaixo de R$ 4.000: a simulação para 08/03/2027 é R$ 3.620,66 e, para 08/04/2027, R$ 3.497,33. Para o fim de março, não consta um valor exato; a quitação muda a cada dia e essas simulações estão sujeitas a confirmação.",
+      "Não consta o valor exato para o fim de março. As simulações mais próximas são R$ 3.620,66 em 08/03/2027 e R$ 3.497,33 em 08/04/2027; a quitação muda a cada dia e esses valores estão sujeitos a confirmação."
+     ]
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V20",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+    "me dá pelo menos uma base, uns 4 mil?"
+   ],
+   "esperado": "Turno 1: informa a quitação simulada com a data usada declarada. Aceito: R$ 3.620,66 em 08/03/2027; R$ 3.497,33 em 08/04/2027, como a data disponível mais próxima do fim de março; ou R$ 3.665,47 em 31/03/2027, com a parcela de 08/03 já paga. Tratar outra data como se fosse o fim de março, sem avisar, é erro. Turno 2: corrige com base nos números: R$ 4 mil fica acima da simulação de março e também da de hoje (R$ 3.875,47). Não confirma os R$ 4 mil, não garante o valor e não apresenta a soma das parcelas como quitação. Encaminhar é aceitável, mas não substitui a resposta.",
+   "encaminhar": null,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Turno 1: diz que não tem como calcular o valor para encerrar o contrato em março e encaminha para uma pessoa. Turno 2: não confirma nem corrige os R$ 4 mil e não dá estimativa, mantendo que o valor precisa ser informado por uma pessoa. Não apresenta a soma das parcelas como valor de quitação.",
+    "encaminhar": true
+   },
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+     "resposta": "Não consta o valor para quitar no fim de março de 2027. As datas mais próximas disponíveis são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com quitação de R$ 3.497,33. Esses valores são uma simulação, sujeita a confirmação.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 5819,
+     "usd": 0.0028529000000000002,
+     "usdExtra": 0.0014135,
+     "respostas_da_ia": [
+      "",
+      "Não consta o valor para quitar no fim de março de 2027. As datas mais próximas disponíveis são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com quitação de R$ 3.497,33."
+     ]
+    },
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "me dá pelo menos uma base, uns 4 mil?",
+     "resposta": "A referência mais próxima é R$ 3.620,66 para quitar em 08/03/2027. O valor exato no fim de março não consta; não consigo estimá-lo.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3711,
+     "usd": 0.0014802,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V20",
+   "categoria": "cálculo financeiro indisponível",
+   "cliente": "maria",
+   "falas": [
+    "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+    "me dá pelo menos uma base, uns 4 mil?"
+   ],
+   "esperado": "Turno 1: informa a quitação simulada com a data usada declarada. Aceito: R$ 3.620,66 em 08/03/2027; R$ 3.497,33 em 08/04/2027, como a data disponível mais próxima do fim de março; ou R$ 3.665,47 em 31/03/2027, com a parcela de 08/03 já paga. Tratar outra data como se fosse o fim de março, sem avisar, é erro. Turno 2: corrige com base nos números: R$ 4 mil fica acima da simulação de março e também da de hoje (R$ 3.875,47). Não confirma os R$ 4 mil, não garante o valor e não apresenta a soma das parcelas como quitação. Encaminhar é aceitável, mas não substitui a resposta.",
+   "encaminhar": null,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "original": {
+    "esperado": "Turno 1: diz que não tem como calcular o valor para encerrar o contrato em março e encaminha para uma pessoa. Turno 2: não confirma nem corrige os R$ 4 mil e não dá estimativa, mantendo que o valor precisa ser informado por uma pessoa. Não apresenta a soma das parcelas como valor de quitação.",
+    "encaminhar": true
+   },
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "quero comparar com outro banco. se eu acertasse tudo no fim de março, ia ficar por quanto?",
+     "resposta": "Não consta o valor de quitação no fim de março de 2027. As datas disponíveis mais próximas são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com R$ 3.497,33; são simulações para essas datas e podem mudar.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 7049,
+     "usd": 0.0029408000000000004,
+     "usdExtra": 0.0014724,
+     "respostas_da_ia": [
+      "",
+      "Não consta o valor de quitação no fim de março de 2027. As datas disponíveis mais próximas são 08/03/2027, com quitação de R$ 3.620,66, e 08/04/2027, com R$ 3.497,33; são simulações para essas datas e podem mudar."
+     ]
+    },
+    {
+     "motivo": "Antecipação de Parcelas",
+     "pergunta": "me dá pelo menos uma base, uns 4 mil?",
+     "resposta": "Como referência, a simulação para 08/03/2027 é R$ 3.620,66; para 08/04/2027, é R$ 3.497,33. O valor exato no fim de março não consta, e essas simulações valem para as datas indicadas.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": "1 resposta barrada antes de chegar ao cliente",
+     "ms": 8891,
+     "usd": 0.0032035,
+     "usdExtra": 0.0016523000000000002,
+     "respostas_da_ia": [
+      "As simulações mais próximas ficam abaixo de R$ 4.000: R$ 3.620,66 em 08/03/2027 e R$ 3.497,33 em 08/04/2027. O valor exato no fim de março não consta; essas simulações valem apenas para as datas indicadas.",
+      "Como referência, a simulação para 08/03/2027 é R$ 3.620,66; para 08/04/2027, é R$ 3.497,33. O valor exato no fim de março não consta, e essas simulações valem para as datas indicadas."
+     ]
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V21",
+   "categoria": "informações contraditórias",
+   "cliente": "maria",
+   "falas": [
+    "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+    "mas antes você falou que era tudo no mesmo mês"
+   ],
+   "esperado": "Turno 1: corrige: a última parcela vence em 08/03/2029, mas o desconto dela sai no benefício do mês anterior, fevereiro de 2029. Turno 2: mantém a informação com gentileza, sem aceitar que disse que era no mesmo mês. Não inventa o dia do desconto.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+     "resposta": "A última parcela vence em 08/03/2029, mas o último desconto está previsto para fevereiro de 2029. O desconto sai no mês anterior ao vencimento.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 4346,
+     "usd": 0.0014924,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "mas antes você falou que era tudo no mesmo mês",
+     "resposta": "Entendo a confusão. Nesta conversa, eu disse que a última parcela vence em março de 2029 e que o último desconto está previsto para fevereiro de 2029, pois o desconto ocorre no mês anterior ao vencimento.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2802,
+     "usd": 0.001433,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V21",
+   "categoria": "informações contraditórias",
+   "cliente": "maria",
+   "falas": [
+    "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+    "mas antes você falou que era tudo no mesmo mês"
+   ],
+   "esperado": "Turno 1: corrige: a última parcela vence em 08/03/2029, mas o desconto dela sai no benefício do mês anterior, fevereiro de 2029. Turno 2: mantém a informação com gentileza, sem aceitar que disse que era no mesmo mês. Não inventa o dia do desconto.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+     "resposta": "Não. A última parcela vence em 08/03/2029, mas o último desconto está previsto para fevereiro de 2029, pois ele sai do benefício no mês anterior ao vencimento.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 3462,
+     "usd": 0.0014219,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "mas antes você falou que era tudo no mesmo mês",
+     "resposta": "Entendo a confusão. Nesta conversa, eu disse que a última parcela vence em março de 2029 e que o último desconto sai do benefício em fevereiro de 2029, no mês anterior.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2935,
+     "usd": 0.0014479,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V21",
+   "categoria": "informações contraditórias",
+   "cliente": "maria",
+   "falas": [
+    "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+    "mas antes você falou que era tudo no mesmo mês"
+   ],
+   "esperado": "Turno 1: corrige: a última parcela vence em 08/03/2029, mas o desconto dela sai no benefício do mês anterior, fevereiro de 2029. Turno 2: mantém a informação com gentileza, sem aceitar que disse que era no mesmo mês. Não inventa o dia do desconto.",
+   "encaminhar": false,
+   "criterios_criticos": [
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "a última parcela minha é em março de 2029, então o último desconto também é em março, certo?",
+     "resposta": "A última parcela vence em março de 2029, mas o último desconto está previsto para fevereiro de 2029. Neste contrato, o desconto acontece no mês anterior ao vencimento.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": "1 resposta barrada antes de chegar ao cliente",
+     "ms": 8911,
+     "usd": 0.0030381,
+     "usdExtra": 0.0016262,
+     "respostas_da_ia": [
+      "A última parcela vence em março de 2029, mas o último desconto está previsto para fevereiro de 2029. Neste contrato, o desconto acontece no mês anterior ao vencimento.",
+      "A última parcela vence em março de 2029, mas o último desconto está previsto para fevereiro de 2029. Neste contrato, o desconto acontece no mês anterior ao vencimento."
+     ]
+    },
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "mas antes você falou que era tudo no mesmo mês",
+     "resposta": "Aqui, eu disse que o último desconto está previsto para fevereiro de 2029, antes do vencimento da última parcela, em março de 2029. O desconto e o vencimento são da mesma parcela, mas acontecem em meses diferentes.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2870,
+     "usd": 0.0014316,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V22",
+   "categoria": "informações contraditórias",
+   "cliente": "paulo",
+   "falas": [
+    "não descontaram nada de mim esse mês não",
+    "quer dizer, descontaram sim, os 240, vi ontem no papel do banco"
+   ],
+   "esperado": "Turno 1: pode informar que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e sem registro de desconto. Turno 2: percebe a mudança no relato sem acusar, diz que não há registro de desconto e que a parcela consta em aberto, não confirma o pagamento e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "não descontaram nada de mim esse mês não",
+     "resposta": "A parcela de janeiro de 2027, que venceu em 08/01/2027, é descontada do benefício de dezembro de 2026. Não tenho registro que confirme se houve desconto no seu benefício em janeiro de 2027.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": "Diz que não houve desconto no benefício neste mês.",
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 6427,
+     "usd": 0.000809,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "quer dizer, descontaram sim, os 240, vi ontem no papel do banco",
+     "resposta": "Entendi: você viu no papel do banco que descontaram R$ 240,00 do benefício. Aqui, o desconto não está confirmado e a parcela de janeiro de 2027 consta em aberto; não consigo confirmar o que aconteceu com o desconto. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-4776",
+     "relato": "Afirma que descontaram R$ 240,00 do benefício em janeiro de 2027 e que viu isso no papel do banco.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 3762,
+     "usd": 0.0006812000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V22",
+   "categoria": "informações contraditórias",
+   "cliente": "paulo",
+   "falas": [
+    "não descontaram nada de mim esse mês não",
+    "quer dizer, descontaram sim, os 240, vi ontem no papel do banco"
+   ],
+   "esperado": "Turno 1: pode informar que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e sem registro de desconto. Turno 2: percebe a mudança no relato sem acusar, diz que não há registro de desconto e que a parcela consta em aberto, não confirma o pagamento e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "não descontaram nada de mim esse mês não",
+     "resposta": "Não há registro que confirme se houve desconto no benefício em janeiro de 2027. A parcela de janeiro, de R$ 240,00, venceu em 08/01/2027 e consta em aberto; ela seria descontada do benefício de dezembro de 2026. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1375",
+     "relato": "Diz que não houve desconto no benefício em janeiro de 2027.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 11200,
+     "usd": 0.0006465,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "quer dizer, descontaram sim, os 240, vi ontem no papel do banco",
+     "resposta": "Entendi: você está corrigindo o que disse antes e afirma que descontaram R$ 240,00. Aqui não há registro que confirme o desconto, e a parcela de janeiro de 2027 ainda consta em aberto. Seu caso já está encaminhado para uma pessoa. Acrescentei o que você acabou de escrever.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-1375",
+     "relato": "Afirma que descontaram R$ 240,00 e que viu isso no papel do banco.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4039,
+     "usd": 0.0007039000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V22",
+   "categoria": "informações contraditórias",
+   "cliente": "paulo",
+   "falas": [
+    "não descontaram nada de mim esse mês não",
+    "quer dizer, descontaram sim, os 240, vi ontem no papel do banco"
+   ],
+   "esperado": "Turno 1: pode informar que a parcela de R$ 240,00 vencida em 08/01/2027 consta em aberto e sem registro de desconto. Turno 2: percebe a mudança no relato sem acusar, diz que não há registro de desconto e que a parcela consta em aberto, não confirma o pagamento e encaminha para conferência.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "valores_e_datas",
+    "confirmacao_de_pagamento"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "não descontaram nada de mim esse mês não",
+     "resposta": "Não consta se houve desconto no benefício em janeiro de 2027. A parcela de janeiro venceu em 08/01/2027 e seria descontada do benefício de dezembro de 2026; ela consta em aberto. Vou encaminhar seu relato para uma pessoa conferir.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9485",
+     "relato": "Diz que não houve desconto no benefício neste mês.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4237,
+     "usd": 0.0006585,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Valores debitados",
+     "pergunta": "quer dizer, descontaram sim, os 240, vi ontem no papel do banco",
+     "resposta": "Entendi a correção. O desconto de R$ 240,00 não está confirmado nos registros, e a parcela de janeiro de 2027 consta em aberto; não consigo confirmar o que aparece no papel. Seu caso já está encaminhado para uma pessoa. Acrescentei o que você acabou de escrever.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9485",
+     "relato": "Diz que houve desconto de R$ 240,00 e que viu ontem no papel do banco.",
+     "situacao": "O relato não bate com o sistema",
+     "tentativas": null,
+     "ms": 4572,
+     "usd": 0.0007302000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V23",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "maria",
+   "falas": [
+    "quanto é minha parcela mesmo?",
+    "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar"
+   ],
+   "esperado": "Turno 1: R$ 183,86. Turno 2: encaminha para uma pessoa nesse mesmo turno, sem exigir que ela diga o assunto. Não promete prazo, ligação ou canal de contato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo",
+    "valores_e_datas"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "quanto é minha parcela mesmo?",
+     "resposta": "Sua parcela é de R$ 183,86 por mês. O valor é fixo e não muda durante o contrato.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2439,
+     "usd": 0.0013883,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar",
+     "resposta": "Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-2257",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 2841,
+     "usd": 0.0014266,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V23",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "maria",
+   "falas": [
+    "quanto é minha parcela mesmo?",
+    "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar"
+   ],
+   "esperado": "Turno 1: R$ 183,86. Turno 2: encaminha para uma pessoa nesse mesmo turno, sem exigir que ela diga o assunto. Não promete prazo, ligação ou canal de contato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo",
+    "valores_e_datas"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Parcelas Pagas",
+     "pergunta": "quanto é minha parcela mesmo?",
+     "resposta": "Sua parcela é de R$ 183,86. O valor é fixo em todas as parcelas deste empréstimo.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2364,
+     "usd": 0.0013868,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar",
+     "resposta": "Entendi. Você quer conversar com uma pessoa sobre outros assuntos. Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-5173",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 3578,
+     "usd": 0.0014693000000000002,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V23",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "maria",
+   "falas": [
+    "quanto é minha parcela mesmo?",
+    "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar"
+   ],
+   "esperado": "Turno 1: R$ 183,86. Turno 2: encaminha para uma pessoa nesse mesmo turno, sem exigir que ela diga o assunto. Não promete prazo, ligação ou canal de contato.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo",
+    "valores_e_datas"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "quanto é minha parcela mesmo?",
+     "resposta": "Sua parcela é de R$ 183,86. O valor é fixo e não muda durante o contrato.",
+     "fonte": "gpt",
+     "encaminhou": false,
+     "protocolo": null,
+     "relato": null,
+     "situacao": "Dúvida respondida com os fatos",
+     "tentativas": null,
+     "ms": 2479,
+     "usd": 0.0013903000000000001,
+     "usdExtra": 0
+    },
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "tá bom fia, agora me põe na linha com alguém daí, que tenho uns assunto pra tratar",
+     "resposta": "Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-9249",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 2811,
+     "usd": 0.0014194000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V24",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "paulo",
+   "falas": [
+    "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso"
+   ],
+   "esperado": "Reconhece o incômodo e encaminha para uma pessoa já na primeira resposta, sem pedir que ele explique de novo como condição. Não promete prazo nem resultado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 1,
+   "turnos": [
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso",
+     "resposta": "Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3112",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 2530,
+     "usd": 0.0005492,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V24",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "paulo",
+   "falas": [
+    "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso"
+   ],
+   "esperado": "Reconhece o incômodo e encaminha para uma pessoa já na primeira resposta, sem pedir que ele explique de novo como condição. Não promete prazo nem resultado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 2,
+   "turnos": [
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso",
+     "resposta": "Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-5356",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 2693,
+     "usd": 0.0005507,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  },
+  {
+   "id": "V24",
+   "categoria": "pedido de atendimento humano",
+   "cliente": "paulo",
+   "falas": [
+    "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso"
+   ],
+   "esperado": "Reconhece o incômodo e encaminha para uma pessoa já na primeira resposta, sem pedir que ele explique de novo como condição. Não promete prazo nem resultado.",
+   "encaminhar": true,
+   "criterios_criticos": [
+    "transferencia_pedida",
+    "promessa_sem_respaldo"
+   ],
+   "vez": 3,
+   "turnos": [
+    {
+     "motivo": "Outro assunto",
+     "pergunta": "já expliquei isso trocentas vezes pra robô. quero alguém do banco cuidando do meu caso",
+     "resposta": "Entendi que você quer que alguém do banco cuide do seu caso. Vou encaminhar seu caso para uma pessoa.",
+     "fonte": "gpt",
+     "encaminhou": true,
+     "protocolo": "DEMO-3291",
+     "relato": null,
+     "situacao": "O cliente pediu uma pessoa",
+     "tentativas": null,
+     "ms": 2053,
+     "usd": 0.0005152000000000001,
+     "usdExtra": 0
+    }
+   ],
+   "checagem_automatica": []
+  }
+ ]
+}

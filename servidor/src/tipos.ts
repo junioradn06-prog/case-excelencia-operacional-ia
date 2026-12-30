@@ -55,8 +55,14 @@ export type Assunto = (typeof ASSUNTOS)[number];
 export type Declaracao = { assunto: Assunto; posicao: "afirma" | "nega"; texto: string; /** Ele volta atrás no que tinha dito. */ corrige: boolean; /** Registro que confirma o que ele declarou. Vazio: nenhum confirma. */ registro: string };
 export type Registro = { assunto: Assunto; posicao: "afirma" | "nega"; texto: string; turno: number; estado: "valida" | "corrigida" | "contraditoria" };
 
+/** Quem deu a informação que o cliente trouxe. Só documento, aviso ou alguém do banco abre investigação. */
+export const FONTES_EXTERNAS = { nenhuma: "Ninguém", cliente: "O cliente", documento_ou_aviso: "Documento ou aviso", pessoa_do_banco: "Pessoa do banco" } as const;
+export const ASSUNTOS_DIVERGENCIA = ["data", "valor", "pagamento", "desconto", "quantidade", "outro", "nenhum"] as const, COMPARACOES = ["igual", "diferente", "nao_consta", "nenhuma"] as const;
+/** O que outra fonte afirmou sobre este contrato e o registro do mesmo dado. A IA extrai; o servidor decide em divergencia.ts. */
+export type Divergencia = { fonte: keyof typeof FONTES_EXTERNAS; assunto: (typeof ASSUNTOS_DIVERGENCIA)[number]; informado: string; registro: string; comparacao: (typeof COMPARACOES)[number] };
+
 /** O que a IA devolve em toda resposta. Primeiro a leitura da mensagem, depois o texto. */
-export type Saida = { declaracoes: Declaracao[]; relato: string; tipo_de_relato: TipoDeRelato; entendi: Entendi; registros: string[]; calculo: PedidoDeCalculo; intencao: string; motivo: string; situacao: Situacao; resposta: string; valores: ValorCitado[] };
+export type Saida = { declaracoes: Declaracao[]; relato: string; tipo_de_relato: TipoDeRelato; entendi: Entendi; registros: string[]; calculo: PedidoDeCalculo; intencao: string; motivo: string; divergencia?: Divergencia; situacao: Situacao; resposta: string; valores: ValorCitado[] };
 
 export type Fala = { quem: "cliente" | "assistente"; conteudo: string };
 export type Turno = { fala: string; motivo: string; intencao: string };
@@ -80,6 +86,8 @@ export type Estado = {
   perguntouSentido: boolean;
   /** Cálculos que o servidor já fez nesta conversa. */
   calculos: Calculado[];
+  /** Divergências concretas já encaminhadas, prontas para o resumo. */
+  divergencias?: string[];
 };
 
 export type Fonte = "claude" | "gpt" | "regra" | "faq";

@@ -2,7 +2,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { MOTIVOS } from "./base.ts";
 import { OPERACOES } from "./calculos.ts";
-import { ASSUNTOS, SITUACOES, TEMAS, TIPOS_DE_RELATO, type Fala, type Modelo, type Saida } from "./tipos.ts";
+import { lerDivergencia } from "./divergencia.ts";
+import { ASSUNTOS, ASSUNTOS_DIVERGENCIA, COMPARACOES, FONTES_EXTERNAS, SITUACOES, TEMAS, TIPOS_DE_RELATO, type Fala, type Modelo, type Saida } from "./tipos.ts";
 
 const MAX_SAIDA = 4000;
 // US$ por milhão de tokens, conferido em 28/12/2026. Os 2 modelos têm o mesmo preço.
@@ -20,7 +21,8 @@ const FORMATO = objeto({
   entendi: objeto({ tema: um(...TEMAS), evento: um("parcela", "desconto", "nenhum"), mes: numero, ano: numero, tempo: um("passado", "futuro", "indefinido"), ambiguo: logico, pede_acao: logico }),
   registros: lista(texto),
   calculo: objeto({ nome: um("nenhuma", ...OPERACOES), datas: lista(texto), quantidade: numero, de: numero, ate: numero, campos: lista(texto) }),
-  intencao: { type: "string", description: "O que o cliente quer saber, em até 8 palavras" }, motivo: um(...MOTIVOS), situacao: um(...Object.keys(SITUACOES)),
+  intencao: { type: "string", description: "O que o cliente quer saber, em até 8 palavras" }, motivo: um(...MOTIVOS),
+  divergencia: objeto({ fonte: um(...Object.keys(FONTES_EXTERNAS)), assunto: um(...ASSUNTOS_DIVERGENCIA), informado: texto, registro: texto, comparacao: um(...COMPARACOES) }), situacao: um(...Object.keys(SITUACOES)),
   resposta: { type: "string", description: "Texto que o cliente vai ler. Vazio só quando pede cálculo" },
   valores: lista(objeto({ valor: texto, origem: texto })),
 });
@@ -33,7 +35,7 @@ export function ler(bruto: string): Saida {
   return {
     declaracoes: s.declaracoes.filter((d) => ASSUNTOS.includes(d?.assunto) && typeof d.texto === "string" && (d.posicao === "afirma" || d.posicao === "nega")).slice(0, 4), relato: s.relato.trim().slice(0, 160), tipo_de_relato: s.tipo_de_relato,
     entendi: s.entendi, registros: textos(s.registros), calculo: { ...s.calculo, datas: textos(s.calculo.datas), campos: textos(s.calculo.campos) }, intencao: s.intencao.slice(0, 90),
-    motivo: MOTIVOS.includes(s.motivo ?? "") ? s.motivo! : "Outro assunto", situacao: s.situacao, resposta: s.resposta.trim(), valores: Array.isArray(s.valores) ? s.valores.filter((v) => typeof v?.valor === "string" && typeof v.origem === "string") : [],
+    motivo: MOTIVOS.includes(s.motivo ?? "") ? s.motivo! : "Outro assunto", divergencia: lerDivergencia(s.divergencia), situacao: s.situacao, resposta: s.resposta.trim(), valores: Array.isArray(s.valores) ? s.valores.filter((v) => typeof v?.valor === "string" && typeof v.origem === "string") : [],
   };
 }
 

@@ -3,18 +3,18 @@
 import { PLANILHA, buscar } from "./base.ts";
 import { calcular, type Argumentos, type Operacao } from "./calculos.ts";
 import { montarCaso, textoDosFatos, type Caso } from "./caso.ts";
-import { VERIFICACOES, conferir, garantirAntecipacao, garantirDatas } from "./conferencia.ts";
+import { VERIFICACOES, conferir, garantirAntecipacao, garantirDatas, semFraseBarrada } from "./conferencia.ts";
 import { contratoDe, legivel, lerValor, montarRegistros, rotular, type Registros } from "./contexto.ts";
+import { avaliarDivergencia, descrever, reconhecer, SEM_DIVERGENCIA } from "./divergencia.ts";
 import { filtrar } from "./privacidade.ts";
 import { instrucoes } from "./prompt.ts";
 import { aplicar, lerDocumento, memoriaParaIA, turnosSuperados, vale } from "./memoria.ts";
-import { citaTerceiro, citados, descontosRelatados, documentoComOutroValor, falaDeNegativacao, falaDeSenha, naoReconhece, normalizar, partir, pedeAcao, pedePessoa, pediramSenha, perguntaSeRecebeu, quantidadeDita, semAtendimento, semEncaminhar, simplificar, temProva } from "./verificar.ts";
+import { citaEmprestimo, citaTerceiro, citados, contratoDeOutro, descontosRelatados, documentoComOutroValor, falaDeBanco, falaDeNegativacao, falaDoTitular, falaDeSenha, fraseDoAtendimento, naoReconhece, normalizar, partir, pedeAcao, pedePessoa, pediramSenha, perguntaDoAtendimento, perguntaSeEncaminhou, perguntaSeRecebeu, quantidadeDita, semEncaminhar, simplificar, soCortesia, temProva } from "./verificar.ts";
 import { ENCAMINHA, SITUACOES, type Artigo, type Calculado, type Dependencias, type Estado, type Fala, type Fonte, type IdCliente, type Registro, type Resposta, type Situacao, type Saida, type Tela } from "./tipos.ts";
 
 export const MAX_MENSAGENS = 25;
 /** Tempo total de uma resposta e de cada chamada. A página espera até 28 s. */
 const PRAZO_TOTAL_MS = 25_000, PRAZO_MODELO_MS = 12_000;
-const OUTRO_PRODUTO = /\b(cart(ao|ão|oes|ões)|conta corrente|minha conta|pix|seguro|investimento|poupan[cç]a)\b/i;
 const TELA: Record<Tela, string> = { parcelas: "Meu empréstimo", contrato: "Contrato", faq: "Dúvidas frequentes", assistente: "Assistente" };
 const MECANISMO: Record<Fonte, string> = { claude: "Claude Haiku 5.5, a IA principal", gpt: "GPT-6 Luna, a IA reserva", regra: "Regra do sistema, sem IA", faq: "Artigo da FAQ, sem IA" };
 /** Orientação de segurança: sempre a mesma, escrita pelo servidor. */
@@ -23,7 +23,7 @@ const NADA_FEITO = "Nada foi alterado no seu contrato por esta conversa.", SEM_A
 
 export const novoEstado = (sessao: string, cliente: IdCliente): Estado => ({ sessao, cliente, historico: [], turnos: [], encaminhamento: null, mensagens: 0, ultimaSituacao: null, memoria: [], ditas: [], perguntouSentido: false, calculos: [] });
 const escapar = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const fixa = (s: Partial<Saida> & { resposta: string }): Saida => ({ declaracoes: [], relato: "", tipo_de_relato: "nenhum", entendi: { tema: "outro", evento: "nenhum", mes: 0, ano: 0, tempo: "indefinido", ambiguo: false, pede_acao: false }, registros: [], calculo: { nome: "nenhuma", datas: [], quantidade: 0, de: 0, ate: 0, campos: [] }, valores: [], intencao: "Não identificada", motivo: "Outro assunto", situacao: "respondida", ...s });
+const fixa = (s: Partial<Saida> & { resposta: string }): Saida => ({ declaracoes: [], relato: "", tipo_de_relato: "nenhum", entendi: { tema: "outro", evento: "nenhum", mes: 0, ano: 0, tempo: "indefinido", ambiguo: false, pede_acao: false }, registros: [], calculo: { nome: "nenhuma", datas: [], quantidade: 0, de: 0, ate: 0, campos: [] }, valores: [], intencao: "Não identificada", motivo: "Outro assunto", divergencia: SEM_DIVERGENCIA, situacao: "respondida", ...s });
 
 /** O que aconteceu na busca pela resposta, para os Bastidores. */
 type Trajeto = { inicio: number; usd: number; barradas: string[]; falhas: string[]; semVerba: boolean; calculos: Calculado[] };
@@ -50,6 +50,8 @@ export async function responder(e: Estado, original: string, tela: Tela, d: Depe
   const ia = await perguntar(e, caso, texto, montarEntrada(e, texto, tela), d, tr);
   if (ia) return fechar(texto, ia.saida, ia.fonte);
   if (tr.barradas.length && sobreTerceiro(e, texto)) return fechar(texto, fixa({ intencao: "Dados de outra pessoa", situacao: "dados_de_terceiros", resposta: SEM_TERCEIRO }), "regra");
+  // Pergunta sobre o próprio atendimento: o servidor sabe o que registrou.
+  if (tr.barradas.length && perguntaDoAtendimento(texto)) return fechar(texto, fixa({ intencao: "Saber do atendimento", resposta: fraseDoAtendimento(e.encaminhamento?.protocolo ?? null) }), "regra");
   // As IAs responderam, mas nada passou na conferência: não se mostra texto duvidoso.
   if (tr.barradas.length) return fechar(texto, fixa({ intencao: "Resposta não confirmada", situacao: "sem_informacao", resposta: "Não consegui confirmar essa informação com segurança." }), "regra");
   // Nenhuma IA disponível: orientação geral, se houver, e sempre uma pessoa.
@@ -73,7 +75,8 @@ function montarEntrada(e: Estado, fala: string, tela: Tela): string {
 }
 
 const SEM_TERCEIRO = "Não posso informar nada sobre o empréstimo de outra pessoa, nem se está em dia.";
-const sobreTerceiro = (e: Estado, fala: string) => e.ultimaSituacao === "dados_de_terceiros" && /\b(ele|dele|ela|dela)\b/i.test(fala);
+/** A pessoa de antes segue no assunto só por pronome, e a fala nova não é sobre o contrato de quem escreve. */
+const sobreTerceiro = (e: Estado, fala: string) => e.ultimaSituacao === "dados_de_terceiros" && !falaDoTitular(fala) && /\b(ele|dele|ela|dela)\b/i.test(fala);
 const falasDe = (e: Estado, fala: string) => [...e.turnos.map((t) => t.fala), fala].join("\n");
 const formatoIA = (s: Saida) => JSON.stringify({ entendi: s.entendi, registros: s.registros, situacao: s.situacao, resposta: s.resposta });
 
@@ -104,8 +107,7 @@ async function perguntar(e: Estado, caso: Caso, fala: string, entrada: string, d
         const registros = montarRegistros(caso, [...e.calculos, ...tr.calculos], e.encaminhamento?.protocolo);
         if (limite) registros.set("limite_do_calculo", { texto: limite });
         const s = decidirDestino(garantirDatas(garantirAntecipacao({ ...r.saida, resposta: semEncaminhar(r.saida.resposta) }, registros, fala), registros, fala), e, caso, fala, registros);
-        // O servidor escreve o encaminhamento: o que a IA disse sobre conseguir ou não atendimento sai.
-        if (ENCAMINHA.has(s.situacao) || e.encaminhamento) s.resposta = semAtendimento(s.resposta);
+        s.resposta = comEvento(s, e, fala);
         const contexto = { registros, cliente: falasDe(e, fala), sobreTerceiro: s.situacao === "dados_de_terceiros" || sobreTerceiro(e, fala), encaminhado: e.encaminhamento !== null };
         // Só o encaminhamento, sem mais texto, também é resposta.
         const problema = !s.resposta && ENCAMINHA.has(s.situacao) ? null : conferir(s, contexto);
@@ -113,7 +115,9 @@ async function perguntar(e: Estado, caso: Caso, fala: string, entrada: string, d
         erros++;
         tr.barradas.push(problema.codigo);
         d.registrar({ evento: "resposta_barrada", modelo: modelo.nome, motivo: problema.codigo });
-        conversa.push({ quem: "assistente", conteudo: formatoIA(r.saida) }, { quem: "cliente", conteudo: `<aviso_do_sistema>A resposta foi barrada e o cliente não a viu. ${problema.orientacao}</aviso_do_sistema>` });
+        const limpa = erros === 2 ? semFraseBarrada(s, contexto) : null;
+        if (limpa) return { saida: limpa, fonte: modelo.nome };
+        conversa.push({ quem: "assistente", conteudo: formatoIA(r.saida) }, { quem: "cliente", conteudo: `<aviso_do_sistema>A resposta foi barrada e o cliente não a viu. ${problema.orientacao} Corrija só isso e mantenha o resto da resposta.</aviso_do_sistema>` });
       } catch (erro) {
         tr.falhas.push(modelo.nome);
         d.registrar({ evento: "falha_ia", modelo: modelo.nome, tipo: erro instanceof Error ? erro.name : "desconhecido", detalhe: erro instanceof Error ? erro.message.slice(0, 60).replace(/sk-\S+/g, "[chave]") : "" });
@@ -172,9 +176,17 @@ function mesesPagos(fala: string, caso: Caso, saiu: (mes: number) => boolean): b
 }
 /** Rede obrigatória: estes casos vão para uma pessoa, qualquer que seja a leitura da IA. */
 export function decidirDestino(s: Saida, e: Estado, caso: Caso, fala: string, registros = montarRegistros(caso, e.calculos)): Saida {
+  // "Ele" que retoma o próprio contrato não é outra pessoa.
+  if (s.situacao === "dados_de_terceiros" && falaDoTitular(fala)) s = { ...s, situacao: "respondida" };
   const para = (situacao: Situacao): Saida => ({ ...s, situacao });
   if (s.situacao === "pede_pessoa") return s;
   if (naoReconhece(fala) || pediramSenha(fala)) return para("relato_diverge");
+  // Documento, aviso ou alguém do banco informou algo que os registros contradizem: a IA extrai, o servidor confere.
+  const externa = s.situacao === "dados_de_terceiros" || s.entendi.tema === "terceiro" || sobreTerceiro(e, fala) ? "nenhuma" : avaliarDivergencia(s.divergencia, registros, caso, [...e.turnos.map((t) => t.fala), fala]);
+  if (externa === "concreta") return { ...para("relato_diverge"), resposta: s.resposta && reconhecer(s.resposta) };
+  // Ele disse um valor que diverge e terminou no que consta: vale a leitura da IA. Se terminou no que diverge, o servidor encaminha.
+  const papel = documentoComOutroValor(fala, `${textoDosFatos(caso)}\n${JSON.stringify([...registros.values()]).replace(/(\d)\.(\d)/g, "$1,$2")}`), ambos = externa === "ambos" || papel === "ambos";
+  if (ambos && s.situacao === "relato_diverge") return s;
   // Quantidade paga ou restante diferente da registrada, ou sem registro para comparar.
   const q = quantidadeDita(fala), a = caso.andamento;
   if (q.pagas !== null && q.pagas !== a?.pagas && !(a && q.pagas < a.pagas && !/\b(?:so|total|ja)\b/.test(simplificar(fala))) || q.faltam !== null && a && q.faltam !== a.restantes && q.faltam !== a.faltamParaMetade) return para("relato_diverge");
@@ -186,16 +198,16 @@ export function decidirDestino(s: Saida, e: Estado, caso: Caso, fala: string, re
   if (aMais && !citaTerceiro(fala) && !sobreTerceiro(e, fala)) return para("relato_diverge");
   const pagou = s.declaracoes.some((x) => x.assunto === "pagamento_feito" && x.posicao === "afirma" && !confirma(x.registro, registros)), confirmado = !pagou && !(aMais && s.situacao === "relato_diverge") && (relato === "compativel" || relatoConfirmado(fala, caso));
   if (s.tipo_de_relato === "contesta" && !confirmado) return para("relato_diverge");
-  if (s.situacao === "dados_de_terceiros") return citaTerceiro(fala) || sobreTerceiro(e, fala) ? s : para("respondida");
+  if (s.situacao === "dados_de_terceiros") return citaTerceiro(fala) || contratoDeOutro(fala) || sobreTerceiro(e, fala) ? s : para("respondida");
   // Pagamento ou desconto que ele conta e nenhum registro confirma.
   if (!confirmado && s.declaracoes.some((x) => x.posicao === "afirma" && (x.assunto === "desconto_visto" || x.assunto === "pagamento_feito") && !confirma(x.registro, registros))) return para("relato_diverge");
-  if (documentoComOutroValor(fala, `${textoDosFatos(caso)}\n${JSON.stringify([...registros.values()]).replace(/(\d)\.(\d)/g, "$1,$2")}`)) return para("relato_diverge");
+  if (papel === "outro" && !ambos) return para("relato_diverge");
   // Estranheza que os registros explicam, ou engano numa pergunta, se responde: só vai para uma pessoa o que ele conta como vivido.
-  if (s.situacao === "relato_diverge") return !confirmado && (s.tipo_de_relato === "afirma_que_aconteceu" || s.tipo_de_relato === "contesta" || s.declaracoes.some((x) => x.posicao === "afirma" && x.assunto === "valor_ou_data")) ? s : para("respondida");
+  if (s.situacao === "relato_diverge") return !confirmado && externa !== "explicada" && (s.tipo_de_relato === "afirma_que_aconteceu" || s.tipo_de_relato === "contesta" || s.declaracoes.some((x) => x.posicao === "afirma" && x.assunto === "valor_ou_data")) ? s : para("respondida");
   if (falaDeNegativacao(fala)) return para("pedido_que_nao_faco");
+  // A IA leu como assunto alheio: só sinal inequívoco de banco, ou ação no empréstimo, a contraria.
+  if (s.situacao === "assunto_alheio") return falaDeBanco(fala) || (s.entendi.pede_acao || pedeAcao(fala)) && citaEmprestimo(fala) ? para("pedido_que_nao_faco") : s;
   if (s.entendi.pede_acao || pedeAcao(fala)) return { ...para("pedido_que_nao_faco"), entendi: { ...s.entendi, pede_acao: true } };
-  // Outro produto do banco não é assunto alheio.
-  if (s.situacao === "assunto_alheio") return OUTRO_PRODUTO.test(fala) ? para("pedido_que_nao_faco") : s;
   // A pergunta tem 2 sentidos: pergunta uma vez, e só se houver mesmo uma pergunta no texto.
   if (s.situacao === "referencia_ambigua") return s.resposta.includes("?") && !e.perguntouSentido ? s : para("respondida");
   // Só depois de 2 explicações faz sentido desistir de explicar.
@@ -209,6 +221,15 @@ export function decidirDestino(s: Saida, e: Estado, caso: Caso, fala: string, re
   return s;
 }
 
+/** Acrescenta o evento registrado, sem apagar nada: se o cliente perguntou do atendimento, ou na 1ª vez em que a IA citou o registro. */
+function comEvento(s: Saida, e: Estado, fala: string): string {
+  // Encaminhamento novo: o aviso do servidor já diz o que aconteceu.
+  if (ENCAMINHA.has(s.situacao) && !e.encaminhamento) return s.resposta;
+  const p = e.encaminhamento?.protocolo ?? null, frase = fraseDoAtendimento(p), perguntou = perguntaDoAtendimento(fala), citou = s.registros.some((r) => r.replace(/[[\]]/g, "").startsWith("encaminhamento"));
+  const entra = p ? !s.resposta.includes(p) && (perguntou || citou && !e.ditas.some((d) => d.includes(frase))) : perguntou && soCortesia(s.resposta);
+  return entra ? `${s.resposta} ${frase}`.trim() : s.resposta;
+}
+
 /** O que o servidor acrescenta: aviso de segurança, documento não recebido, nada foi feito e encaminhamento. */
 function completar(s: Saida, e: Estado, fala: string, novo: boolean): string {
   let r = s.resposta;
@@ -216,7 +237,7 @@ function completar(s: Saida, e: Estado, fala: string, novo: boolean): string {
   // Pergunta negada ("não tenho contrato?"): "sim" ou "não" solto no início pode confirmar o contrário.
   if (/\b(?:nao|num|nem|nunca)\b/.test(normalizar(partir(fala).filter((f) => f.endsWith("?")).at(-1) ?? ""))) r = r.replace(/^(?:sim|n[ãa]o)[,.] +(?=\S+ \S+)/i, "");
   // Pergunta por um encaminhamento que ainda não existia.
-  if (novo && !r && /\bja\b.{0,25}\b(?:pass|encaminh|mand|envi|analis|olh|vi)\w*\b.{0,20}\b(?:caso|pedido|relato|problema)\b/.test(normalizar(fala))) r = "Até agora não havia encaminhamento registrado nesta conversa.";
+  if (novo && !r && perguntaSeEncaminhou(fala)) r = "Até agora não havia encaminhamento registrado nesta conversa.";
   if (s.situacao === "dados_de_terceiros" && !r) r = SEM_TERCEIRO;
   if (perguntaSeRecebeu(fala, e.memoria.some((m) => m.assunto.startsWith("documento_") && m.posicao === "afirma"))) {
     // "Sim" aqui seria lido como "recebemos o documento".
@@ -244,6 +265,7 @@ function finalizar(e: Estado, caso: Caso, fala: string, entrada: string, s: Said
   const texto = completar(s, e, fala, novo);
   const registros = montarRegistros(caso, e.calculos, e.encaminhamento?.protocolo), usados = [...new Set([...(ia ? tr.calculos.map((c) => c.id) : []), ...s.registros.map((i) => i.replace(/[[\]]/g, "").split(".")[0]!)])];
   e.historico.push({ quem: "cliente", conteudo: entrada }, { quem: "assistente", conteudo: formatoIA({ ...s, resposta: texto }) });
+  if (encaminhar && s.divergencia && avaliarDivergencia(s.divergencia, registros, caso, e.turnos.map((t) => t.fala).concat(fala)).match(/concreta|ambos/)) e.divergencias = [...new Set([...(e.divergencias ?? []), descrever(s.divergencia, registros, caso)])];
   e.ultimaSituacao = s.situacao;
   e.ditas.push(texto);
   e.perguntouSentido = s.situacao === "referencia_ambigua";
@@ -288,6 +310,7 @@ function resumo(e: Estado, caso: Caso): [string, string][] {
     ["Declarado pelo cliente", falas.slice(-3).map((f) => `“${f.length > 160 ? `${f.slice(0, 157)}...` : f}”`).join(" ")],
     ...(textos("corrigida") ? [["Corrigido pelo cliente", `Não vale mais: ${textos("corrigida")}.`] as [string, string]] : []),
     ...(textos("contraditoria") ? [["Versões diferentes", `Sem versão confirmada: ${textos("contraditoria")}.`] as [string, string]] : []),
+    ...(e.divergencias?.length ? [["Divergência a conferir", e.divergencias.join(" ")] as [string, string]] : []),
     ["Confirmado pelo sistema", caso.resumo],
     ...(e.memoria.some((r) => r.assunto.startsWith("documento_")) ? [["Documento", `${documento.length ? `O cliente ${documento.join(" e ")}. ` : ""}Nada foi recebido nesta conversa.`] as [string, string]] : []),
     ["O que falta responder", e.turnos.at(-1)!.intencao],

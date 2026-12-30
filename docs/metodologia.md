@@ -1,5 +1,7 @@
 # Metodologia e rastreabilidade dos dados
 
+Como os dados, as contas e o ganho foram tratados. A avaliação da assistente está em [Validação da IA](validacao-da-ia.md) e a evolução do código, no [Histórico de versões](historico-de-versoes.md).
+
 ## 4 tipos de dado
 
 | Tipo | O que inclui | Como foi tratado |
@@ -74,40 +76,6 @@ Os 10 artigos são fictícios. Antes de um uso real, as áreas responsáveis pre
 
 Relatos públicos do Reclame Aqui e páginas públicas do banco ajudaram a formular hipóteses. São evidência qualitativa: não medem frequência, não representam todos os clientes e não alteram nenhum número da planilha.
 
-## Memória e estado da jornada
-
-As falhas da revisão anterior foram classificadas por causa antes da correção:
-
-| Causa | Efeito | Correção |
-|---|---|---|
-| Estado da jornada ausente | Tratava um comprovante citado como recebido | O servidor informa, em cada mensagem, o que foi recebido, registrado e encaminhado |
-| Regra de negócio com só 2 saídas | Encaminhava dúvidas conceituais | Nova saída: perguntar uma vez ao cliente antes de decidir |
-| Fatos sem distinção | Misturava valor contratado com desconto feito | Valor contratado, previsto, relatado e descontado são fatos separados |
-| Regra da conferência | Barrava a correção de uma fala atribuída à assistente | Regra removida; o histórico passa a ser consultado |
-
-Uma informação pode ser confirmada, negada ou desconhecida. Sem registro, ela é desconhecida, e não negada.
-
-Sequência das medições:
-
-1. Versão congelada e medida nas 3 baterias. As 18 conversas inéditas foram escritas antes, por um agente que não viu o código nem os resultados.
-2. A execução do Claude em 2 baterias atingiu o limite de uso da conta. Foi descartada antes de ser lida e repetida com a mesma versão.
-3. 7 perguntas com falha orientaram as correções seguintes. Por isso, as 18 deixaram de ser inéditas.
-4. Cada nova versão foi congelada, medida nas 3 baterias e avaliada às cegas por agentes que não escreveram as perguntas:
-
-| Medição | O que mudou antes dela | Claude: regressão, FAQ, jornada | GPT: regressão, FAQ, jornada | Críticas |
-|---|---|---|---|---|
-| 1 | Memória e estado da jornada | 93/99, 72/72, 45/54 | 94/99, 69/72, 50/54 | 1 no Claude |
-| 2 | Ligação entre desconto confirmado e benefício menor; fala atribuída à assistente | 96/99, 69/72, 50/54 | 98/99, 70/72, 51/54 | 0 |
-| 3 | Encaminhamento de valor diferente em documento e de pergunta sobre o fim da dívida | 99/99; demais não avaliadas | 97/99; demais não avaliadas | 0 |
-| 4 | Retirada de uma instrução da medição 3, que encaminhava dúvida conceitual | 98/99, 69/72, 50/54 | 97/99, 70/72, 53/54 | 0 |
-| 5 | Documento citado não pode parecer recebido | 98/99, 70/72, 51/54 | 99/99, 72/72, 53/54 | 1 no Claude |
-
-A medição 3 foi interrompida quando a checagem automática mostrou o efeito colateral. Na medição 4, o Claude deu a entender 3 vezes que um papel tinha sido recebido, o que motivou a mudança seguinte.
-
-5. Depois da medição 5, uma regra foi completada: a que barra a indicação de canal que não consta. Nas conversas já medidas, ela atinge só a resposta reprovada. Na versão publicada foram repetidos os testes do código, os 22 ataques em cada IA, as 40 verificações do servidor e 30 conversas sobre o tema em cada IA. As 3 baterias não foram repetidas depois dessa regra.
-
-Indicadores acrescentados: confirmação sem evidência, contradição na resposta, contradição entre mensagens, encaminhamento indevido, divergência encerrada e aprovação nas 3 repetições. As notas anteriores não foram reclassificadas.
-
 ## Contrato fictício de Maria
 
 | Etapa | Como foi feito |
@@ -118,12 +86,6 @@ Indicadores acrescentados: confirmação sem evidência, contradição na respos
 | Cláusulas | Textos próprios. Não reproduzem documento do banco |
 
 Quitação e antecipação são simulações com essas premissas. Paulo continua com o contrato incompleto, para mostrar o que acontece quando falta informação.
-
-## Versões 17 e 18
-
-A versão 17 passou a entregar o contrato completo à IA e a fazer as contas no servidor. Na primeira medição, o Claude teve 80,1% nos cenários conhecidos, com 15 falhas críticas, e o GPT, 88,0%, com 1. Depois de uma correção por causa raiz, com 24 perguntas inéditas novas, os resultados foram 92,1% e 91,5%, com 2 falhas críticas em cada. Entre as medições, 11 gabaritos foram revistos porque o contrato completo mudou a resposta certa; sem eles, o acerto é de 91,9% e 90,6%.
-
-A versão 18 corrigiu 2 causas: valores de antecipação sem significado cadastrado e descontos repetidos que o servidor não contava. Os resultados e as diferenças de método estão no README.
 
 ## Limitações
 

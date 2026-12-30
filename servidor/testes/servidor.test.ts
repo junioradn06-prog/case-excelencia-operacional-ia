@@ -289,8 +289,8 @@ test("Conferência: proibição sem cláusula e análise em andamento são barra
   assert.equal(confere("maria", "O contrato não permite mudar a data."), "acao_ou_politica_sem_registro"); assert.equal(confere("maria", "Só a própria cliente pode pedir isso."), "acao_ou_politica_sem_registro");
   assert.equal(confere("paulo", "Seu caso já está sendo analisado."), "andamento_sem_registro"); assert.equal(confere("maria", "O valor de R$ 4.780,36 não é o que você paga para quitar."), null);
 });
-test("Depois de encaminhar: a IA recebe o protocolo e pode dizê-lo; frase sobre conseguir atendimento sai", async () => {
-  const e = novoEstado("s", "paulo"), c = falso("claude", [{ situacao: "sem_informacao", resposta: "A multa não consta. Não consigo encaminhar seu caso para uma pessoa por aqui." }]), a = await responder(e, "qual a multa?", "assistente", deps([c.m]).d), p = a.encaminhado!.protocolo;
+test("Depois de encaminhar: a IA recebe o protocolo e pode dizê-lo; negar o encaminhamento é barrado", async () => {
+  const e = novoEstado("s", "paulo"), c = falso("claude", [{ situacao: "sem_informacao", resposta: "A multa não consta. Não consigo encaminhar seu caso para uma pessoa por aqui." }, { situacao: "sem_informacao", resposta: "A multa não consta." }]), a = await responder(e, "qual a multa?", "assistente", deps([c.m]).d), p = a.encaminhado!.protocolo;
   assert.equal(a.texto, "A multa não consta. Vou encaminhar sua pergunta para uma pessoa.");
   const g = falso("claude", [{ resposta: `O número de protocolo é ${p}.`, registros: ["encaminhamento"] }]), b = await responder(e, "tem protocolo?", "assistente", deps([g.m]).d);
   assert.equal(b.texto, `O número de protocolo é ${p}.`); assert.match(g.pedidos[0]!.historico.at(-1)!.conteudo, new RegExp(`protocolo é ${p}`));

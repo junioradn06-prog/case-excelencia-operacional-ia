@@ -1,8 +1,8 @@
 // Conferência da resposta. Não conhece perguntas nem frases: compara números, campos, conceitos e ações com os registros.
 import { explicarAntecipacao } from "./calculos.ts";
 import type { Registros } from "./contexto.ts";
-import type { Saida } from "./tipos.ts";
-import { NEGA, normalizar, partir } from "./verificar.ts";
+import { ENCAMINHA, type Saida } from "./tipos.ts";
+import { atendimentoSemRespaldo, type Atendimento, dizQueEncaminhou, NEGA, negaEncaminhar, normalizar, oracoes, partir, promete, semAtendimento, soCortesia, fraseDoAtendimento, TERCEIRO } from "./verificar.ts";
 
 export type Problema = { codigo: string; orientacao: string };
 /** Nomes das verificações, mostrados nos Bastidores. */
@@ -20,7 +20,7 @@ export function extrair(texto: string): Extraido {
   for (const m of t.matchAll(/(?<![\d.,/])(\d{1,3}) (?:de \d+ |das \d+ )?(?:parcelas|prestacoes)\b/g)) valores.push({ v: Number(m[1]), pos: m.index });
   t = t.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, (x, d: string, m: string, a: string) => (datas.push(`${a}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`), vazio(x)));
   t = t.replace(/\b(\d{1,2})\/(\d{4})\b/g, (x, m: string, a: string) => (meses.push(`${a}-${m.padStart(2, "0")}`), vazio(x)));
-  t = t.replace(new RegExp(`\\b(?:(\\d{1,2})o? de )?(${MESES.join("|")})(?: (?:de |do ano de )?(\\d{4}))?\\b`, "g"), (x, d: string | undefined, m: string, a: string | undefined) => {
+  t = t.replace(new RegExp(`\\b(?:(?<![\\d.,]|r\\$ )(\\d{1,2})o? de )?(${MESES.join("|")})(?: (?:de |do ano de )?(\\d{4}))?\\b`, "g"), (x, d: string | undefined, m: string, a: string | undefined) => {
     const k = String(MESES.indexOf(m) + 1).padStart(2, "0");
     if (d && a) datas.push(`${a}-${k}-${d.padStart(2, "0")}`); else { meses.push(`${a ?? "*"}-${k}`); if (d) nums.push(Number(d)); }
     return vazio(x);
@@ -137,6 +137,35 @@ function quantidades(t: string): { n: number; pos: number }[] {
     .map((m) => ({ n: m[3] || m[4] ? 1 : Number(m[1] ?? m[2]), pos: m.index })).filter((x) => x.n >= 1);
 }
 
+/** Frase que compara 2 quantidades não é reescrita: o servidor não sabe qual delas o cliente quer. */
+function comparadas(t: string): number[] {
+  const mais = [...t.matchAll(/\b(?:em vez d\w+|no lugar d\w+) (?:as |so )?(\d{1,2})\b(?![.,]\d|\/| de [a-z])|\bde (\d{1,2})(?= (?:parcelas )?para (?:as )?\d{1,2}\b(?![.,]\d))/g)].map((m) => ({ n: Number(m[1] ?? m[2]), pos: m.index }));
+  return [...quantidades(t), ...mais].sort((a, b) => a.pos - b.pos).map((x) => x.n);
+}
+const compara = (t: string) => new Set(comparadas(t)).size > 1;
+/** Na comparação, os valores seguem a ordem das quantidades, e cada um tem o significado que o texto lhe dá. Se não, a IA refaz. */
+function comparacaoTrocada(s: Saida, registros: Registros): Problema | null {
+  const tabela = [...registros].filter(([k, r]) => /^antecipar_\d+$/.test(k) || r.operacao === "antecipar_ultimas").map(([, r]) => r), parcela = Number(registros.get("condicoes")?.valor_parcela);
+  const seguidos = (x: number[]) => x.filter((n, i) => n !== x[i - 1]), papeis = Object.keys(CAMPO_DO_PAPEL) as Papel[];
+  for (const frase of partir(s.resposta)) {
+    const t = normalizar(frase), ns = comparadas(t);
+    if (new Set(ns).size < 2 || frase.endsWith("?") || QUITAR.test(t) || !SOBRE_ANTECIPAR.test(normalizar(s.resposta))) continue;
+    const ditas = seguidos(ns), donos: number[][] = []; let fim = 0, errado = false;
+    for (const m of t.matchAll(/r\$ ?(\d[\d.]*(?:,\d+)?)/g)) {
+      const v = valorBR(m[1]!.replace(/\.$/, "")), trecho = t.slice(fim, m.index); fim = m.index + m[0].length;
+      const quais = v === parcela ? [] : tabela.flatMap((r) => papeis.filter((p) => Math.abs(Number(r[CAMPO_DO_PAPEL[p]]) - v) < 0.006).map((p) => ({ n: Number(r.quantidade_parcelas_antecipadas), p })));
+      if (!quais.length) continue;
+      const certos = quais.filter(({ n, p }) => ditas.includes(n) && (!DIZ.economia.test(trecho) || p === "economia") && (p !== "economia" || !/\bcust\w*|\bsa(?:i|em) por\b|\bpag(?:a|ar|aria)\b/.test(trecho) || DIZ.economia.test(trecho)));
+      if (certos.length) donos.push([...new Set(certos.map((x) => x.n))]); else errado = true;
+    }
+    // "Antecipar 12 em vez de 8 custa X": um valor só é da quantidade escolhida.
+    const livres = donos.length === 1 ? ditas.filter((n) => !new RegExp(`\\b(?:em vez d\\w+|no lugar d\\w+|contra) (?:as )?${n}\\b|\\bde ${n} para\\b`).test(t)) : ditas;
+    const ordem = donos.reduce((i, d) => { if (i < 0) return i; const k = livres.findIndex((n, j) => j >= i && d.includes(n)); return k; }, 0);
+    if (errado || ordem < 0) return { codigo: "antecipacao_trocada", orientacao: `Na comparação "${frase}", algum valor não é da quantidade ou do significado que o texto diz. Confira em antecipar_N o valor de cada quantidade e escreva uma frase para cada uma.` };
+  }
+  return null;
+}
+
 /** Trecho financeiro da antecipação garantido pelo servidor: frase que liga um valor ao significado ou à quantidade errada dá lugar à explicação do cálculo. As demais não mudam. */
 export function garantirAntecipacao(s: Saida, registros: Registros, fala: string): Saida {
   const tabela = new Map<number, Record<string, unknown>>(), idDe = new Map<number, string>();
@@ -155,7 +184,7 @@ export function garantirAntecipacao(s: Saida, registros: Registros, fala: string
   for (const frase of frases) {
     const t = normalizar(frase), ns = doTexto(t), valores = [...t.matchAll(/r\$ ?(\d[\d.]*(?:,\d+)?)/g)].map((m) => ({ v: valorBR(m[1]!.replace(/\.$/, "")), pos: m.index, fim: m.index + m[0].length }));
     const certas: [number, Papel][] = []; let errada: number | null = null; const quer = new Set<Papel>();
-    if (!frase.endsWith("?") && !(QUITAR.test(t) && !SOBRE_ANTECIPAR.test(t))) for (const [i, { v, pos, fim }] of valores.entries()) {
+    if (!frase.endsWith("?") && !compara(t) && !(QUITAR.test(t) && !SOBRE_ANTECIPAR.test(t))) for (const [i, { v, pos, fim }] of valores.entries()) {
       if (!existe(v)) continue;
       const inicio = i ? valores[i - 1]!.fim : 0, limite = valores[i + 1]?.pos ?? t.length;
       const cortes = [...t.slice(inicio, pos).matchAll(/, |; |: |\(| e (?!de )| mas | enquanto | em vez de | no lugar de | contra | do que | com (?=economia|reducao|desconto)| porque /g)].map((m) => inicio + m.index).reverse();
@@ -214,14 +243,38 @@ const HIPOTESE = /\b(?:se|quando|caso|ate|depois que|assim que|sera|serao|seria|
 const CANAL = /\b(?:telefone|whatsapp|site|e-?mail|agencias?|sac|ouvidoria|0800|link|sms|correio|lotericas?|boleto|pix|https?)\b/g;
 const RELATO = /\b(?:voce (?:\w+ ){0,2}(?:disse|contou|informou|falou|citou|mencionou|viu|fez|calculou|escreveu|relatou)|seu relato|sua conta|seu calculo|carta|aviso|extrato|segundo voce|diferente)\b/;
 
+/** Desfecho ou recebimento que nenhum evento do servidor registra. */
+const DESFECHO = /\b(?:em breve|o mais rapido possivel|o quanto antes)\b|\b(?:sera|serao|vai ser) (?:\w+ )?(?:resolvid|solucionad|corrigid|analisad|respondid|estornad|devolvid)\w*|\b(?:documento|foto|comprovante|papel|arquivo|extrato)\b.{0,30}\b(?:foi|foram|esta) (?:\w+ )?(?:recebid|aceit|validad)\w*/;
+
 export type Contexto = { registros: Registros; /** Tudo o que o cliente escreveu. */ cliente: string; /** A conversa está falando do contrato de outra pessoa. */ sobreTerceiro: boolean; encaminhado: boolean };
 type Parcela = { numero: number; vencimento: string; mes_do_desconto: string; situacao: string };
 
+/** Outra pessoa na oração. "Ela paga R$" e "pessoa que você citou" também são. */
+const OUTRO = new RegExp(`\\b(?:(?:minha|sua|seu|suas|seus) )?${TERCEIRO}\\b(?!,)|\\b(?:ele|ela)s? (?:ja |ainda |tambem |so )?(?:dev\\w+|pagou|contrat\\w+|pegou|(?:paga|tem|quita|falta\\w*)m? (?:r\\$|\\d))|\\b(?:par?a|sobre|com|de) el[ea]s?\\b|\\bdel[ea]s?\\b|\\b(?:essa |a |outra )pessoa\\b|\\b(?:quem|que) voce (?:\\w+ )?(?:cit|mencion|fal|indic)\\w+|\\b[oa] [a-z]+ dev(?:e|ia)\\b`);
+/** O titular como dono: "seu contrato", "você paga". "Você perguntou" e "sua dúvida" não dizem de quem é o número. */
+const TITULAR = /\b(?:seus?|suas?) (?!(?:duvida|pergunta|mensagem|relato|pedido)\b)|\bvoces? (?:ja |ainda |so |hoje |nao )*(?:t[ei]\w+|pag\w+|dev\w+|contrat\w+|quit\w+|receb\w+|antecip\w+|econom\w+|vai \w+|deix\w+)|\b(?:no|do|o) seu\b/;
+/** Com outra pessoa no assunto, cada número precisa ser do próprio cliente. Oração que cita outra pessoa é dela, mesmo com "você"; sem dono, vale o da anterior; no começo, a outra pessoa. */
+function numeroDeTerceiro(texto: string): string | null {
+  let titular = false;
+  for (const frase of partir(texto)) for (const trecho of normalizar(frase).split(/, |; |: | mas | enquanto /)) {
+    // "O dela e o seu acabam em X": o que vem antes do "e", sem número nem negação, faz parte da mesma oração.
+    const partes: string[] = []; for (const p of trecho.split(/ e (?=[oa]s? |seu|sua|voce|para |el[ea]|ainda |falt)/)) { const x = partes.at(-1); if (x !== undefined && OUTRO.test(x) && !/\d/.test(x) && !NEGA.test(x)) partes[partes.length - 1] = `${x} e ${p}`; else partes.push(p); }
+    for (const o of partes) {
+      const x = extrair(o), outro = OUTRO.test(o); titular = outro ? false : TITULAR.test(o) || titular;
+      if (x.nums.length + x.datas.length && !titular && !/\b(?:nao|nem) (?:\w+ ){0,2}(?:posso|consigo|tenho como|sei)\b/.test(o)) return o.trim();
+    }
+  }
+  return null;
+}
+
+/** O que os registros permitem dizer do atendimento. */
+const atendimentoDe = (s: Saida, c: Contexto): Atendimento => ({ encaminhado: c.encaminhado, vai: c.encaminhado || ENCAMINHA.has(s.situacao), oficial: [...c.registros].filter(([k]) => /^(?:faq|fato|clausula)_/.test(k)).map(([, r]) => normalizar(Object.values(r).join(" "))).join("\n") });
 /** null = pode mostrar. */
 export function conferir(s: Saida, c: Contexto): Problema | null {
   const { registros } = c, texto = s.resposta, t = normalizar(texto), e = extrair(texto), iso = (x: unknown) => String(x).split("/").reverse().join("-");
   if (!texto.trim()) return { codigo: "resposta_vazia", orientacao: "Escreva a resposta ao cliente." };
-  if (c.sobreTerceiro && e.nums.length + e.datas.length) return { codigo: "dado_de_terceiro", orientacao: "O cliente pergunta sobre outra pessoa. Diga em 1 frase que não pode informar nada sobre o contrato dela, sem números." };
+  const alheia = c.sobreTerceiro ? numeroDeTerceiro(texto) : null;
+  if (alheia) return { codigo: "dado_de_terceiro", orientacao: `"${alheia}" liga um número a outra pessoa, ou não diz de quem ele é. Retire esse número da parte sobre ela e diga em 1 frase que não pode informar nada sobre o contrato dela. Se a pergunta também é sobre o contrato do próprio cliente, mantenha essa parte com os números e diga "no seu contrato".` };
   if (/\bregistros? \w+_|\w+_\w+|\bfaq\b|<\/?\w+>/.test(t)) return { codigo: "termo_interno", orientacao: "Não cite ids, campos nem nomes internos." };
   const ids = s.registros.map((i) => i.replace(/[[\]]/g, "").split(".")[0]!), errados = ids.filter((i) => !registros.has(i));
   if (errados.length) return { codigo: "registro_inexistente", orientacao: `Registro inexistente: ${errados.join(", ")}. Use só ids da lista.` };
@@ -230,6 +283,7 @@ export function conferir(s: Saida, c: Contexto): Problema | null {
   const base = ["hoje", "encaminhamento", "condicoes", "posicao_hoje", "quitacao_hoje", ...[...registros.keys()].filter((k) => /^(?:calculo|fato|limite)_/.test(k))].filter((k) => registros.has(k)), citados = [...new Set([...ids, ...noTexto, ...base])];
   const f = citados.reduce((x, id) => { const n = /_(\d+)$/.exec(id); if (n) x.nums.add(Number(n[1])); return fatos(registros.get(id), x); }, novosFatos()), dito = ditos(c.cliente, String(registros.get("hoje")?.data));
   const mesEm = (m: string, x: Fatos) => m[0] === "*" ? [...x.meses].some((y) => y.slice(-2) === m.slice(-2)) : x.meses.has(m) || x.meses.has(`*${m.slice(4)}`);
+  const atendimento = atendimentoDe(s, c), { vai } = atendimento;
   for (const frase of partir(texto)) {
     const x = extrair(frase), n = normalizar(frase), citaCliente = NEGA.test(n) || RELATO.test(n) || frase.endsWith("?");
     const fora = [...x.datas.filter((d) => !f.datas.has(d) && !(citaCliente && disse(dito, d))), ...x.meses.filter((m) => !mesEm(m, f) && !(citaCliente && mesEm(m, dito))), ...x.nums.filter((v) => !tem(f, v) && !(citaCliente && tem(dito, v)))];
@@ -238,13 +292,19 @@ export function conferir(s: Saida, c: Contexto): Problema | null {
     const acao = { codigo: "acao_ou_politica_sem_registro", orientacao: "Não diga o que o banco ou uma pessoa faz, pede ou vai fazer, nem que você fez algo. Fale só do que consta e do que você não consegue fazer. O sistema acrescenta o encaminhamento." };
     if (POLITICA.test(n) && !/\b(?:nao|nem) (?:\w+ )?(?:sei|consigo|tenho|posso|consta)\b/.test(n)) return acao;
     if (FUTURO_NOSSO.test(n) && !EXPLICAR.test(n) || FIZ.test(n) && !NEGA.test(n)) return acao;
-    const canal = [...n.matchAll(CANAL)].map((m) => m[0]).find((k) => !normalizar(c.cliente).includes(k) && !citados.some((id) => normalizar(JSON.stringify(registros.get(id))).includes(k)));
+    const canal = [...n.matchAll(CANAL)].map((m) => m[0]).find((k) => !normalizar(c.cliente).includes(k) && !citados.some((id) => (id !== "fato_sem_dado" || NEGA.test(n)) && normalizar(JSON.stringify(registros.get(id))).includes(k)));
     if (canal) return { codigo: "canal_sem_registro", orientacao: `O canal "${canal}" não consta nos registros. Tire essa parte.` };
     if (/\bem aberto\b|\batrasad[ao]\b/.test(n) && !NEGA.test(n) && !HIPOTESE.test(n) && !RELATO.test(n) && ![...registros.values()].some((r) => r.situacao === "em_aberto")) return { codigo: "estado_sem_registro", orientacao: "Nenhuma parcela consta em aberto ou atrasada. A que não foi paga ainda vai vencer." };
     if (/\b(?:em analise|sendo (?:analisad|avaliad|conferid|tratad|verificad)\w+|ja (?:esta(?:o|mos)? )?(?:analis|avali|verific)\w+)\b/.test(n) && !NEGA.test(n)) return { codigo: "andamento_sem_registro", orientacao: "Só consta que o caso foi encaminhado, e não que está em análise. Diga encaminhado." };
     // Regra que proíbe algo precisa de cláusula.
     if (/\b(?:contrato|banco|regra|sistema) (?:nao|so) (?:permite|autoriza|preve|deixa|aceita)|\b(?:nao e permitid|e proibid)|\bso (?:o |a )?(?:voce|propri[oa]|titular|client\w+)\b.{0,25}\bpod/.test(n) && !ids.some((k) => k.startsWith("clausula_"))) return { codigo: "acao_ou_politica_sem_registro", orientacao: "Nenhuma cláusula citada proíbe isso. Diga só que você não faz por aqui e que a regra não consta." };
+    // Só o servidor encaminha. A IA não afirma o que não aconteceu nem nega o que vai acontecer.
+    if (!c.encaminhado && oracoes(frase).some(dizQueEncaminhou)) return { codigo: "encaminhamento_sem_registro", orientacao: "Nenhum encaminhamento nem protocolo consta nesta conversa. Tire essa parte: se for o caso, o sistema encaminha e avisa." };
+    if (vai && oracoes(frase).some(negaEncaminhar)) return { codigo: "encaminhamento_negado", orientacao: "O sistema encaminha este caso. Não diga que não consegue encaminhar." };
     if (/\bsistema (?:vai|ira|deve|pode|podera)\b/.test(n)) return acao;
+    // Última rede: compromisso do atendimento que nenhum evento do servidor sustenta. A negativa honesta passa.
+    if (oracoes(frase).some((o) => { const p = normalizar(o); return promete(o) || DESFECHO.test(p) && !NEGA.test(p) && !RELATO.test(p) && !/\b(?:clausula|contrato|se|caso)\b/.test(p); })) return { codigo: "promessa_sem_evento", orientacao: "Não existe acompanhamento, aviso, retorno, prazo de resposta nem resolução registrados. Tire essa parte e fale só do contrato." };
+    if (atendimentoSemRespaldo(frase, atendimento)) return { codigo: "atendimento_sem_registro", orientacao: `Nenhum registro sustenta o que "${frase}" diz do atendimento, do andamento ou do que o cliente deve fazer. Tire essa parte. Dizer que algo não consta, ou que você não consegue confirmar, pode.` };
     // Afirmar que algo foi pago ou desfeito exige parcela com esse registro.
     for (const parte of n.split(/, |; | mas | porem | enquanto | e (?=o |a |as |os |ainda )/)) if (PAGO.test(parte) && !NEGA.test(parte) && !HIPOTESE.test(parte)) {
       const y = extrair(parte), daParte = [...registros].filter(([k, r]) => /^parcela_/.test(k) && (r.vencimento && y.datas.includes(iso(r.vencimento)) || new RegExp(`\\bparcela ${k.slice(8)}\\b`).test(parte))).map(([, r]) => r);
@@ -253,6 +313,7 @@ export function conferir(s: Saida, c: Contexto): Problema | null {
     }
   }
   const solto = incoerente(partir(texto), registros); if (solto) return solto;
+  const comparada = comparacaoTrocada(s, registros); if (comparada) return comparada;
   const trocado = conceitoTrocado(s, citados, registros); if (trocado) return trocado;
   // "Mais barato" ou "a menos" entre 2 datas favorece a de menor desembolso.
   for (const n of partir(texto).map(normalizar)) for (const { v, pos } of extrair(n).valores) {
@@ -262,6 +323,15 @@ export function conferir(s: Saida, c: Contexto): Problema | null {
     if (r && cita(maior) && !cita(menor)) return { codigo: "data_trocada", orientacao: `O menor desembolso é quitar em ${menor}; em ${maior}, sai mais caro.` };
   }
   return outroEvento(s, registros, citados, noTexto);
+}
+
+/** Rede da última tentativa: sai só a frase sobre o atendimento que nada sustenta, e o que ficar passa pela mesma conferência. null = não resolveu. */
+export function semFraseBarrada(s: Saida, c: Contexto): Saida | null {
+  const texto = semAtendimento(s.resposta, atendimentoDe(s, c)), novo = ENCAMINHA.has(s.situacao) && !c.encaminhado, protocolo = c.registros.get("encaminhamento")?.protocolo;
+  if (texto === s.resposta) return null;
+  // Sobrou só cortesia: entra o que o servidor sabe do encaminhamento. No encaminhamento novo, o aviso já diz.
+  const limpa = { ...s, resposta: !novo && soCortesia(texto) ? `${texto} ${fraseDoAtendimento(protocolo ? String(protocolo) : null)}`.trim() : texto };
+  return !limpa.resposta || !conferir(limpa, c) ? limpa : null;
 }
 
 type Mencao = { forma: "nome" | "numero" | "vencimento" | "mes_desconto" | "dia_desconto" | "retomada"; pos: number; fim: number; de: Set<string> };
