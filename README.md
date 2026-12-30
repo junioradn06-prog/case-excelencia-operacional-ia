@@ -9,7 +9,7 @@ Clientes, contratos, artigos e regras da demonstração são fictícios. A pági
 ## Como avaliar em 5 minutos
 
 1. **Resumo executivo:** o problema, a escolha e a decisão solicitada.
-2. **Demonstração:** toque em "Perguntar à assistente" e escreva uma pergunta com as suas palavras. Abra **Como a resposta foi construída** para ver a origem de cada informação.
+2. **Demonstração:** toque em "Perguntar à assistente" e escreva uma pergunta com as suas palavras. Exemplos que a assistente responde com os dados da cliente Maria: "Quanto peguei e quanto recebi?", "Quanto já paguei?" e "Se eu quitar hoje, quanto economizo?". Abra **Como a resposta foi construída** para ver a origem de cada informação.
 3. Ainda na Demonstração, toque em **Transferir para um atendente**: diga que a parcela já foi descontada e acompanhe a transferência simulada.
 4. **Análise completa:** as 5 etapas do case, com metodologia, testes e plano de 90 dias, com uma frente por mês.
 
@@ -69,6 +69,8 @@ Nos testes, a assistente teve 83,1% das conversas aprovadas e 4 falhas críticas
 | Transferências sem necessidade | 8 das 90 conversas que não precisavam de uma pessoa | 21 de 291 | Até 5% |
 
 As 2 colunas não devem ser comparadas número a número: na solução atual, o avaliador automático recebeu também os registros do cliente. Com esse mesmo avaliador e nas mesmas 69 situações, a versão anterior teve 81,6% de aprovação e 16 falhas críticas.
+
+Antes de cada resposta chegar ao cliente, o sistema confere o texto. Nos testes, ele barrou a primeira resposta da IA em 70 das 300 mensagens e pediu uma nova, quase sempre porque citava regra ou procedimento de atendimento sem registro.
 
 Os testes usam clientes fictícios, e quem dá a nota é outra IA. Falta a avaliação por pessoas. Método, limitações e resultados por grupo: [Validação da IA](docs/validacao-da-ia.md). Evolução e comparações: [Histórico de versões](docs/historico-de-versoes.md).
 
